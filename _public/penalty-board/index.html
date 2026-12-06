@@ -184,6 +184,19 @@ table.dt thead{background:transparent}
 .modal-body li b,.modal-body li .hl{color:#c62828}
 .modal-body .highlight{color:#c62828;font-weight:700}
 
+/* 12月骑手APP考核通知弹窗 */
+#examNoticeModal .modal-content{max-width:980px}
+.notice-meta{color:#6b7c8f;font-size:12px;margin-bottom:10px}
+.notice-body{font-size:13px;line-height:1.6;color:#243746}
+.notice-body p{margin:6px 0}
+.notice-body h4{margin:14px 0 6px;font-size:14px;color:#0B4F8A}
+.notice-body .notice-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
+.notice-body .notice-table th,.notice-body .notice-table td{border:1px solid #c9d8e6;padding:6px 7px;vertical-align:top;text-align:left}
+.notice-body .notice-table th{background:#eaf2f9;color:#0B4F8A;white-space:nowrap}
+.notice-body .notice-box{background:#f4f9fd;border-left:3px solid #0B4F8A;padding:8px 10px;border-radius:4px;margin:10px 0}
+.notice-body a{color:#0B4F8A;word-break:break-all}
+.notice-body .notice-code{font-weight:700;color:#c62828}
+
 /* 审核规则按钮 */
 .btn-rules{padding:4px 14px;border-radius:4px;border:1.5px solid #0B4F8A;background:transparent;color:#0B4F8A;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .2s;margin-left:auto}
 .btn-rules:hover{background:#EAF2F9}
@@ -928,7 +941,7 @@ table.dt td.cb-audit-col{min-width:96px}
     <span class="cb-lg rg">0 · 无遗漏</span>
     <span class="cb-lg ry">占比 &lt; 5%</span>
     <span class="cb-lg rr">占比 ≥ 5%</span>
-    <span style="color:#90a4ae">（占比 = 未上传/未通过 ÷ 该组分母，如 在职骑手、已出结果）</span>
+    <span style="color:#90a4ae">（占比 = 未上传/未通过 ÷ 该组分母，如 在职骑手、已出结果；血压通过率 = 通过数 ÷ 已出结果，审核通过/系统审核通过计通过）</span>
     <span style="color:#90a4ae" id="cbAuditNote">｜「测压视频审核 / 血压异常跟进」6 列为平台审核口径，不随上方「上传日期」筛选变化；暂无数据的站点显示 '-'</span>
   </div>
   <div class="table-wrap table-wrap-station">
@@ -999,7 +1012,7 @@ table.dt td.cb-audit-col{min-width:96px}
       <button class="lv-btn active" id="lv-btn-site" onclick="toggleViewBtn('site')">站点行</button>
       <span class="sub-tab-sep"></span>
       <button class="lv-btn-reset" id="lv-btn-reset" onclick="resetViewBtns()">全部显示</button>
-      <button class="btn-rules" onclick="openRulesModal()">早会审核规则</button>
+      <button class="btn-rules" onclick="openExamNoticeModal()">12月考核通知</button>
     </div>
     <div class="filter-bar" id="filter-bar-training">
       <label>大区</label><div class="ms-wrap" id="ms-region-training"><div class="ms-btn" onclick="toggleMs('region-training')"><span class="ms-label">全部</span><span class="ms-arrow">▼</span></div><div class="ms-drop"></div></div>
@@ -1078,25 +1091,25 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="/equity-board/data.js?t=1796009131506"></script>
-<script src="/penalty-board/data.js?v=1796007636"></script>
-<script src="/penalty-board/training_projects_config.js?v=1796007636"></script>
-<script src="/penalty-board/chargebp_data.js?v=1796007636"></script>
+<script src="/equity-board/data.js?t=1796521666079"></script>
+<script src="/penalty-board/data.js?v=1796513999"></script>
+<script src="/penalty-board/training_projects_config.js?v=1796513999"></script>
+<script src="/penalty-board/chargebp_data.js?v=1796513999"></script>
 <!-- 血压审核/异常跟进 6 列（2026-10-25）：独立数据文件，重建 充换电血压_data.js 不会覆盖 -->
-<script src="/penalty-board/bp_audit_extra.js?v=1796007636"></script>
-<script src="/penalty-board/knife_rider_data.js?v=1796007636"></script>
-<script src="/penalty-board/box_rider_data.js?v=1796007636"></script>
+<script src="/penalty-board/bp_audit_extra.js?v=1796513999"></script>
+<script src="/penalty-board/knife_rider_data.js?v=1796513999"></script>
+<script src="/penalty-board/box_rider_data.js?v=1796513999"></script>
 <!-- 健康证骑手级源（骑手维度执行 tab 发证/到期/剩余天数） -->
 <script src="D:/兴达数据库/在职骑手详情/health_cert_data.js"></script>
 <script src="D:/兴达数据库/在职骑手详情/hc_profile_data.js"></script>
-<script src="/penalty-board/inspection_data.js?v=1796007636"></script>
+<script src="/penalty-board/inspection_data.js?v=1796513999"></script>
 <!-- 巡检平台 · 日维度实时数据（烽火巡检平台抓取聚合，inspection/build_inspection_v2.py 生成） -->
-<script src="/penalty-board/inspection_daily_data.js?v=1796007636"></script>
-<script src="/penalty-board/penalty_weekly.js?v=1796007636"></script>
-<script src="/penalty-board/penalty_monthly.js?v=1796007636"></script>
-<script src="/penalty-board/morning_review_data.js?v=1796007636"></script>
-<script src="/penalty-board/morning_rej_m.js?v=1796007636"></script>
-<script src="/penalty-board/morning_penalty_m.js?v=1796007636"></script>
+<script src="/penalty-board/inspection_daily_data.js?v=1796513999"></script>
+<script src="/penalty-board/penalty_weekly.js?v=1796513999"></script>
+<script src="/penalty-board/penalty_monthly.js?v=1796513999"></script>
+<script src="/penalty-board/morning_review_data.js?v=1796513999"></script>
+<script src="/penalty-board/morning_rej_m.js?v=1796513999"></script>
+<script src="/penalty-board/morning_penalty_m.js?v=1796513999"></script>
 <!-- 截图库 -->
 <script src="/_libs/echarts-5.5.0.min.js"></script>
 <script src="/_libs/html2canvas-1.4.1.min.js"></script>
@@ -5002,7 +5015,14 @@ function renderChargeBPTab() {
     {key:'bp_num',           label:'已上传',   isPct:false, isSumRatio:false},
     {key:'bp_den',           label:'在职骑手', isPct:false, isSumRatio:false},
     {key:'bp_not',           label:'未上传',   isPct:false, isSumRatio:false, isBad:true},
-    /* ── 2026-10-25 新增 6 列（紧随「未上传」之后）────────────────────
+    /* ── 2026-12-05 新增 3 列（血压覆盖率组内，紧随「未上传」之后）
+       口径：血压上报「审核通过 / 系统审核通过」= 通过；「审核不通过 / 系统审核不通过」= 不通过；
+       已提交 / 待审核为未出结果，不计入分母。通过率 = 通过数 ÷ (通过数 + 不通过数)。
+       按骑手去重，取上传日期窗口内最新一条血压记录。 */
+    {key:'bp_pass_num',      label:'通过数',   isPct:false, isSumRatio:false},
+    {key:'bp_pass_rate',     label:'通过率',   isPct:true, isSumRatio:true},
+    {key:'bp_pass_not',      label:'不通过数', isPct:false, isSumRatio:false, isBad:true},
+    /* ── 2026-10-25 新增 6 列（紧随血压覆盖率 7 列之后）────────────────
        数据源：血压审核_extra.js（window.CB_BP_AUDIT），与烽火台自动抓取链路解耦，
        重建 充换电血压_data.js 不会覆盖。未提供数据的站点保持 null → 显示 '-'。
        列宽由 CSS 控制（见 .cb-audit-col），不要在这里塞 <br>，让文字自然折成 2 行。 */
@@ -5027,7 +5047,7 @@ function renderChargeBPTab() {
   ];
   // 两级中文表头：每组=率+分子+分母+未上传，与「早会审核」等看板风格一致
   var headerGroups = [
-    {label:'血压覆盖率',            colspan:4, bgColor:'#c4b5fd', textColor:'#4c1d95'},
+    {label:'血压覆盖率',            colspan:7, bgColor:'#c4b5fd', textColor:'#4c1d95'},
     {label:'测压视频审核',          colspan:3, bgColor:'#fdba74', textColor:'#7c2d12', colClass:'cb-audit-col'},
     {label:'血压异常跟进',          colspan:3, bgColor:'#fecaca', textColor:'#991b1b', colClass:'cb-audit-col'},
     {label:'载具审核通过率', colspan:4, bgColor:'#e5e7eb', textColor:'#374151'},
@@ -5465,14 +5485,19 @@ function cbRebuildIndex(){
 function cbApplyBoard(){
   if(typeof CHARGEBP_DATA !== 'object' || !cbRoster.length) return;
   var agg = {};
-  function slot(s){ if(!agg[s]) agg[s] = {bpN:0,bpD:0,upN:0,upD:0,ckN:0,ckD:0}; return agg[s]; }
+  function slot(s){ if(!agg[s]) agg[s] = {bpN:0,bpD:0,bpPassN:0,bpPassD:0,bpFailN:0,upN:0,upD:0,ckN:0,ckD:0}; return agg[s]; }
   for (var i=0;i<cbRoster.length;i++){ var a = slot(cbNormSite(cbRoster[i][3])); a.bpD++; a.upD++; }
   var rid2site = {};
   for (var i=0;i<cbRoster.length;i++) rid2site[cbRoster[i][4]] = cbNormSite(cbRoster[i][3]);
   Object.keys(cbRidx).forEach(function(rid){
     var o = cbRidx[rid], st = rid2site[rid]; if(!st) return;
     var a = slot(st);
-    if(o.B) a.bpN++;
+    if(o.B){
+      a.bpN++;
+      var bs = o.B[3];
+      if(bs === '审核通过' || bs === '系统审核通过'){ a.bpPassN++; a.bpPassD++; }
+      else if(bs === '审核不通过' || bs === '系统审核不通过'){ a.bpFailN++; a.bpPassD++; }
+    }
     if(o.C || o.S) a.upN++;
     ['C','S'].forEach(function(k){
       var x = o[k]; if(!x) return;
@@ -5491,10 +5516,14 @@ function cbApplyBoard(){
   Object.keys(CHARGEBP_DATA).forEach(function(k){
     var row = CHARGEBP_DATA[k];
     var a = (firstKey[cbNormSite(k)] === k) ? agg[cbNormSite(k)] : null;
-    var bpN=0,bpD=0,upN=0,upD=0,ckN=0,ckD=0;
-    if(a){ bpN=a.bpN; bpD=a.bpD; upN=a.upN; upD=a.upD; ckN=a.ckN; ckD=a.ckD; }
+    var bpN=0,bpD=0,bpPassN=0,bpPassD=0,bpFailN=0,upN=0,upD=0,ckN=0,ckD=0;
+    if(a){ bpN=a.bpN; bpD=a.bpD; bpPassN=a.bpPassN; bpPassD=a.bpPassD; bpFailN=a.bpFailN; upN=a.upN; upD=a.upD; ckN=a.ckN; ckD=a.ckD; }
     row.bp_num=bpN; row.bp_den=bpD; row.bp_rate=rate(bpN,bpD); row.bp_not=bpD-bpN;
     row.bp_rate_num=bpN; row.bp_rate_den=bpD;      // 渲染器 isSumRatio 取 key+'_num'/key+'_den'
+    row.bp_pass_num=bpPassN; row.bp_pass_den=bpPassD;
+    row.bp_pass_rate=rate(bpPassN,bpPassD);
+    row.bp_pass_rate_num=bpPassN; row.bp_pass_rate_den=bpPassD;
+    row.bp_pass_not=bpFailN;   // isBad 配色分母由 badDenKey() 取 bp_pass_den
     row.charge_up_num=upN; row.charge_up_den=upD; row.charge_up_rate=rate(upN,upD); row.charge_up_not=upD-upN;
     row.charge_up_rate_num=upN; row.charge_up_rate_den=upD;
     row.charge_check_num=ckN; row.charge_check_den=ckD; row.charge_check_rate=rate(ckN,ckD);
@@ -5820,17 +5849,36 @@ function getTrainingProjects() {
     seen[id] = true;
     out.push(byId[id] || {id:id, name:p.name || id});
   });
-  // 源里已有但配置未列的项目补到末尾（清单只决定列序，不决定是否展示）
-  source.forEach(function(p) {
-    if (seen[p.id]) return;
-    seen[p.id] = true;
-    out.push(p);
-  });
+  // 🔴 2026-12-02 修复：本月手动配置（fromLocal）= 用户说了算，删除的项目绝不从源数据补回。
+  // 旧逻辑「清单只决定列序，不决定是否展示」会把已删项目重新追加，导致「删除→保存→刷新」后项目还在，
+  // 用户以为没同步。只有非手动配置（首次访问/恢复默认/跨月）才用源数据补全清单。
+  if (!fromLocal) {
+    source.forEach(function(p) {
+      if (seen[p.id]) return;
+      seen[p.id] = true;
+      out.push(p);
+    });
+  }
   return out;
 }
 function saveTrainingProjects(cfg) {
   localStorage.setItem('trainingProjects', JSON.stringify(cfg));
   localStorage.setItem('trainingProjectsMonth', trainingMonthKey());
+  // 🔴 2026-12-02 自动同步：保存后静默下载配置文件到浏览器下载目录，
+  // 由 training_config_watch.py 守护自动替换本地+公网文件并推送，无需手动导出替换。
+  // 用 cfg（用户刚保存的清单），不调 getTrainingProjects()，避免把已删项目又写回去。
+  try {
+    var js = '// 考培项目配置（看板「保存并刷新」自动生成，禁止手改；由守护自动同步本地+公网）\n'
+      + '// 生成时间：' + new Date().toLocaleString('zh-CN') + '\n'
+      + 'window.TRAINING_PROJECTS_CONFIG = ' + JSON.stringify(cfg, null, 1) + ';\n';
+    var blob = new Blob([js], {type: 'text/javascript'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'training_projects_config.js';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  } catch (e) { console.warn('配置自动下载失败（不影响本页生效）:', e); }
 }
 // 导出当前项目配置为 training_projects_config.js（供群推送 headless 环境加载，
 // 使推送截图的项目列与本页 localStorage 配置一致）。下载后放到履约项目目录即可。
@@ -6127,7 +6175,7 @@ function saveTrainingConfigFromModal() {
     trInit();
     trRenderRider(1);
   }
-  var msg = '已保存 ' + cfg.length + ' 个考试项目，看板已刷新。';
+  var msg = '已保存 ' + cfg.length + ' 个考试项目，看板已刷新。\n\n配置文件已自动同步（无需手动导出替换）：本地 D:\\兴达数据库\\履约项目\\training_projects_config.js 与公网会在约 10 秒内自动更新。';
   if (dups.length) msg += '\n\n已自动去掉重复的项目ID：' + dups.join('、');
   if (noSrc.length) {
     msg += '\n\n注意：以下项目在当前「考培-学习明细记录」里还没有数据，列会先显示 0%，'
@@ -6917,6 +6965,12 @@ function openRulesModal() {
 function closeRulesModal() {
   document.getElementById('rulesModal').classList.remove('show');
 }
+function openExamNoticeModal() {
+  document.getElementById('examNoticeModal').classList.add('show');
+}
+function closeExamNoticeModal() {
+  document.getElementById('examNoticeModal').classList.remove('show');
+}
 function openChargeBPRulesModal() {
   document.getElementById('chargeBPRulesModal').classList.add('show');
 }
@@ -6992,6 +7046,74 @@ function closeCheckRulesModal() {
 ③ 签到驳回 = <span class="highlight">100元/站/天</span>
 </li>
 </ol>
+</div>
+</div>
+</div>
+
+<!-- ─── 12月骑手APP考核通知弹窗 ─── -->
+<div class="modal-overlay" id="examNoticeModal" onclick="if(event.target===this)closeExamNoticeModal()">
+<div class="modal-content">
+<div class="modal-header">
+<span class="modal-title">【通知】专送骑手月度重点课程及培训课件更新-12月</span>
+<button class="modal-close" onclick="closeExamNoticeModal()">&times;</button>
+</div>
+<div class="modal-body notice-body">
+<div class="notice-meta">发布时间：2026-12-01 10:17:22</div>
+<div class="notice-box">
+<p>合作伙伴好：</p>
+<p>您好！</p>
+<p>1. 根据最新业务规则，现将新骑手线下培训《专送新骑手培训》、《虚假点送达抓题培训课件》、《加盟骑手配送异常场景处理》、《骑手学习手册》、《骑手规则贴纸》等最新培训课件进行同步，各合作商可在新骑手线下培训中参考使用，具体规则以城市发布的规则为准。</p>
+<p>2. 以下为加盟骑手12月重点课程ID信息，各合作商相关岗位可使用数据看板进行追踪和查看。除以下信息外，培训中心会根据业务重点场景、高频违规等，上线不同风格主题课程，让骑手课程内容实用性和易懂性更强。合作商可结合实际情况，关注骑手各项学习的完成情况，以便帮助骑手养成更好的配送习惯，掌握配送服务知识。</p>
+</div>
+<h4>12月重点课程考核信息</h4>
+<table class="notice-table">
+<thead>
+<tr><th>课程名称</th><th>学习入口</th><th>考核人群</th><th>考核时间</th><th>考核目标</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>新骑手入门测试</td>
+<td>培训中心-新骑手入门-应知应会-新骑手入门测试</td>
+<td>11月26日-12月25日入职骑手</td>
+<td>11月26日-12月31日</td>
+<td>应参通过率95%</td>
+<td>站长服务能力评价</td>
+</tr>
+<tr>
+<td>送达超时相关规则</td>
+<td>培训中心-普通考试-规则申诉-服务规则-送达超时相关规则</td>
+<td>在职骑手（1223（含）前入职骑手）</td>
+<td>12月1日-12月31日</td>
+<td>应参通过率90%</td>
+<td>合作商培训管理指标</td>
+</tr>
+<tr>
+<td>骑手十二月重点关注事项-2026</td>
+<td>培训中心-服务加分-骑手十二月重点关注事项-2026</td>
+<td>在职骑手（1225（含）前入职骑手）</td>
+<td>12月1日-12月31日</td>
+<td>应参通过率95%</td>
+<td>骑手服务分加分</td>
+</tr>
+<tr>
+<td>2026年12月重点规则测评</td>
+<td>培训中心-规则申诉-其他规则-2026年12月重点规则测评</td>
+<td>在职骑手</td>
+<td>12月21日-31日</td>
+<td>重点关注</td>
+<td>/</td>
+</tr>
+</tbody>
+</table>
+<h4>温馨提示</h4>
+<p>▶ 骑手学习进度查询：【数据看板】烽火台-业务管理-培训数据-考培-学习明细记录</p>
+<p>新骑手入门测试应参通过率：通过人数/站点考核时间范围内入职骑手数</p>
+<p>其他培训考核目标：完成人数/应参加人数</p>
+<p>▶ 学习进度跟进：建议每周五对站点重点项目完成情况进行查询和追踪</p>
+<p>注：骑手培训数据均为保密信息，只允许用于骑手培训追踪使用，不能用于其他用途。如有相关问题可联系合作商学习发展中心-李梦（DX8554592）。</p>
+<p>分享链接：<a href="https://wenshu.sankuai.com/file/share/download/704F3012AFCB8188881B03015A1A55FEEC494A0" target="_blank" rel="noopener">https://wenshu.sankuai.com/file/share/download/704F3012AFCB8188881B03015A1A55FEEC494A0</a></p>
+<p>提取密码：<span class="notice-code">9bukrp</span></p>
+<p>需注意：提取密码直接复制即可，建议不要手动输入，多次输错会导致链接被封。</p>
 </div>
 </div>
 </div>
@@ -7500,7 +7622,7 @@ function closeCheckRulesModal() {
         <button class="btn btn-secondary" onclick="resetTrainingConfig()">恢复默认</button>
         <button class="btn btn-secondary" onclick="exportTrainingConfig()" title="把当前项目配置导出为 training_projects_config.js，放到履约项目目录后，群推送截图即与此处配置一致">⬇ 导出配置文件</button>
       </div>
-      <div class="tc-note">提示：左侧填项目ID，右侧填显示名称。保存后立即生效（本月内一直保留，新增的项目即使考培明细里暂时没有数据也会保留，列先显示 0%）；如需恢复本月默认项目，点击"恢复默认"。改完配置后请点「导出配置文件」，把下载的 training_projects_config.js 放到履约项目目录（D:\兴达数据库\履约项目\），群推送截图的项目列才会与本页一致。</div>
+      <div class="tc-note">提示：左侧填项目ID，右侧填显示名称。保存后立即生效（本月内一直保留，新增的项目即使考培明细里暂时没有数据也会保留，列先显示 0%）；如需恢复本月默认项目，点击"恢复默认"。2026-12-02 起已全自动：保存后配置文件会自动下载并同步到本地目录与公网，群推送截图约 10 秒后自动与本页一致，无需手动导出替换（下方「导出配置文件」按钮保留作手动应急）。</div>
       <div class="tc-actions">
         <button class="btn-cancel" onclick="closeTrainingConfigModal()">取消</button>
         <button class="btn-save" onclick="saveTrainingConfigFromModal()">保存并刷新</button>
