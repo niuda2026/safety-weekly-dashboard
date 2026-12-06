@@ -100,6 +100,10 @@ def run(*args):
 def mirror():
     if not (PUB / "index.html").is_file():
         raise SystemExit("_public/index.html 不存在，先跑 _refresh_public.py")
+    # 站点根必须关掉 Jekyll：Jekyll 会跳过一切以 _ 开头的目录，
+    # 而共享库正好在 `_libs/`（chart.js / xlsx / html2canvas / echarts）——
+    # 2026-12-06 实测公网 /_libs/chart.umd-4.4.7.min.js 直接 404，图表只能靠异步 CDN 兜底。
+    (ROOT / ".nojekyll").write_bytes(b"")
     copied = 0
     for name in FILES:
         src = PUB / name
