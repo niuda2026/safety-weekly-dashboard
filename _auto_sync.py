@@ -7,6 +7,7 @@
 
 没有变更时静默退出；失败只写日志，不弹窗。
 """
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -16,9 +17,24 @@ ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "_auto_sync.log"
 
 
+def _clean_env():
+    """剔除宿主注入的代理变量。
+
+    WorkBuddy 会话/定时任务会带 http_proxy=http://127.0.0.1:36804，
+    该代理对 github.com 不通（Empty reply from server / 连接超时），
+    直连 GitHub 才是通的。2026-12-06 连续两次 push 失败就是这个原因。
+    """
+    env = dict(os.environ)
+    for k in ("http_proxy", "https_proxy", "all_proxy",
+              "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+        env.pop(k, None)
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    return env
+
+
 def run(*args):
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace")
+                          encoding="utf-8", errors="replace", env=_clean_env())
 
 
 def log(text):
@@ -38,7 +54,8 @@ def main():
     if commit.returncode:
         log("commit 失败：%s" % (commit.stderr or commit.stdout).strip()[:400])
         return 1
-    push = run("git", "push", "origin", "main")
+    push = run("git", "-c", "http.proxy=", "-c", "https.proxy=",
+               "push", "origin", "main")
     if push.returncode:
         log("push 失败：%s" % (push.stderr or push.stdout).strip()[:400])
         return 1
