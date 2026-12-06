@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
 """把周报看板的最新数据推到公网（GitHub Pages）。
 
-背景：本机每天会自动重算 _public\ 下的数据并 git commit，但没有自动 push，
-公网看板就停在旧版本；工作台的「安全数据周报」是整页内嵌公网看板，所以必须有人推。
-这个脚本只做 add/commit/push，不改任何数据逻辑，也不碰抓数链路。
+链路（2026-12-06 定稿）：
+  _refresh_public.py  → 重算 _public/（源：D:\\兴达数据库 各看板产物）
+  _publish_root.py    → 把 _public/ 镜像到仓库根 + 相对化站点路径
+  git add/commit/push → 推送后约 1 分钟 Pages 生效
+
+历史坑：早先这里只做 add/commit/push，而 Pages 的站点根是**仓库根**，
+构建产物却只落在 _public/，于是公网永远停在一次性手拷的旧版本
+（履约数据明细表 404、保险补贴监控停在 9 月）。别再往回改。
 
 没有变更时静默退出；失败只写日志，不弹窗。
 """
@@ -43,7 +48,30 @@ def log(text):
         fh.write("[%s] %s\n" % (stamp, text))
 
 
+def _step(name, script, *args, timeout=900):
+    """跑同目录下的一个脚本，失败只记日志不中断（拿不到新数据也要能把已有产物推上去）。"""
+    t0 = time.time()
+    try:
+        proc = subprocess.run([sys.executable, str(ROOT / script)] + list(args),
+                              cwd=ROOT, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace",
+                              env=_clean_env(), timeout=timeout)
+        tail = (proc.stdout or "").strip().splitlines()[-1:]
+        log("%s 完成 %.1fs rc=%d %s" % (name, time.time() - t0, proc.returncode,
+                                       (tail[0][:140] if tail else "")))
+        return proc.returncode == 0
+    except Exception as exc:  # noqa: BLE001 - 定时任务不允许抛
+        log("%s 异常 %.1fs %s" % (name, time.time() - t0, str(exc)[:160]))
+        return False
+
+
 def main():
+    # 2026-12-06：补上「重算产物 → 镜像到站点根」两步。
+    # 之前只做 add/commit/push，而构建产物只落 _public/，GitHub Pages 站点根是仓库根，
+    # 结果公网一直停在旧数据（履约明细表 404、保险停在 9 月）。
+    if "--no-refresh" not in sys.argv:
+        _step("重算 _public", "_refresh_public.py")
+    _step("镜像到站点根", "_publish_root.py")
     changed = run("git", "status", "--porcelain").stdout.strip()
     if not changed:
         return 0
