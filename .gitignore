@@ -9,3 +9,7 @@ update_data.bat
 gen_dashboard_data.py
 使用说明.txt
 data/gen_report.json
+
+# 2026-12-06 发布链路日志（不进仓库）
+_refresh_run.log
+_publish_root.log

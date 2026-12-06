@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
+<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796537929';</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Cache-Control" content="public, max-age=60">
+    
+    
     <title>履约安全周报看板</title>
     <!-- 本地库优先（8421 /_libs/ 直供，毫秒级）；公网静态托管无此路径时自动回退 CDN -->
-    <script src="/_libs/xlsx-0.18.5.full.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js';document.head.appendChild(s)"></script>
-    <script src="/_libs/html2canvas-1.4.1.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s)"></script>
-    <script src="/_libs/chart.umd-4.4.7.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';document.head.appendChild(s)"></script>
+    <script src="_libs/xlsx-0.18.5.full.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js';document.head.appendChild(s)"></script>
+    <script src="_libs/html2canvas-1.4.1.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s)"></script>
+    <script src="_libs/chart.umd-4.4.7.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';document.head.appendChild(s)"></script>
     <style>
         :root {
             --bg: #f0f4f8; --card-bg: #ffffff; --card-border: #e2e8f0;
@@ -499,7 +499,7 @@
             <th>第1周</th><th>第2周</th><th>第3周</th><th>第4周</th><th>第5周</th>
             <th class="day-header-speed">6/10</th><th class="day-header-speed">6/11</th><th class="day-header-speed">6/12</th><th class="day-header-speed">6/13</th><th class="day-header-speed">6/14</th><th class="day-header-speed">6/15</th><th class="day-header-speed">6/16</th>
         </tr></thead><tbody></tbody></table></div>
-        <div class="table-wrap"><iframe id="equityFrame" src="/equity-board/index.html" style="width:100%;height:78vh;border:0"></iframe></div>
+        <div class="table-wrap"><iframe id="equityFrame" src="equity-board/index.html" style="width:100%;height:78vh;border:0"></iframe></div>
     </div>
 
     <!-- Rating -->
@@ -528,7 +528,7 @@
             <th>工装检核率<span class="target">≥80%</span></th><th>美团工服率<span class="target">≥92%</span></th><th>美团工服率扣分</th>
         </tr></thead><tbody></tbody></table></div>
         <!-- 嵌入交通安全分组「站长安全评级看板」站维度明细表（只读透出，数据随源自动同步） -->
-        <div class="table-wrap"><iframe id="ratingFrame" src="/equity-board/rating.html" style="width:100%;height:82vh;border:0"></iframe></div>
+        <div class="table-wrap"><iframe id="ratingFrame" src="equity-board/rating.html" style="width:100%;height:82vh;border:0"></iframe></div>
     </div>
 
     <!-- Compliance -->
@@ -560,7 +560,7 @@
             <th>健康证处罚金额</th>
         </tr></thead><tbody></tbody></table></div>
         <!-- 嵌入履约项目看板「履约达成处罚-周度」原样明细表（只读透出，数据随源自动同步；切到本 Tab 才懒加载） -->
-        <div class="table-wrap frame-wrap"><div class="frame-loading" id="loadingPenalty"><div class="spinner"></div><div>明细表加载中…</div><div class="tip">首次加载需读取履约项目全部数据，约 3~8 秒</div></div><iframe id="framePenalty" data-src="/penalty-board/" src="about:blank" style="width:100%;height:82vh;border:0"></iframe></div>
+        <div class="table-wrap frame-wrap"><div class="frame-loading" id="loadingPenalty"><div class="spinner"></div><div>明细表加载中…</div><div class="tip">首次加载需读取履约项目全部数据，约 3~8 秒</div></div><iframe id="framePenalty" data-src="penalty-board/" src="about:blank" style="width:100%;height:82vh;border:0"></iframe></div>
     </div>
 
     <!-- Accident（2026-09-27 改版：对齐履约达成处罚-周度的组织层级表样式与筛选） -->
@@ -1465,7 +1465,7 @@ function getSafetyAttentionRows() {
 function loadEquityDataScript() {
     return new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/equity-board/data.js?t=' + Date.now();
+        s.src = 'equity-board/data.js?v=' + (window.__PUB_VER||Date.now());
         s.onload = function () { try { s.remove(); } catch (e) {} resolve(); };
         s.onerror = function () { try { s.remove(); } catch (e) {} reject(); };
         document.head.appendChild(s);
@@ -1774,7 +1774,7 @@ function loadTrafficDetailInBackground() {
     const files = { redlight: 'data/redlight_data.json', reverse: 'data/reverse_data.json' };
     _trafficDetailPromise = Promise.all(Object.entries(files).map(async ([key, path]) => {
         try {
-            const resp = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+            const resp = await fetch(path + '?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' });
             if (resp.ok) {
                 const parsed = await resp.json();
                 if (Array.isArray(parsed) && parsed.length) store.detailData[key] = parsed;
@@ -4139,28 +4139,43 @@ async function downloadAllData() {
     const btn = document.querySelector('[onclick="downloadAllData()"]');
     const oldText = btn ? btn.textContent : '';
     const setBtn = (t, dis) => { if (btn) { btn.textContent = t; btn.disabled = !!dis; } };
-    setBtn('正在生成…（约1分钟）', true);
+    setBtn('正在准备…', true);
+    // 1) 本机服务在跑时走服务端实时导出（内容最新）
     try {
         const res = await fetch('/export-pdf', { method: 'POST' });
-        let data = {};
-        try { data = await res.json(); } catch (e) { /* 非 JSON（如 404 页面） */ }
-        if (!res.ok || !data.ok) throw new Error(data.message || ('导出失败 HTTP ' + res.status));
-        const a = document.createElement('a');
-        a.href = data.url + '?t=' + Date.now();
-        a.download = data.name || '履约安全周报.pdf';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setBtn('已生成（' + (data.pages || '') + '页），下载中…', true);
-        setTimeout(() => setBtn(oldText, false), 3000);
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.indexOf('json') >= 0) {
+            const data = await res.json();
+            if (data && data.ok && data.url) {
+                const a = document.createElement('a');
+                a.href = data.url + '?t=' + Date.now();
+                a.download = data.name || '履约安全周报.pdf';
+                document.body.appendChild(a); a.click(); a.remove();
+                setBtn('已生成（' + (data.pages || '') + '页），下载中…', true);
+                setTimeout(() => setBtn(oldText, false), 3000);
+                return;
+            }
+        }
+    } catch (e) { /* 静态托管无此接口，走下面的静态 PDF */ }
+    // 2) 静态托管：下载随包发布的整册 PDF
+    const url = '/weekly-report.pdf?t=' + Date.now();
+    try {
+        const head = await fetch(url, { method: 'HEAD' });
+        if (!head.ok) throw new Error('尚未生成（HTTP ' + head.status + '）');
     } catch (e) {
-        console.error('PDF 导出失败:', e);
         setBtn(oldText, false);
-        if (confirm('完整 PDF 导出失败：' + e.message +
+        if (confirm('整册 PDF 暂不可用：' + e.message +
             '\n\n是否改为导出 Excel（只有数据表，不含看板样式）？')) {
             downloadAllDataExcel();
         }
+        return;
     }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '履约安全周报.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setBtn('下载中…', true);
+    setTimeout(() => setBtn(oldText, false), 3000);
 }
 
 // 原「下载所有数据」逻辑：XLSX 多 sheet 纯数据导出，PDF 不可用时的降级方案
@@ -4426,7 +4441,7 @@ async function loadData() {
         // 始终从磁盘刷新明细数据，避免旧 localStorage 缓存阻隔最新明细
         await Promise.all(Object.entries(detailFiles).map(async ([key, path]) => {
             try {
-                const resp = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+                const resp = await fetch(path + '?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' });
                 if (resp.ok) {
                     const parsed = await resp.json();
                     if (Array.isArray(parsed) && parsed.length) store.detailData[key] = parsed;
@@ -4450,7 +4465,7 @@ async function loadData() {
         let diskLoaded = true;
         try {
             await Promise.all(Object.entries(files).map(async ([key, path]) => {
-                const resp = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+                const resp = await fetch(path + '?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' });
                 if (!resp.ok) throw new Error('加载 ' + path + ' 失败');
                 const raw = await resp.json();
                 let processed = processors[key](raw);
@@ -4465,8 +4480,8 @@ async function loadData() {
         // 加载安全事故明细表所需的可选数据：站维度完成单量(M盘) + 手填单元格持久化（缺失不阻断）
         try {
             const [osResp, amResp] = await Promise.all([
-                fetch('data/orders_site.json?t=' + Date.now(), { cache: 'no-store' }),
-                fetch('data/accident_manual.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+                fetch('data/orders_site.json?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' }),
+                fetch('data/accident_manual.json?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' }).catch(() => null)
             ]);
             if (osResp && osResp.ok) { try { ORDERS_SITE = await osResp.json(); } catch (e) { console.warn('orders_site.json 解析失败:', e); } }
             if (amResp && amResp.ok) { try { ACC_MANUAL = await amResp.json(); } catch (e) { console.warn('accident_manual.json 解析失败:', e); } }
@@ -4554,7 +4569,7 @@ setInterval(refreshRatingAttention, 5 * 60 * 1000);
 // 仅读取，绝不改写履约工作台任何文件。
 async function loadPenaltyCompliance() {
     try {
-        const resp = await fetch('/penalty-board/penalty_weekly.js?t=' + Date.now(), { cache: 'no-store' });
+        const resp = await fetch('penalty-board/penalty_weekly.js?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const text = await resp.text();
         // 解析 PENALTY_WEEKLY_ROWS（含 var 声明，用 Function 沙箱取出数组）
@@ -4570,7 +4585,7 @@ async function loadPenaltyCompliance() {
         // 公网静态托管没有后端 API：兜底读 _refresh_public.py 同步来的静态状态文件
         if (!hcClear) {
             try {
-                const hcResp2 = await fetch('/data/penalty_hc_clear_state.json', { cache: 'no-store' });
+                const hcResp2 = await fetch('data/penalty_hc_clear_state.json', { cache: 'no-store' });
                 if (hcResp2.ok) hcClear = await hcResp2.json();
             } catch (e) {}
         }
