@@ -1,6 +1,6 @@
 /* 早会处罚统计 · M盘Excel口径（覆盖 data.js 的 MORNING_TAB_DATA）
- * 由 morning_review/_build_meeting_m.py 生成 2026-12-06 06:32:46
- * 源: _报备和日常早会驳回清单_2026-11-30-2026-12-05(早会时间)_1796509922106.xlsx · 驳回数据 2026-12-01 ~ 2026-12-01
+ * 由 morning_review/_build_meeting_m.py 生成 2026-12-07 06:35:45
+ * 源: _报备和日常早会驳回清单_2026-11-30-2026-12-06(早会时间)_1796596530059.xlsx · 驳回数据 2026-12-01 ~ 2026-12-05
  * 口径: 签到100/仪容仪表100/其余小项50/报备未通过500（与 _build_penalty_m.py 一致）;
  *       未召开/虚假 沿用 data.js 原值（Excel 无此类数据）
  */
@@ -891,13 +891,13 @@ var MORNING_TAB_DATA = {
     "region": "华北一区",
     "subr": "津冀区域",
     "city": "天津",
-    "total_fine": 0,
+    "total_fine": 50,
     "not_held_count": 0,
     "not_held_fine": 0,
     "fake_count": 0,
     "fake_fine": 0,
-    "daily_key_reject": 0,
-    "daily_key_fine": 0,
+    "daily_key_reject": 1.0,
+    "daily_key_fine": 50.0,
     "daily_app_reject": 0,
     "daily_app_fine": 0,
     "daily_sign_reject": 0,
@@ -3156,4 +3156,4 @@ var MORNING_TAB_DATA = {
     "report_fine": 0
   }
 };
-var MORNING_TAB_M_META = {"source": "_报备和日常早会驳回清单_2026-11-30-2026-12-05(早会时间)_1796509922106.xlsx", "from": "2026-12-01", "to": "2026-12-01", "generated_at": "2026-12-06 06:32:46"};
+var MORNING_TAB_M_META = {"source": "_报备和日常早会驳回清单_2026-11-30-2026-12-06(早会时间)_1796596530059.xlsx", "from": "2026-12-01", "to": "2026-12-05", "generated_at": "2026-12-07 06:35:45"};

@@ -1091,25 +1091,25 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1796537929259"></script>
-<script src="data.js?v=1796536936"></script>
-<script src="training_projects_config.js?v=1796536936"></script>
-<script src="chargebp_data.js?v=1796536936"></script>
+<script src="../equity-board/data.js?t=1796610434356"></script>
+<script src="data.js?v=1796601562"></script>
+<script src="training_projects_config.js?v=1796601562"></script>
+<script src="chargebp_data.js?v=1796601562"></script>
 <!-- 血压审核/异常跟进 6 列（2026-10-25）：独立数据文件，重建 充换电血压_data.js 不会覆盖 -->
-<script src="bp_audit_extra.js?v=1796536936"></script>
-<script src="knife_rider_data.js?v=1796536936"></script>
-<script src="box_rider_data.js?v=1796536936"></script>
+<script src="bp_audit_extra.js?v=1796601562"></script>
+<script src="knife_rider_data.js?v=1796601562"></script>
+<script src="box_rider_data.js?v=1796601562"></script>
 <!-- 健康证骑手级源（骑手维度执行 tab 发证/到期/剩余天数） -->
 <script src="D:/兴达数据库/在职骑手详情/health_cert_data.js"></script>
 <script src="D:/兴达数据库/在职骑手详情/hc_profile_data.js"></script>
-<script src="inspection_data.js?v=1796536936"></script>
+<script src="inspection_data.js?v=1796601562"></script>
 <!-- 巡检平台 · 日维度实时数据（烽火巡检平台抓取聚合，inspection/build_inspection_v2.py 生成） -->
-<script src="inspection_daily_data.js?v=1796536936"></script>
-<script src="penalty_weekly.js?v=1796536936"></script>
-<script src="penalty_monthly.js?v=1796536936"></script>
-<script src="morning_review_data.js?v=1796536936"></script>
-<script src="morning_rej_m.js?v=1796536936"></script>
-<script src="morning_penalty_m.js?v=1796536936"></script>
+<script src="inspection_daily_data.js?v=1796601562"></script>
+<script src="penalty_weekly.js?v=1796601562"></script>
+<script src="penalty_monthly.js?v=1796601562"></script>
+<script src="morning_review_data.js?v=1796601562"></script>
+<script src="morning_rej_m.js?v=1796601562"></script>
+<script src="morning_penalty_m.js?v=1796601562"></script>
 <!-- 截图库 -->
 <script src="../_libs/echarts-5.5.0.min.js"></script>
 <script src="../_libs/html2canvas-1.4.1.min.js"></script>
@@ -3127,7 +3127,7 @@ function penaltyDefaultDates(kind) {
   return (kind === 'week') ? {box:'36周31日~6日', eq:'9月W4周', hc:'9月'} : {box:'月度', eq:'月度', hc:'月度'};
 }
 function penaltyGetDates(kind) {
-  var FIXED = {"week": {"box": "44周26日~1日", "eq": "11月W4周", "hc": "11月"}, "month": {"box": "月度", "eq": "月度", "hc": "月度"}};
+  var FIXED = {"week": {"box": "45周2日~8日", "eq": "12月W1周", "hc": "11月"}, "month": {"box": "月度", "eq": "月度", "hc": "月度"}};
   return FIXED[kind] || FIXED.week;
 }
 // 编辑保存时把全量 week/month 日期 POST 到 8421 共享 state（best-effort，失败不影响本地）
