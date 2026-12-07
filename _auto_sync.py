@@ -38,9 +38,20 @@ def _clean_env():
     return env
 
 
-def run(*args):
-    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", env=_clean_env())
+def _no_window():
+    """pythonw 定时任务拉起的子进程必须禁建控制台，否则每 5 分钟弹一次黑框。"""
+    if os.name == "nt":
+        return {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
+    return {}
+
+
+def run(*args, timeout=180):
+    try:
+        return subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", env=_clean_env(),
+                              timeout=timeout, **_no_window())
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(args, -1, "", "timeout")
 
 
 def log(text):
@@ -56,7 +67,7 @@ def _step(name, script, *args, timeout=900):
         proc = subprocess.run([sys.executable, str(ROOT / script)] + list(args),
                               cwd=ROOT, capture_output=True, text=True,
                               encoding="utf-8", errors="replace",
-                              env=_clean_env(), timeout=timeout)
+                              env=_clean_env(), timeout=timeout, **_no_window())
         tail = (proc.stdout or "").strip().splitlines()[-1:]
         log("%s 完成 %.1fs rc=%d %s" % (name, time.time() - t0, proc.returncode,
                                        (tail[0][:140] if tail else "")))

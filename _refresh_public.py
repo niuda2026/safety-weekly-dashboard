@@ -38,6 +38,13 @@ import subprocess
 import sys
 import time
 
+
+def _no_window():
+    if os.name == "nt":
+        return {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
+    return {}
+
+
 PROJECT = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(PROJECT, "_public")
 D = r"D:\兴达数据库"
@@ -171,7 +178,7 @@ def step1_equity_slim():
         log("  slim 已是最新（mtime >= 源），跳过重建")
     elif node and os.path.isfile(SLIM_BUILDER):
         r = subprocess.run([node, SLIM_BUILDER, TRAFFIC_DATA_JS, SLIM_OUT, ESCORT_JS],
-                           capture_output=True, timeout=180)
+                           capture_output=True, timeout=180, **_no_window())
         if r.returncode != 0:
             log("  [失败] build_equity_slim: %s" % r.stderr.decode("utf-8", "ignore")[:300])
             return
@@ -531,7 +538,8 @@ def step6b_weekly_pdf():
     t0 = time.time()
     env = dict(os.environ)
     env["NODE_PATH"] = r"C:\Users\牛艳朝\.workbuddy\binaries\node\workspace\node_modules"
-    r = subprocess.run([node, script, out_dir], capture_output=True, timeout=900, env=env)
+    r = subprocess.run([node, script, out_dir], capture_output=True, timeout=900, env=env,
+                       **_no_window())
     out = (r.stdout or b"").decode("utf-8", "ignore")
     err = (r.stderr or b"").decode("utf-8", "ignore")
     if r.returncode != 0:

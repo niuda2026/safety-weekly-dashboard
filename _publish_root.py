@@ -92,9 +92,19 @@ def log(text):
         fh.write(line + "\n")
 
 
-def run(*args):
-    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", env=clean_env())
+def _no_window():
+    if os.name == "nt":
+        return {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
+    return {}
+
+
+def run(*args, timeout=180):
+    try:
+        return subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", env=clean_env(),
+                              timeout=timeout, **_no_window())
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(args, -1, "", "timeout")
 
 
 def mirror():
