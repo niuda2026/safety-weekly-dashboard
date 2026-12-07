@@ -88,10 +88,17 @@ def main():
     if commit.returncode:
         log("commit 失败：%s" % (commit.stderr or commit.stdout).strip()[:400])
         return 1
-    push = run("git", "-c", "http.proxy=", "-c", "https.proxy=",
-               "push", "origin", "main")
-    if push.returncode:
-        log("push 失败：%s" % (push.stderr or push.stdout).strip()[:400])
+    # GitHub 偶发 Connection reset（10:32 实测一次），重试 3 次再放弃。
+    push = None
+    for attempt in range(3):
+        push = run("git", "-c", "http.proxy=", "-c", "https.proxy=",
+                   "push", "origin", "main")
+        if not push.returncode:
+            break
+        if attempt < 2:
+            time.sleep(5)
+    if push is None or push.returncode:
+        log("push 失败（重试3次）：%s" % ((push.stderr or push.stdout).strip()[:400] if push else ''))
         return 1
     log("已同步公网：%s 个文件" % len(changed.splitlines()))
     return 0
