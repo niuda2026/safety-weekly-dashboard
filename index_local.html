@@ -499,7 +499,7 @@
             <th>第1周</th><th>第2周</th><th>第3周</th><th>第4周</th><th>第5周</th>
             <th class="day-header-speed">6/10</th><th class="day-header-speed">6/11</th><th class="day-header-speed">6/12</th><th class="day-header-speed">6/13</th><th class="day-header-speed">6/14</th><th class="day-header-speed">6/15</th><th class="day-header-speed">6/16</th>
         </tr></thead><tbody></tbody></table></div>
-        <div class="table-wrap"><iframe id="equityFrame" src="/equity-board/index.html" style="width:100%;height:78vh;border:0"></iframe></div>
+        <div class="table-wrap"><iframe id="equityFrame" data-src="/equity-board/index.html" src="about:blank" style="width:100%;height:78vh;border:0"></iframe></div>
     </div>
 
     <!-- Rating -->
@@ -528,7 +528,7 @@
             <th>工装检核率<span class="target">≥80%</span></th><th>美团工服率<span class="target">≥92%</span></th><th>美团工服率扣分</th>
         </tr></thead><tbody></tbody></table></div>
         <!-- 嵌入交通安全分组「站长安全评级看板」站维度明细表（只读透出，数据随源自动同步） -->
-        <div class="table-wrap"><iframe id="ratingFrame" src="/equity-board/rating.html" style="width:100%;height:82vh;border:0"></iframe></div>
+        <div class="table-wrap"><iframe id="ratingFrame" data-src="/equity-board/rating.html" src="about:blank" style="width:100%;height:82vh;border:0"></iframe></div>
     </div>
 
     <!-- Compliance -->
@@ -1536,7 +1536,20 @@ function applySafetyTabFilter() {
 function pushSafetyFilterToFrame(f) {
     const frame = document.getElementById('equityFrame');
     const w = frame && frame.contentWindow;
-    if (!w || !w.sfState || !w.sfState.equity || typeof w.applyFilter !== 'function') return;
+    // 🔴 2026-12-07 懒加载后 iframe 可能尚未就绪：轮询等待，就绪后再推当前筛选。
+    if (!w || !w.sfState || !w.sfState.equity || typeof w.applyFilter !== 'function') {
+        if (frame && !frame._equityPushTimer) {
+            frame._equityPushTimer = setInterval(function () {
+                if (frame.contentWindow && frame.contentWindow.sfState &&
+                    frame.contentWindow.sfState.equity && typeof frame.contentWindow.applyFilter === 'function') {
+                    clearInterval(frame._equityPushTimer); frame._equityPushTimer = null;
+                    applySafetyTabFilter();
+                }
+            }, 300);
+            setTimeout(function () { if (frame._equityPushTimer) { clearInterval(frame._equityPushTimer); frame._equityPushTimer = null; } }, 20000);
+        }
+        return;
+    }
     let site = f.station ? [f.station] : [];
     let city = f.city ? [f.city] : [];
     // 搜索框：优先匹配站点名；无匹配时回退匹配城市名（明细表本身无搜索框，映射到多选条件）
@@ -3831,6 +3844,14 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         this.classList.add('active');
         document.getElementById('panel-' + this.dataset.tab).classList.add('active');
+        // 🔴 2026-12-07 懒加载：safety/rating 两个 300KB+ 大表 iframe 仅在切到该 tab 时才加载，
+        // 不再首屏并发抢占主线程（原来导致遮罩 30~50 秒才撤）。
+        if (this.dataset.tab === 'safety' || this.dataset.tab === 'rating') {
+            var lazy = document.getElementById(this.dataset.tab === 'safety' ? 'equityFrame' : 'ratingFrame');
+            if (lazy && lazy.getAttribute('src') === 'about:blank' && lazy.dataset.src) {
+                lazy.src = lazy.dataset.src + '?t=' + Date.now();
+            }
+        }
         loadInsuranceFrame(this.dataset.tab);
         // 顶部说明卡（2026-11-07 按需求精简）：
         //   履约数据 / 安全事故        → 不再显示卡片
