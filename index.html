@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796613441';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796613141';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796612841';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796612541';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796612241';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796611941';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796611641';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796611341';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796611041';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796610740';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796610589';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796610433';</script><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796537929';</script>
+<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1796613741';</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="public, max-age=60">
@@ -4437,22 +4437,10 @@ async function loadData() {
             equipmentDetail: 'data/equipment_detail.json',
             health: 'data/health_violation.json'
         };
-        // Load detail data from JSON files, always refreshing from disk (data/ is authoritative)
-        // 始终从磁盘刷新明细数据，避免旧 localStorage 缓存阻隔最新明细
-        await Promise.all(Object.entries(detailFiles).map(async ([key, path]) => {
-            try {
-                const resp = await fetch(path + '?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' });
-                if (resp.ok) {
-                    const parsed = await resp.json();
-                    if (Array.isArray(parsed) && parsed.length) store.detailData[key] = parsed;
-                }
-            } catch(e) {}
-        }));
-        // 2026-11-02 提速：闯红灯/逆行明细（公网合计约 1.4MB）只用于「站点明细弹窗趋势图」
-        // 与导出 Excel，不参与首屏渲染 → 改为首屏之后后台加载，不再堵住出数。
+        // 🔴 2026-12-07 提速：原 3 组串行 Promise.all（明细6 + 主4 + 可选2）合并为一次并发拉取。
+        // 本地 8421 每个 JSON <20ms，串行 3 轮 + 浏览器往返是首屏主要等待；并发后只等 1 轮。
+        // 2026-11-02 闯红灯/逆行明细（约1.4MB）不参与首屏，仍后台加载。
         loadTrafficDetailInBackground();
-
-        // 优先从本地 JSON 文件加载最新数据（保证 data/ 下修正后的数据生效）
         const files = {
             safety: 'data/safety_rights.json',
             rating: 'data/station_rating.json',
@@ -4462,30 +4450,45 @@ async function loadData() {
         const processors = { safety: processSafety, rating: processRating, compliance: processCompliance, accident: processAccident };
         const fillH = { safety: ['大区','分区','城市'], rating: ['大区','分区','城市'], compliance: ['大区','分区'], accident: ['大区','分区'] };
 
-        let diskLoaded = true;
-        try {
-            await Promise.all(Object.entries(files).map(async ([key, path]) => {
+        // 明细数据 + 主表数据 + 可选数据，全部并发拉取；处理仍在结果返回后按原口径执行。
+        const allPaths = {};
+        Object.entries(detailFiles).forEach(([key, path]) => { allPaths['detail:' + key] = path; });
+        Object.entries(files).forEach(([key, path]) => { allPaths['main:' + key] = path; });
+        allPaths['opt:orders'] = 'data/orders_site.json';
+        allPaths['opt:accidentManual'] = 'data/accident_manual.json';
+        const fetched = {};
+        await Promise.all(Object.entries(allPaths).map(async ([tag, path]) => {
+            try {
                 const resp = await fetch(path + '?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' });
-                if (!resp.ok) throw new Error('加载 ' + path + ' 失败');
-                const raw = await resp.json();
+                fetched[tag] = resp.ok ? await resp.json() : null;
+            } catch (e) { fetched[tag] = null; }
+        }));
+
+        // 明细（原逻辑：仅在返回非空数组时覆盖）
+        Object.entries(detailFiles).forEach(([key]) => {
+            const v = fetched['detail:' + key];
+            if (Array.isArray(v) && v.length) store.detailData[key] = v;
+        });
+
+        // 主表（原逻辑：任一失败即回退 localStorage）
+        let diskLoaded = true;
+        Object.entries(files).forEach(([key]) => {
+            const raw = fetched['main:' + key];
+            if (raw === null) { diskLoaded = false; return; }
+            try {
                 let processed = processors[key](raw);
                 processed = fillHierarchy(processed, fillH[key]);
                 store[key] = processed;
-            }));
-        } catch (e) {
-            diskLoaded = false;
-            console.warn('磁盘 JSON 加载失败，回退到本地缓存:', e);
-        }
+            } catch (e) { diskLoaded = false; console.warn('处理 ' + key + ' 失败:', e); }
+        });
+        if (!diskLoaded) console.warn('磁盘 JSON 加载不完整，检查本地缓存回退');
 
-        // 加载安全事故明细表所需的可选数据：站维度完成单量(M盘) + 手填单元格持久化（缺失不阻断）
+        // 可选数据（缺失不阻断）
         try {
-            const [osResp, amResp] = await Promise.all([
-                fetch('data/orders_site.json?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' }),
-                fetch('data/accident_manual.json?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' }).catch(() => null)
-            ]);
-            if (osResp && osResp.ok) { try { ORDERS_SITE = await osResp.json(); } catch (e) { console.warn('orders_site.json 解析失败:', e); } }
-            if (amResp && amResp.ok) { try { ACC_MANUAL = await amResp.json(); } catch (e) { console.warn('accident_manual.json 解析失败:', e); } }
-            if (!ACC_MANUAL || typeof ACC_MANUAL !== 'object') ACC_MANUAL = {};
+            const osRaw = fetched['opt:orders'];
+            if (osRaw) ORDERS_SITE = osRaw;
+            const amRaw = fetched['opt:accidentManual'];
+            ACC_MANUAL = (amRaw && typeof amRaw === 'object') ? amRaw : {};
         } catch (e) { /* 可选数据缺失，忽略 */ }
 
         // 仅当磁盘 JSON 加载失败时，才回退到 localStorage 旧数据

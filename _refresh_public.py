@@ -439,7 +439,7 @@ PUBLIC_DOWNLOAD_FN = '''async function downloadAllData() {
 
 
 def publicize_index(src_html):
-    """把本地 index.html 改写成公网静态版。
+    """把本地 index_local.html 改写成公网静态版。
 
     - downloadAllData 换成公网版（静态 PDF 兜底）
     - 去掉仅本地服务才有的实时入口
@@ -468,6 +468,9 @@ def publicize_index(src_html):
                  "?v=' + (window.__PUB_VER||Date.now()), { cache: 'default' }", out)
     out = out.replace("'/equity-board/data.js?t=' + Date.now()",
                       "'/equity-board/data.js?v=' + (window.__PUB_VER||Date.now())")
+    # 2026-12-07：先剥离历史累积的注入脚本（曾因根目录被镜像覆盖而堆了 13 个 flag），
+    # 保证每次生成的公网版只带 1 个版本戳。
+    out = re.sub(r"<script>window\.__PUBLIC_STATIC=true;window\.__PUB_VER='[^']*';</script>", "", out)
     flag = "<script>window.__PUBLIC_STATIC=true;window.__PUB_VER='%s';</script>" % ver
     if '<head>' in out:
         out = out.replace('<head>', '<head>' + flag, 1)
@@ -484,7 +487,12 @@ def step6_weekly(with_pdf=False):
         if cp_json_min(f, os.path.join(PUB, "data", os.path.basename(f))):
             n += 1
     log("  data/*.json 共 %d 个（已去空白压缩）" % n)
-    with open(os.path.join(PROJECT, "index.html"), encoding="utf-8") as fh:
+    # 🔴 2026-12-07：本地 8421 读 index_local.html（实时源），公网从它生成静态版。
+    # 根 index.html 是上一轮公网镜像产物，已从它身上剥离注入；以本地源为准避免循环累积。
+    local_src = os.path.join(PROJECT, "index_local.html")
+    if not os.path.exists(local_src):
+        local_src = os.path.join(PROJECT, "index.html")
+    with open(local_src, encoding="utf-8") as fh:
         html = fh.read()
     out = os.path.join(PUB, "index.html")
     with open(out, "w", encoding="utf-8", newline="") as fh:

@@ -781,9 +781,12 @@ class SyncHandler(http.server.SimpleHTTPRequestHandler):
         if path.startswith("/_libs/"):
             self._serve_traffic_file(TRAFFIC_LIBS_DIR, path[len("/_libs/"):])
             return
-        # 首页 HTML 加 no-store：保证每次打开都拉最新（改完即时生效，满足「实时更新」）
-        if path in ('/', '/index.html', '/安全数据周报看板.html'):
-            rel = 'index.html' if path in ('/', '/index.html') else '安全数据周报看板.html'
+        # 🔴 2026-12-07：首页固定读 index_local.html（干净的本地实时源）。
+        # 根 index.html / 安全数据周报看板.html 是公网镜像/历史副本，被 publicize_index 注入
+        # __PUBLIC_STATIC + 固定 __PUB_VER → 本地误走公网缓存链路，数据不实时。
+        # 本地源走 ?t=Date.now() + no-store，每次读盘最新；公网仍从本地源生成静态版。
+        if path in ('/', '/index.html', '/index_local.html', '/安全数据周报看板.html'):
+            rel = 'index_local.html' if path != '/安全数据周报看板.html' else '安全数据周报看板.html'
             self._serve_nostore_file(PROJECT_DIR, rel)
             return
         # 其余走原有静态服务（本项目的 data/ 等）
