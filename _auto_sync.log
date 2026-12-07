@@ -680,3 +680,9 @@
 [2026-12-08 06:17:27] 已同步公网：13 个文件
 [2026-12-08 06:22:21] 重算 _public 完成 0.2s rc=0 === 完成，耗时 0.2s。下一步：workbuddy_sites_deploy(directory=_public) ===
 [2026-12-08 06:22:21] 镜像到站点根 完成 0.2s rc=0 [2026-12-08 06:22:21] === 结束，耗时 0.1s（未推送） ===
+[2026-12-08 06:24:14] push 失败（重试3次）：error: RPC failed; curl 55 Send failure: Connection was reset
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+[2026-12-08 06:27:21] 重算 _public 完成 0.2s rc=0 === 完成，耗时 0.2s。下一步：workbuddy_sites_deploy(directory=_public) ===
+[2026-12-08 06:27:21] 镜像到站点根 完成 0.2s rc=0 [2026-12-08 06:27:21] === 结束，耗时 0.1s（未推送） ===
