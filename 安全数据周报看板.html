@@ -4515,7 +4515,7 @@ async function loadData() {
         // compliance.json 里的旧罚款数（如 ¥2,750），看起来像"没更新"。
         await Promise.race([
             loadPenaltyCompliance(),
-            new Promise(function (r) { setTimeout(r, 6000); })
+            new Promise(function (r) { setTimeout(r, 20000); })
         ]);
         document.getElementById('loadingOverlay').classList.add('hidden');
         // Update date display for default data (use current date)
