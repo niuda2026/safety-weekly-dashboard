@@ -4386,6 +4386,10 @@ async function syncToPublic() {
 }
 
 async function loadData() {
+    // 🔴 2026-12-07：处罚周度数据（penalty_weekly.js + 健康证清空状态）与下方 JSON 并发拉取。
+    // 只预取数据，不在这里渲染；renderAll 之后再用预取结果覆盖合规面板，避免重复渲染。
+    var penaltyPromise = (typeof fetchPenaltyComplianceData === 'function') ? fetchPenaltyComplianceData() : null;
+    if (penaltyPromise && typeof penaltyPromise.catch === 'function') penaltyPromise.catch(function () {});
     try {
         // Check localStorage for uploaded data first
         const savedData = localStorage.getItem('dashboardData');
@@ -4516,17 +4520,17 @@ async function loadData() {
         // 🔴 2026-12-07：处罚加载与主表 fetch 并行发起（见 loadData 开头 penaltyPromise），
         // 这里只 await 已在进行中的 promise —— 本地 <50ms，不再是串行 6 秒等待。
         // 保留「覆盖完成后撤遮罩」避免闪旧罚款数。
+        var penaltyData = null;
         if (typeof penaltyPromise !== 'undefined' && penaltyPromise) {
-            await Promise.race([
+            penaltyData = await Promise.race([
                 penaltyPromise,
-                new Promise(function (r) { setTimeout(r, 6000); })
-            ]);
-        } else {
-            await Promise.race([
-                loadPenaltyCompliance(),
-                new Promise(function (r) { setTimeout(r, 6000); })
+                new Promise(function (r) { setTimeout(r, 3000); r(null); })
             ]);
         }
+        await Promise.race([
+            loadPenaltyCompliance(penaltyData),
+            new Promise(function (r) { setTimeout(r, 3000); })
+        ]);
         document.getElementById('loadingOverlay').classList.add('hidden');
         // Update date display for default data (use current date)
         updateDataDateDisplay(null);
@@ -4562,38 +4566,30 @@ setInterval(refreshRatingAttention, 5 * 60 * 1000);
 // ===== 履约达成处罚周度（只读透出 D:\兴达数据库\履约项目\penalty_weekly.js）=====
 // 周报看板「履约数据」面板（明细表 + 总公司/大区 KPI 卡片 + 重点关注）直接从此数据取值（2026-09-27 新增）。
 // 仅读取，绝不改写履约工作台任何文件。
-async function loadPenaltyCompliance() {
+// 🔴 2026-12-07 拆分：fetch 与渲染分离，fetch 可与主表 JSON 并发发起。
+async function fetchPenaltyComplianceData() {
     try {
         const resp = await fetch('penalty-board/penalty_weekly.js?t=' + Date.now(), { cache: 'no-store' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const text = await resp.text();
-        // 解析 PENALTY_WEEKLY_ROWS（含 var 声明，用 Function 沙箱取出数组）
         const rows = (new Function(text + '\n;return PENALTY_WEEKLY_ROWS;'))();
         if (!Array.isArray(rows) || !rows.length) throw new Error('空数据');
-        // 2026-11-16 健康证一键清空共享状态：工作台点清空/恢复时会把口径写到 8421。
-        // 生成戳必须与当前 penalty_weekly.js 一致才生效；下期数据重生成后自动失效（不用手动恢复）。
         let hcClear = null;
         try {
             const hcResp = await fetch('/api/penalty-hc-clear', { cache: 'no-store' });
             if (hcResp.ok) hcClear = await hcResp.json();
         } catch (e) {}
-        // 公网静态托管没有后端 API：兜底读 _refresh_public.py 同步来的静态状态文件
         if (!hcClear) {
             try {
-                const hcResp2 = await fetch('data/penalty_hc_clear_state.json', { cache: 'no-store' });
+                const hcResp2 = await fetch('data/penalty_hc_clear_state.json?t=' + Date.now(), { cache: 'no-store' });
                 if (hcResp2.ok) hcClear = await hcResp2.json();
             } catch (e) {}
         }
-        let meta = null;
-        try { meta = (new Function(text + '\n;return (typeof PENALTY_WEEKLY_META!=="undefined"?PENALTY_WEEKLY_META:null);'))(); } catch (e) {}
-        // 2026-11-22 改「保持到手动恢复」：只看共享 state 的 cleared，不再比对 curStamp。
-        // 旧逻辑用 generated_at 比对，数据每天重建就自动失效，清空撑不过一天。
         const hcCleared = !!(hcClear && hcClear.cleared === true);
         const F = (v) => (v === undefined || v === '' || v === null) ? 0 : v;
         const blankRate = (v) => (v === '' || v === undefined || v === null) ? '' : v;
         const mapped = rows.map(r => ({
             大区: r['大区'] || '', 分区: r['分区'] || '', 区域: r['区域'] || '',
-            // 健康证清空时：总罚款扣掉健康证那一项，健康证列本身置空（与工作台同口径，源数据 r 不变）
             甲方预计总罚款: F(r['上周预计总罚款']) - (hcCleared ? F(r['健康证处罚金额']) : 0),
             早会驳回数: F(r['上周驳回数']), 早会罚款: F(r['上周罚款']),
             自检驳回: F(r['上周自检驳回']), 自检罚款: F(r['上周自检罚款']),
@@ -4606,19 +4602,27 @@ async function loadPenaltyCompliance() {
             健康证处罚金额: hcCleared ? 0 : F(r['健康证处罚金额'])
         }));
         fillHierarchy(mapped, ['大区', '分区']);
+        return mapped;
+    } catch (e) {
+        console.warn('[履约处罚周度] 预取失败，沿用 compliance.json 数据:', e);
+        return null;
+    }
+}
+
+async function loadPenaltyCompliance(prefetched) {
+    try {
+        const mapped = (prefetched && prefetched.length) ? prefetched : await fetchPenaltyComplianceData();
+        if (!mapped || !mapped.length) return;
         store.compliance = mapped;
-        // 重渲染合规面板（明细表 + 总公司/大区 KPI 卡片 + 区域卡片）
         renderComplianceTable(store.compliance);
-        // 重点关注（城市罚款合计）
         renderComplianceFineAttention(getFilteredData('compliance'));
-        // 刷新合规筛选下拉
         if (typeof populateSelect === 'function') {
             populateSelect('complianceRegion', getUnique(store.compliance, '大区'));
             updateCascadingFilters('compliance');
         }
-        console.log('[履约处罚周度] 已从 penalty_weekly.js 加载', mapped.length, '行');
+        console.log('[履约处罚周度] 已覆盖合规面板', mapped.length, '行');
     } catch (e) {
-        console.warn('[履约处罚周度] 加载失败，沿用 compliance.json 数据:', e);
+        console.warn('[履约处罚周度] 覆盖失败，沿用 compliance.json 数据:', e);
     }
 }
 </script>
