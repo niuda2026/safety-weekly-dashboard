@@ -6,7 +6,7 @@ window.MONTHLY_SUMMARY = {
   "2026-11",
   "2026-12"
  ],
- "updated": "2026-12-12 06:54:19",
+ "updated": "2026-12-12 07:15:19",
  "sites": [
   {
    "level": "total",
@@ -178,9 +178,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.55
     },
     "redlight": {
-     "num": 543627,
-     "den": 3227539,
-     "rate": 16.84
+     "num": 598369,
+     "den": 3551047,
+     "rate": 16.85
     },
     "reverse": {
      "num": 135944171,
@@ -375,9 +375,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.23
     },
     "redlight": {
-     "num": 38803,
-     "den": 269529,
-     "rate": 14.4
+     "num": 42461,
+     "den": 295218,
+     "rate": 14.38
     },
     "reverse": {
      "num": 11312113,
@@ -572,9 +572,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.23
     },
     "redlight": {
-     "num": 38803,
-     "den": 269529,
-     "rate": 14.4
+     "num": 42461,
+     "den": 295218,
+     "rate": 14.38
     },
     "reverse": {
      "num": 11312113,
@@ -769,9 +769,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.61
     },
     "redlight": {
-     "num": 3471,
-     "den": 27929,
-     "rate": 12.43
+     "num": 3739,
+     "den": 30575,
+     "rate": 12.23
     },
     "reverse": {
      "num": 570215,
@@ -966,9 +966,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.44
     },
     "redlight": {
-     "num": 319,
-     "den": 3875,
-     "rate": 8.23
+     "num": 351,
+     "den": 4242,
+     "rate": 8.27
     },
     "reverse": {
      "num": 148966,
@@ -1163,9 +1163,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.02
     },
     "redlight": {
-     "num": 570,
-     "den": 2584,
-     "rate": 22.06
+     "num": 623,
+     "den": 2847,
+     "rate": 21.88
     },
     "reverse": {
      "num": 1712091,
@@ -1360,9 +1360,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.32
     },
     "redlight": {
-     "num": 1012,
-     "den": 4964,
-     "rate": 20.39
+     "num": 1119,
+     "den": 5447,
+     "rate": 20.54
     },
     "reverse": {
      "num": 718258,
@@ -1557,9 +1557,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.8
     },
     "redlight": {
-     "num": 3094,
-     "den": 22852,
-     "rate": 13.54
+     "num": 3407,
+     "den": 25273,
+     "rate": 13.48
     },
     "reverse": {
      "num": 831291,
@@ -1754,9 +1754,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.07
     },
     "redlight": {
-     "num": 6684,
-     "den": 46025,
-     "rate": 14.52
+     "num": 7257,
+     "den": 50204,
+     "rate": 14.46
     },
     "reverse": {
      "num": 602871,
@@ -1951,9 +1951,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.84
     },
     "redlight": {
-     "num": 2524,
-     "den": 12154,
-     "rate": 20.77
+     "num": 2792,
+     "den": 13315,
+     "rate": 20.97
     },
     "reverse": {
      "num": 219462,
@@ -2148,9 +2148,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.19
     },
     "redlight": {
-     "num": 6507,
-     "den": 30175,
-     "rate": 21.56
+     "num": 7158,
+     "den": 33103,
+     "rate": 21.62
     },
     "reverse": {
      "num": 1048633,
@@ -2345,9 +2345,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.22
     },
     "redlight": {
-     "num": 1096,
-     "den": 8511,
-     "rate": 12.88
+     "num": 1218,
+     "den": 9317,
+     "rate": 13.07
     },
     "reverse": {
      "num": 330443,
@@ -2542,9 +2542,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.08
     },
     "redlight": {
-     "num": 5754,
-     "den": 19909,
-     "rate": 28.9
+     "num": 6297,
+     "den": 21729,
+     "rate": 28.98
     },
     "reverse": {
      "num": 897184,
@@ -2739,9 +2739,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.5
     },
     "redlight": {
-     "num": 3665,
-     "den": 17418,
-     "rate": 21.04
+     "num": 3977,
+     "den": 18950,
+     "rate": 20.99
     },
     "reverse": {
      "num": 1018670,
@@ -2936,8 +2936,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.29
     },
     "redlight": {
-     "num": 1044,
-     "den": 58973,
+     "num": 1145,
+     "den": 64513,
      "rate": 1.77
     },
     "reverse": {
@@ -3133,9 +3133,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.34
     },
     "redlight": {
-     "num": 393,
-     "den": 2486,
-     "rate": 15.81
+     "num": 436,
+     "den": 2747,
+     "rate": 15.87
     },
     "reverse": {
      "num": 1826195,
@@ -3330,9 +3330,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.37
     },
     "redlight": {
-     "num": 2134,
-     "den": 7846,
-     "rate": 27.2
+     "num": 2346,
+     "den": 8679,
+     "rate": 27.03
     },
     "reverse": {
      "num": 466017,
@@ -3527,9 +3527,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.17
     },
     "redlight": {
-     "num": 71,
-     "den": 740,
-     "rate": 9.59
+     "num": 79,
+     "den": 810,
+     "rate": 9.75
     },
     "reverse": {
      "num": 16591,
@@ -3724,9 +3724,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.57
     },
     "redlight": {
-     "num": 4,
-     "den": 11,
-     "rate": 36.36
+     "num": 5,
+     "den": 12,
+     "rate": 41.67
     },
     "reverse": {
      "num": 8562,
@@ -3921,9 +3921,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.0
     },
     "redlight": {
-     "num": 27,
-     "den": 152,
-     "rate": 17.76
+     "num": 28,
+     "den": 172,
+     "rate": 16.28
     },
     "reverse": {
      "num": 16697,
@@ -4119,8 +4119,8 @@ window.MONTHLY_SUMMARY = {
     },
     "redlight": {
      "num": 10,
-     "den": 160,
-     "rate": 6.25
+     "den": 181,
+     "rate": 5.52
     },
     "reverse": {
      "num": 5815,
@@ -4315,9 +4315,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.26
     },
     "redlight": {
-     "num": 55,
-     "den": 415,
-     "rate": 13.25
+     "num": 65,
+     "den": 451,
+     "rate": 14.41
     },
     "reverse": {
      "num": 10088,
@@ -4512,9 +4512,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.38
     },
     "redlight": {
-     "num": 47,
-     "den": 193,
-     "rate": 24.35
+     "num": 51,
+     "den": 211,
+     "rate": 24.17
     },
     "reverse": {
      "num": 4374,
@@ -4710,8 +4710,8 @@ window.MONTHLY_SUMMARY = {
     },
     "redlight": {
      "num": 2,
-     "den": 608,
-     "rate": 0.33
+     "den": 669,
+     "rate": 0.3
     },
     "reverse": {
      "num": 7803,
@@ -4906,9 +4906,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.98
     },
     "redlight": {
-     "num": 102,
-     "den": 444,
-     "rate": 22.97
+     "num": 109,
+     "den": 494,
+     "rate": 22.06
     },
     "reverse": {
      "num": 26908,
@@ -5103,9 +5103,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.87
     },
     "redlight": {
-     "num": 49,
-     "den": 235,
-     "rate": 20.85
+     "num": 55,
+     "den": 267,
+     "rate": 20.6
     },
     "reverse": {
      "num": 15146,
@@ -5300,9 +5300,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.42
     },
     "redlight": {
-     "num": 7576,
-     "den": 42372,
-     "rate": 17.88
+     "num": 8386,
+     "den": 46672,
+     "rate": 17.97
     },
     "reverse": {
      "num": 4871508,
@@ -5497,9 +5497,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.42
     },
     "redlight": {
-     "num": 7576,
-     "den": 42372,
-     "rate": 17.88
+     "num": 8386,
+     "den": 46672,
+     "rate": 17.97
     },
     "reverse": {
      "num": 4871508,
@@ -5694,9 +5694,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.16
     },
     "redlight": {
-     "num": 917,
-     "den": 9970,
-     "rate": 9.2
+     "num": 1034,
+     "den": 11002,
+     "rate": 9.4
     },
     "reverse": {
      "num": 81851,
@@ -5891,9 +5891,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.14
     },
     "redlight": {
-     "num": 1583,
-     "den": 8370,
-     "rate": 18.91
+     "num": 1731,
+     "den": 9145,
+     "rate": 18.93
     },
     "reverse": {
      "num": 1548762,
@@ -6050,9 +6050,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.48
     },
     "redlight": {
-     "num": 1287,
-     "den": 7417,
-     "rate": 17.35
+     "num": 1411,
+     "den": 8135,
+     "rate": 17.34
     },
     "reverse": {
      "num": 1650581,
@@ -6247,9 +6247,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.02
     },
     "redlight": {
-     "num": 196,
-     "den": 987,
-     "rate": 19.86
+     "num": 226,
+     "den": 1094,
+     "rate": 20.66
     },
     "reverse": {
      "num": 108939,
@@ -6406,9 +6406,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.84
     },
     "redlight": {
-     "num": 3541,
-     "den": 15516,
-     "rate": 22.82
+     "num": 3929,
+     "den": 17176,
+     "rate": 22.87
     },
     "reverse": {
      "num": 1470599,
@@ -6565,9 +6565,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.27
     },
     "redlight": {
-     "num": 52,
-     "den": 112,
-     "rate": 46.43
+     "num": 55,
+     "den": 120,
+     "rate": 45.83
     },
     "reverse": {
      "num": 10776,
@@ -6762,9 +6762,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.32
     },
     "redlight": {
-     "num": 12937,
-     "den": 58543,
-     "rate": 22.1
+     "num": 14195,
+     "den": 64568,
+     "rate": 21.98
     },
     "reverse": {
      "num": 2343269,
@@ -6959,9 +6959,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.32
     },
     "redlight": {
-     "num": 12937,
-     "den": 58543,
-     "rate": 22.1
+     "num": 14195,
+     "den": 64568,
+     "rate": 21.98
     },
     "reverse": {
      "num": 2343269,
@@ -7156,9 +7156,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.47
     },
     "redlight": {
-     "num": 3783,
-     "den": 14449,
-     "rate": 26.18
+     "num": 4143,
+     "den": 16110,
+     "rate": 25.72
     },
     "reverse": {
      "num": 565777,
@@ -7353,9 +7353,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.11
     },
     "redlight": {
-     "num": 4641,
-     "den": 21826,
-     "rate": 21.26
+     "num": 5101,
+     "den": 24100,
+     "rate": 21.17
     },
     "reverse": {
      "num": 862125,
@@ -7550,9 +7550,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.37
     },
     "redlight": {
-     "num": 2837,
-     "den": 14967,
-     "rate": 18.96
+     "num": 3113,
+     "den": 16351,
+     "rate": 19.04
     },
     "reverse": {
      "num": 382962,
@@ -7747,9 +7747,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.07
     },
     "redlight": {
-     "num": 1676,
-     "den": 7301,
-     "rate": 22.96
+     "num": 1838,
+     "den": 8007,
+     "rate": 22.95
     },
     "reverse": {
      "num": 532405,
@@ -7944,9 +7944,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.99
     },
     "redlight": {
-     "num": 67312,
-     "den": 556222,
-     "rate": 12.1
+     "num": 74220,
+     "den": 613942,
+     "rate": 12.09
     },
     "reverse": {
      "num": 19614781,
@@ -8141,9 +8141,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.24
     },
     "redlight": {
-     "num": 3992,
-     "den": 29746,
-     "rate": 13.42
+     "num": 4438,
+     "den": 32936,
+     "rate": 13.47
     },
     "reverse": {
      "num": 1244063,
@@ -8338,9 +8338,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.24
     },
     "redlight": {
-     "num": 3992,
-     "den": 29746,
-     "rate": 13.42
+     "num": 4438,
+     "den": 32936,
+     "rate": 13.47
     },
     "reverse": {
      "num": 1244063,
@@ -8535,9 +8535,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.03
     },
     "redlight": {
-     "num": 62743,
-     "den": 522680,
-     "rate": 12.0
+     "num": 69143,
+     "den": 576823,
+     "rate": 11.99
     },
     "reverse": {
      "num": 17889538,
@@ -8732,9 +8732,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.1
     },
     "redlight": {
-     "num": 4835,
-     "den": 34580,
-     "rate": 13.98
+     "num": 5327,
+     "den": 37995,
+     "rate": 14.02
     },
     "reverse": {
      "num": 1668803,
@@ -8929,9 +8929,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.05
     },
     "redlight": {
-     "num": 2685,
-     "den": 22987,
-     "rate": 11.68
+     "num": 2965,
+     "den": 25456,
+     "rate": 11.65
     },
     "reverse": {
      "num": 876935,
@@ -9126,9 +9126,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.1
     },
     "redlight": {
-     "num": 2814,
-     "den": 21452,
-     "rate": 13.12
+     "num": 3064,
+     "den": 23739,
+     "rate": 12.91
     },
     "reverse": {
      "num": 808568,
@@ -9323,9 +9323,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.17
     },
     "redlight": {
-     "num": 6262,
-     "den": 41820,
-     "rate": 14.97
+     "num": 6917,
+     "den": 46170,
+     "rate": 14.98
     },
     "reverse": {
      "num": 1231892,
@@ -9520,9 +9520,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.36
     },
     "redlight": {
-     "num": 3462,
-     "den": 35867,
-     "rate": 9.65
+     "num": 3818,
+     "den": 39469,
+     "rate": 9.67
     },
     "reverse": {
      "num": 1076783,
@@ -9717,9 +9717,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.03
     },
     "redlight": {
-     "num": 5812,
-     "den": 59843,
-     "rate": 9.71
+     "num": 6400,
+     "den": 65958,
+     "rate": 9.7
     },
     "reverse": {
      "num": 2245651,
@@ -9914,9 +9914,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.04
     },
     "redlight": {
-     "num": 6628,
-     "den": 56698,
-     "rate": 11.69
+     "num": 7252,
+     "den": 62453,
+     "rate": 11.61
     },
     "reverse": {
      "num": 1211649,
@@ -10111,9 +10111,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.29
     },
     "redlight": {
-     "num": 1949,
-     "den": 29117,
-     "rate": 6.69
+     "num": 2168,
+     "den": 32288,
+     "rate": 6.71
     },
     "reverse": {
      "num": 1198133,
@@ -10308,9 +10308,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.1
     },
     "redlight": {
-     "num": 1946,
-     "den": 19946,
-     "rate": 9.76
+     "num": 2115,
+     "den": 22021,
+     "rate": 9.6
     },
     "reverse": {
      "num": 692476,
@@ -10506,8 +10506,8 @@ window.MONTHLY_SUMMARY = {
     },
     "redlight": {
      "num": 3,
-     "den": 170,
-     "rate": 1.76
+     "den": 186,
+     "rate": 1.61
     },
     "reverse": {
      "num": 4644,
@@ -10702,9 +10702,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.16
     },
     "redlight": {
-     "num": 417,
-     "den": 2633,
-     "rate": 15.84
+     "num": 455,
+     "den": 2868,
+     "rate": 15.86
     },
     "reverse": {
      "num": 171292,
@@ -10899,9 +10899,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.1
     },
     "redlight": {
-     "num": 7543,
-     "den": 56536,
-     "rate": 13.34
+     "num": 8299,
+     "den": 62437,
+     "rate": 13.29
     },
     "reverse": {
      "num": 2084669,
@@ -11096,9 +11096,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.4
     },
     "redlight": {
-     "num": 7027,
-     "den": 47458,
-     "rate": 14.81
+     "num": 7828,
+     "den": 52838,
+     "rate": 14.82
     },
     "reverse": {
      "num": 1887567,
@@ -11293,9 +11293,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.1
     },
     "redlight": {
-     "num": 6613,
-     "den": 46068,
-     "rate": 14.35
+     "num": 7294,
+     "den": 50719,
+     "rate": 14.38
     },
     "reverse": {
      "num": 1416934,
@@ -11490,9 +11490,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.98
     },
     "redlight": {
-     "num": 4178,
-     "den": 44353,
-     "rate": 9.42
+     "num": 4607,
+     "den": 48779,
+     "rate": 9.44
     },
     "reverse": {
      "num": 1182321,
@@ -11687,9 +11687,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.81
     },
     "redlight": {
-     "num": 569,
-     "den": 3152,
-     "rate": 18.05
+     "num": 631,
+     "den": 3447,
+     "rate": 18.31
     },
     "reverse": {
      "num": 131221,
@@ -11884,9 +11884,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.0
     },
     "redlight": {
-     "num": 577,
-     "den": 3796,
-     "rate": 15.2
+     "num": 639,
+     "den": 4183,
+     "rate": 15.28
     },
     "reverse": {
      "num": 481180,
@@ -12081,9 +12081,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.0
     },
     "redlight": {
-     "num": 577,
-     "den": 3796,
-     "rate": 15.2
+     "num": 639,
+     "den": 4183,
+     "rate": 15.28
     },
     "reverse": {
      "num": 481180,
@@ -12278,9 +12278,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.48
     },
     "redlight": {
-     "num": 64065,
-     "den": 357639,
-     "rate": 17.91
+     "num": 69964,
+     "den": 392307,
+     "rate": 17.83
     },
     "reverse": {
      "num": 19159778,
@@ -12475,9 +12475,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.65
     },
     "redlight": {
-     "num": 15786,
-     "den": 86503,
-     "rate": 18.25
+     "num": 17265,
+     "den": 94770,
+     "rate": 18.22
     },
     "reverse": {
      "num": 7404191,
@@ -12672,9 +12672,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.3
     },
     "redlight": {
-     "num": 4263,
-     "den": 21481,
-     "rate": 19.85
+     "num": 4662,
+     "den": 23466,
+     "rate": 19.87
     },
     "reverse": {
      "num": 1163738,
@@ -12869,9 +12869,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.84
     },
     "redlight": {
-     "num": 1227,
-     "den": 6503,
-     "rate": 18.87
+     "num": 1351,
+     "den": 7156,
+     "rate": 18.88
     },
     "reverse": {
      "num": 473418,
@@ -13066,9 +13066,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.56
     },
     "redlight": {
-     "num": 607,
-     "den": 4188,
-     "rate": 14.49
+     "num": 666,
+     "den": 4573,
+     "rate": 14.56
     },
     "reverse": {
      "num": 583128,
@@ -13263,9 +13263,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.43
     },
     "redlight": {
-     "num": 1053,
-     "den": 6969,
-     "rate": 15.11
+     "num": 1148,
+     "den": 7608,
+     "rate": 15.09
     },
     "reverse": {
      "num": 635909,
@@ -13460,9 +13460,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.56
     },
     "redlight": {
-     "num": 1121,
-     "den": 6211,
-     "rate": 18.05
+     "num": 1206,
+     "den": 6770,
+     "rate": 17.81
     },
     "reverse": {
      "num": 1077500,
@@ -13657,9 +13657,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.98
     },
     "redlight": {
-     "num": 857,
-     "den": 4163,
-     "rate": 20.59
+     "num": 939,
+     "den": 4603,
+     "rate": 20.4
     },
     "reverse": {
      "num": 861668,
@@ -13854,9 +13854,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.27
     },
     "redlight": {
-     "num": 3067,
-     "den": 17293,
-     "rate": 17.74
+     "num": 3346,
+     "den": 18989,
+     "rate": 17.62
     },
     "reverse": {
      "num": 808298,
@@ -14051,9 +14051,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.9
     },
     "redlight": {
-     "num": 842,
-     "den": 4885,
-     "rate": 17.24
+     "num": 948,
+     "den": 5405,
+     "rate": 17.54
     },
     "reverse": {
      "num": 615070,
@@ -14248,9 +14248,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.19
     },
     "redlight": {
-     "num": 1782,
-     "den": 8633,
-     "rate": 20.64
+     "num": 1938,
+     "den": 9474,
+     "rate": 20.46
     },
     "reverse": {
      "num": 542068,
@@ -14445,9 +14445,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.87
     },
     "redlight": {
-     "num": 953,
-     "den": 6080,
-     "rate": 15.67
+     "num": 1047,
+     "den": 6623,
+     "rate": 15.81
     },
     "reverse": {
      "num": 612685,
@@ -14643,8 +14643,8 @@ window.MONTHLY_SUMMARY = {
     },
     "redlight": {
      "num": 14,
-     "den": 97,
-     "rate": 14.43
+     "den": 103,
+     "rate": 13.59
     },
     "reverse": {
      "num": 30709,
@@ -14839,9 +14839,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.36
     },
     "redlight": {
-     "num": 8169,
-     "den": 44633,
-     "rate": 18.3
+     "num": 8898,
+     "den": 48931,
+     "rate": 18.18
     },
     "reverse": {
      "num": 1472221,
@@ -15036,9 +15036,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.36
     },
     "redlight": {
-     "num": 8169,
-     "den": 44633,
-     "rate": 18.3
+     "num": 8898,
+     "den": 48931,
+     "rate": 18.18
     },
     "reverse": {
      "num": 1472221,
@@ -15233,9 +15233,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.63
     },
     "redlight": {
-     "num": 8162,
-     "den": 60550,
-     "rate": 13.48
+     "num": 8876,
+     "den": 66290,
+     "rate": 13.39
     },
     "reverse": {
      "num": 1891869,
@@ -15430,9 +15430,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.56
     },
     "redlight": {
-     "num": 5119,
-     "den": 40928,
-     "rate": 12.51
+     "num": 5574,
+     "den": 44840,
+     "rate": 12.43
     },
     "reverse": {
      "num": 1147484,
@@ -15627,9 +15627,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.69
     },
     "redlight": {
-     "num": 460,
-     "den": 4260,
-     "rate": 10.8
+     "num": 499,
+     "den": 4655,
+     "rate": 10.72
     },
     "reverse": {
      "num": 207985,
@@ -15824,9 +15824,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.75
     },
     "redlight": {
-     "num": 2583,
-     "den": 15362,
-     "rate": 16.81
+     "num": 2803,
+     "den": 16795,
+     "rate": 16.69
     },
     "reverse": {
      "num": 536400,
@@ -16021,9 +16021,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.47
     },
     "redlight": {
-     "num": 8181,
-     "den": 37063,
-     "rate": 22.07
+     "num": 8921,
+     "den": 40642,
+     "rate": 21.95
     },
     "reverse": {
      "num": 1863221,
@@ -16218,9 +16218,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.35
     },
     "redlight": {
-     "num": 4800,
-     "den": 20408,
-     "rate": 23.52
+     "num": 5226,
+     "den": 22319,
+     "rate": 23.42
     },
     "reverse": {
      "num": 951195,
@@ -16415,9 +16415,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.63
     },
     "redlight": {
-     "num": 3381,
-     "den": 16655,
-     "rate": 20.3
+     "num": 3695,
+     "den": 18323,
+     "rate": 20.17
     },
     "reverse": {
      "num": 912026,
@@ -16612,9 +16612,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.02
     },
     "redlight": {
-     "num": 12964,
-     "den": 61959,
-     "rate": 20.92
+     "num": 14124,
+     "den": 67928,
+     "rate": 20.79
     },
     "reverse": {
      "num": 4377839,
@@ -16809,9 +16809,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.52
     },
     "redlight": {
-     "num": 2528,
-     "den": 11944,
-     "rate": 21.17
+     "num": 2741,
+     "den": 13111,
+     "rate": 20.91
     },
     "reverse": {
      "num": 900259,
@@ -17006,9 +17006,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.84
     },
     "redlight": {
-     "num": 1064,
-     "den": 5047,
-     "rate": 21.08
+     "num": 1145,
+     "den": 5524,
+     "rate": 20.73
     },
     "reverse": {
      "num": 311716,
@@ -17203,9 +17203,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.41
     },
     "redlight": {
-     "num": 4375,
-     "den": 20773,
-     "rate": 21.06
+     "num": 4773,
+     "den": 22820,
+     "rate": 20.92
     },
     "reverse": {
      "num": 1198305,
@@ -17400,9 +17400,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.79
     },
     "redlight": {
-     "num": 1258,
-     "den": 6227,
-     "rate": 20.2
+     "num": 1404,
+     "den": 6890,
+     "rate": 20.38
     },
     "reverse": {
      "num": 334717,
@@ -17597,9 +17597,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.76
     },
     "redlight": {
-     "num": 1626,
-     "den": 8246,
-     "rate": 19.72
+     "num": 1777,
+     "den": 9007,
+     "rate": 19.73
     },
     "reverse": {
      "num": 988156,
@@ -17794,9 +17794,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.19
     },
     "redlight": {
-     "num": 2113,
-     "den": 9722,
-     "rate": 21.73
+     "num": 2284,
+     "den": 10576,
+     "rate": 21.6
     },
     "reverse": {
      "num": 644686,
@@ -17991,9 +17991,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.01
     },
     "redlight": {
-     "num": 7436,
-     "den": 42527,
-     "rate": 17.49
+     "num": 8176,
+     "den": 46852,
+     "rate": 17.45
     },
     "reverse": {
      "num": 1690410,
@@ -18188,9 +18188,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.06
     },
     "redlight": {
-     "num": 2103,
-     "den": 11347,
-     "rate": 18.53
+     "num": 2288,
+     "den": 12384,
+     "rate": 18.48
     },
     "reverse": {
      "num": 405204,
@@ -18385,9 +18385,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.93
     },
     "redlight": {
-     "num": 2605,
-     "den": 12868,
-     "rate": 20.24
+     "num": 2870,
+     "den": 14229,
+     "rate": 20.17
     },
     "reverse": {
      "num": 457891,
@@ -18582,8 +18582,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.91
     },
     "redlight": {
-     "num": 273,
-     "den": 2278,
+     "num": 304,
+     "den": 2538,
      "rate": 11.98
     },
     "reverse": {
@@ -18779,9 +18779,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.25
     },
     "redlight": {
-     "num": 2455,
-     "den": 16034,
-     "rate": 15.31
+     "num": 2714,
+     "den": 17701,
+     "rate": 15.33
     },
     "reverse": {
      "num": 669423,
@@ -18976,9 +18976,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.11
     },
     "redlight": {
-     "num": 3367,
-     "den": 24404,
-     "rate": 13.8
+     "num": 3704,
+     "den": 26894,
+     "rate": 13.77
     },
     "reverse": {
      "num": 460027,
@@ -19173,9 +19173,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.11
     },
     "redlight": {
-     "num": 3367,
-     "den": 24404,
-     "rate": 13.8
+     "num": 3704,
+     "den": 26894,
+     "rate": 13.77
     },
     "reverse": {
      "num": 460027,
@@ -19370,8 +19370,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.37
     },
     "redlight": {
-     "num": 103044,
-     "den": 534740,
+     "num": 113170,
+     "den": 587416,
      "rate": 19.27
     },
     "reverse": {
@@ -19567,9 +19567,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.91
     },
     "redlight": {
-     "num": 24179,
-     "den": 139668,
-     "rate": 17.31
+     "num": 26639,
+     "den": 153531,
+     "rate": 17.35
     },
     "reverse": {
      "num": 2423117,
@@ -19764,9 +19764,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.77
     },
     "redlight": {
-     "num": 11553,
-     "den": 66148,
-     "rate": 17.47
+     "num": 12743,
+     "den": 72833,
+     "rate": 17.5
     },
     "reverse": {
      "num": 956222,
@@ -19961,9 +19961,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.18
     },
     "redlight": {
-     "num": 8761,
-     "den": 50298,
-     "rate": 17.42
+     "num": 9662,
+     "den": 55203,
+     "rate": 17.5
     },
     "reverse": {
      "num": 944961,
@@ -20158,9 +20158,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.76
     },
     "redlight": {
-     "num": 3865,
-     "den": 23222,
-     "rate": 16.64
+     "num": 4234,
+     "den": 25495,
+     "rate": 16.61
     },
     "reverse": {
      "num": 521934,
@@ -20355,9 +20355,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.87
     },
     "redlight": {
-     "num": 17510,
-     "den": 88465,
-     "rate": 19.79
+     "num": 19174,
+     "den": 97310,
+     "rate": 19.7
     },
     "reverse": {
      "num": 2964214,
@@ -20552,9 +20552,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.83
     },
     "redlight": {
-     "num": 2815,
-     "den": 16941,
-     "rate": 16.62
+     "num": 3091,
+     "den": 18642,
+     "rate": 16.58
     },
     "reverse": {
      "num": 469869,
@@ -20749,9 +20749,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.8
     },
     "redlight": {
-     "num": 547,
-     "den": 4336,
-     "rate": 12.62
+     "num": 584,
+     "den": 4771,
+     "rate": 12.24
     },
     "reverse": {
      "num": 19629,
@@ -20946,9 +20946,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.43
     },
     "redlight": {
-     "num": 6056,
-     "den": 32365,
-     "rate": 18.71
+     "num": 6650,
+     "den": 35442,
+     "rate": 18.76
     },
     "reverse": {
      "num": 957446,
@@ -21143,9 +21143,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.4
     },
     "redlight": {
-     "num": 8092,
-     "den": 34823,
-     "rate": 23.24
+     "num": 8849,
+     "den": 38455,
+     "rate": 23.01
     },
     "reverse": {
      "num": 1517270,
@@ -21340,8 +21340,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.74
     },
     "redlight": {
-     "num": 61355,
-     "den": 306607,
+     "num": 67357,
+     "den": 336575,
      "rate": 20.01
     },
     "reverse": {
@@ -21537,9 +21537,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.83
     },
     "redlight": {
-     "num": 10986,
-     "den": 49986,
-     "rate": 21.98
+     "num": 12000,
+     "den": 54687,
+     "rate": 21.94
     },
     "reverse": {
      "num": 1831464,
@@ -21734,8 +21734,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.72
     },
     "redlight": {
-     "num": 3818,
-     "den": 26725,
+     "num": 4170,
+     "den": 29180,
      "rate": 14.29
     },
     "reverse": {
@@ -21931,9 +21931,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.86
     },
     "redlight": {
-     "num": 6843,
-     "den": 31119,
-     "rate": 21.99
+     "num": 7483,
+     "den": 34242,
+     "rate": 21.85
     },
     "reverse": {
      "num": 423368,
@@ -22128,9 +22128,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.22
     },
     "redlight": {
-     "num": 4190,
-     "den": 29691,
-     "rate": 14.11
+     "num": 4589,
+     "den": 32478,
+     "rate": 14.13
     },
     "reverse": {
      "num": 398238,
@@ -22325,9 +22325,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.08
     },
     "redlight": {
-     "num": 6010,
-     "den": 29077,
-     "rate": 20.67
+     "num": 6634,
+     "den": 32079,
+     "rate": 20.68
     },
     "reverse": {
      "num": 642492,
@@ -22522,9 +22522,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.28
     },
     "redlight": {
-     "num": 3550,
-     "den": 15485,
-     "rate": 22.93
+     "num": 3897,
+     "den": 17055,
+     "rate": 22.85
     },
     "reverse": {
      "num": 233948,
@@ -22719,9 +22719,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.36
     },
     "redlight": {
-     "num": 2912,
-     "den": 16169,
-     "rate": 18.01
+     "num": 3192,
+     "den": 17645,
+     "rate": 18.09
     },
     "reverse": {
      "num": 449550,
@@ -22916,9 +22916,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.68
     },
     "redlight": {
-     "num": 4170,
-     "den": 18925,
-     "rate": 22.03
+     "num": 4604,
+     "den": 21000,
+     "rate": 21.92
     },
     "reverse": {
      "num": 992700,
@@ -23113,9 +23113,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.27
     },
     "redlight": {
-     "num": 6891,
-     "den": 33486,
-     "rate": 20.58
+     "num": 7601,
+     "den": 37005,
+     "rate": 20.54
     },
     "reverse": {
      "num": 684196,
@@ -23310,9 +23310,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.27
     },
     "redlight": {
-     "num": 4250,
-     "den": 18028,
-     "rate": 23.57
+     "num": 4652,
+     "den": 19658,
+     "rate": 23.66
     },
     "reverse": {
      "num": 338695,
@@ -23507,9 +23507,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.39
     },
     "redlight": {
-     "num": 7735,
-     "den": 37916,
-     "rate": 20.4
+     "num": 8535,
+     "den": 41546,
+     "rate": 20.54
     },
     "reverse": {
      "num": 657368,
@@ -23704,9 +23704,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.02
     },
     "redlight": {
-     "num": 66395,
-     "den": 341422,
-     "rate": 19.45
+     "num": 73438,
+     "den": 376721,
+     "rate": 19.49
     },
     "reverse": {
      "num": 12939318,
@@ -23901,9 +23901,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.21
     },
     "redlight": {
-     "num": 3980,
-     "den": 37845,
-     "rate": 10.52
+     "num": 4353,
+     "den": 41621,
+     "rate": 10.46
     },
     "reverse": {
      "num": 2362821,
@@ -24098,9 +24098,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.1
     },
     "redlight": {
-     "num": 1224,
-     "den": 13672,
-     "rate": 8.95
+     "num": 1341,
+     "den": 15003,
+     "rate": 8.94
     },
     "reverse": {
      "num": 505380,
@@ -24295,9 +24295,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.46
     },
     "redlight": {
-     "num": 1498,
-     "den": 12458,
-     "rate": 12.02
+     "num": 1641,
+     "den": 13711,
+     "rate": 11.97
     },
     "reverse": {
      "num": 1116062,
@@ -24416,9 +24416,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.91
     },
     "redlight": {
-     "num": 1258,
-     "den": 11715,
-     "rate": 10.74
+     "num": 1371,
+     "den": 12907,
+     "rate": 10.62
     },
     "reverse": {
      "num": 741379,
@@ -24613,9 +24613,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.62
     },
     "redlight": {
-     "num": 2452,
-     "den": 16369,
-     "rate": 14.98
+     "num": 2658,
+     "den": 17924,
+     "rate": 14.83
     },
     "reverse": {
      "num": 987384,
@@ -24810,8 +24810,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.7
     },
     "redlight": {
-     "num": 399,
-     "den": 2129,
+     "num": 438,
+     "den": 2337,
      "rate": 18.74
     },
     "reverse": {
@@ -25007,9 +25007,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.66
     },
     "redlight": {
-     "num": 1522,
-     "den": 11272,
-     "rate": 13.5
+     "num": 1654,
+     "den": 12355,
+     "rate": 13.39
     },
     "reverse": {
      "num": 622656,
@@ -25204,9 +25204,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.36
     },
     "redlight": {
-     "num": 531,
-     "den": 2968,
-     "rate": 17.89
+     "num": 566,
+     "den": 3232,
+     "rate": 17.51
     },
     "reverse": {
      "num": 189728,
@@ -25401,9 +25401,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.84
     },
     "redlight": {
-     "num": 52508,
-     "den": 254347,
-     "rate": 20.64
+     "num": 58177,
+     "den": 280767,
+     "rate": 20.72
     },
     "reverse": {
      "num": 7006134,
@@ -25598,9 +25598,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.94
     },
     "redlight": {
-     "num": 3440,
-     "den": 21448,
-     "rate": 16.04
+     "num": 3850,
+     "den": 23626,
+     "rate": 16.3
     },
     "reverse": {
      "num": 451583,
@@ -25795,9 +25795,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.72
     },
     "redlight": {
-     "num": 5293,
-     "den": 28476,
-     "rate": 18.59
+     "num": 5895,
+     "den": 31639,
+     "rate": 18.63
     },
     "reverse": {
      "num": 716452,
@@ -25992,9 +25992,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.86
     },
     "redlight": {
-     "num": 3785,
-     "den": 22709,
-     "rate": 16.67
+     "num": 4177,
+     "den": 25039,
+     "rate": 16.68
     },
     "reverse": {
      "num": 472287,
@@ -26189,9 +26189,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.05
     },
     "redlight": {
-     "num": 6604,
-     "den": 32288,
-     "rate": 20.45
+     "num": 7314,
+     "den": 35634,
+     "rate": 20.53
     },
     "reverse": {
      "num": 916786,
@@ -26386,8 +26386,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.63
     },
     "redlight": {
-     "num": 1237,
-     "den": 6246,
+     "num": 1357,
+     "den": 6852,
      "rate": 19.8
     },
     "reverse": {
@@ -26583,9 +26583,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.12
     },
     "redlight": {
-     "num": 9836,
-     "den": 39608,
-     "rate": 24.83
+     "num": 10797,
+     "den": 43371,
+     "rate": 24.89
     },
     "reverse": {
      "num": 878590,
@@ -26780,9 +26780,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.76
     },
     "redlight": {
-     "num": 7369,
-     "den": 33482,
-     "rate": 22.01
+     "num": 8190,
+     "den": 37067,
+     "rate": 22.1
     },
     "reverse": {
      "num": 1081556,
@@ -26977,9 +26977,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.91
     },
     "redlight": {
-     "num": 5863,
-     "den": 25233,
-     "rate": 23.24
+     "num": 6504,
+     "den": 27902,
+     "rate": 23.31
     },
     "reverse": {
      "num": 712855,
@@ -27174,9 +27174,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.62
     },
     "redlight": {
-     "num": 4782,
-     "den": 23319,
-     "rate": 20.51
+     "num": 5240,
+     "den": 25596,
+     "rate": 20.47
     },
     "reverse": {
      "num": 776237,
@@ -27371,9 +27371,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.87
     },
     "redlight": {
-     "num": 1455,
-     "den": 6233,
-     "rate": 23.34
+     "num": 1641,
+     "den": 6954,
+     "rate": 23.6
     },
     "reverse": {
      "num": 244220,
@@ -27568,9 +27568,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.87
     },
     "redlight": {
-     "num": 2844,
-     "den": 15305,
-     "rate": 18.58
+     "num": 3212,
+     "den": 17087,
+     "rate": 18.8
     },
     "reverse": {
      "num": 510782,
@@ -27765,9 +27765,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.27
     },
     "redlight": {
-     "num": 7455,
-     "den": 32861,
-     "rate": 22.69
+     "num": 8250,
+     "den": 36409,
+     "rate": 22.66
     },
     "reverse": {
      "num": 2582979,
@@ -27962,9 +27962,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.12
     },
     "redlight": {
-     "num": 319,
-     "den": 1062,
-     "rate": 30.04
+     "num": 355,
+     "den": 1178,
+     "rate": 30.14
     },
     "reverse": {
      "num": 142334,
@@ -28159,9 +28159,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.9
     },
     "redlight": {
-     "num": 104,
-     "den": 435,
-     "rate": 23.91
+     "num": 117,
+     "den": 484,
+     "rate": 24.17
     },
     "reverse": {
      "num": 78883,
@@ -28356,9 +28356,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.42
     },
     "redlight": {
-     "num": 1223,
-     "den": 3965,
-     "rate": 30.84
+     "num": 1351,
+     "den": 4351,
+     "rate": 31.05
     },
     "reverse": {
      "num": 263726,
@@ -28553,9 +28553,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.02
     },
     "redlight": {
-     "num": 1620,
-     "den": 7038,
-     "rate": 23.02
+     "num": 1796,
+     "den": 7817,
+     "rate": 22.98
     },
     "reverse": {
      "num": 739782,
@@ -28750,9 +28750,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.77
     },
     "redlight": {
-     "num": 1239,
-     "den": 5701,
-     "rate": 21.73
+     "num": 1368,
+     "den": 6308,
+     "rate": 21.69
     },
     "reverse": {
      "num": 668019,
@@ -28947,9 +28947,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.99
     },
     "redlight": {
-     "num": 2942,
-     "den": 14593,
-     "rate": 20.16
+     "num": 3255,
+     "den": 16199,
+     "rate": 20.09
     },
     "reverse": {
      "num": 682822,
@@ -29145,8 +29145,8 @@ window.MONTHLY_SUMMARY = {
     },
     "redlight": {
      "num": 8,
-     "den": 67,
-     "rate": 11.94
+     "den": 72,
+     "rate": 11.11
     },
     "reverse": {
      "num": 7413,
@@ -29341,9 +29341,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.69
     },
     "redlight": {
-     "num": 115323,
-     "den": 620744,
-     "rate": 18.58
+     "num": 126941,
+     "den": 682018,
+     "rate": 18.61
     },
     "reverse": {
      "num": 42881825,
@@ -29538,9 +29538,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.63
     },
     "redlight": {
-     "num": 18983,
-     "den": 115513,
-     "rate": 16.43
+     "num": 20972,
+     "den": 127126,
+     "rate": 16.5
     },
     "reverse": {
      "num": 9448335,
@@ -29735,9 +29735,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.42
     },
     "redlight": {
-     "num": 2059,
-     "den": 11726,
-     "rate": 17.56
+     "num": 2276,
+     "den": 12897,
+     "rate": 17.65
     },
     "reverse": {
      "num": 1199990,
@@ -29932,9 +29932,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.03
     },
     "redlight": {
-     "num": 4561,
-     "den": 17494,
-     "rate": 26.07
+     "num": 5035,
+     "den": 19344,
+     "rate": 26.03
     },
     "reverse": {
      "num": 3182001,
@@ -30129,9 +30129,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.66
     },
     "redlight": {
-     "num": 4034,
-     "den": 22284,
-     "rate": 18.1
+     "num": 4464,
+     "den": 24653,
+     "rate": 18.11
     },
     "reverse": {
      "num": 2332605,
@@ -30326,9 +30326,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.39
     },
     "redlight": {
-     "num": 5804,
-     "den": 48881,
-     "rate": 11.87
+     "num": 6430,
+     "den": 53658,
+     "rate": 11.98
     },
     "reverse": {
      "num": 1510412,
@@ -30523,9 +30523,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.28
     },
     "redlight": {
-     "num": 445,
-     "den": 3855,
-     "rate": 11.54
+     "num": 494,
+     "den": 4181,
+     "rate": 11.82
     },
     "reverse": {
      "num": 117429,
@@ -30720,9 +30720,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.75
     },
     "redlight": {
-     "num": 2080,
-     "den": 11273,
-     "rate": 18.45
+     "num": 2273,
+     "den": 12393,
+     "rate": 18.34
     },
     "reverse": {
      "num": 1105898,
@@ -30917,9 +30917,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.29
     },
     "redlight": {
-     "num": 25567,
-     "den": 150333,
-     "rate": 17.01
+     "num": 28006,
+     "den": 164943,
+     "rate": 16.98
     },
     "reverse": {
      "num": 8868216,
@@ -31114,9 +31114,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.87
     },
     "redlight": {
-     "num": 610,
-     "den": 4385,
-     "rate": 13.91
+     "num": 662,
+     "den": 4797,
+     "rate": 13.8
     },
     "reverse": {
      "num": 895321,
@@ -31311,9 +31311,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.93
     },
     "redlight": {
-     "num": 5313,
-     "den": 35143,
-     "rate": 15.12
+     "num": 5873,
+     "den": 38614,
+     "rate": 15.21
     },
     "reverse": {
      "num": 895403,
@@ -31508,9 +31508,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.05
     },
     "redlight": {
-     "num": 6397,
-     "den": 52366,
-     "rate": 12.22
+     "num": 6955,
+     "den": 57303,
+     "rate": 12.14
     },
     "reverse": {
      "num": 1075843,
@@ -31705,9 +31705,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 5.06
     },
     "redlight": {
-     "num": 2524,
-     "den": 11158,
-     "rate": 22.62
+     "num": 2746,
+     "den": 12214,
+     "rate": 22.48
     },
     "reverse": {
      "num": 1723217,
@@ -31902,9 +31902,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.78
     },
     "redlight": {
-     "num": 523,
-     "den": 3829,
-     "rate": 13.66
+     "num": 591,
+     "den": 4243,
+     "rate": 13.93
     },
     "reverse": {
      "num": 251676,
@@ -32099,9 +32099,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 4.06
     },
     "redlight": {
-     "num": 2437,
-     "den": 9123,
-     "rate": 26.71
+     "num": 2675,
+     "den": 10042,
+     "rate": 26.64
     },
     "reverse": {
      "num": 1779780,
@@ -32296,9 +32296,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.13
     },
     "redlight": {
-     "num": 6156,
-     "den": 25249,
-     "rate": 24.38
+     "num": 6727,
+     "den": 27783,
+     "rate": 24.21
     },
     "reverse": {
      "num": 1945383,
@@ -32455,9 +32455,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.94
     },
     "redlight": {
-     "num": 724,
-     "den": 5006,
-     "rate": 14.46
+     "num": 805,
+     "den": 5485,
+     "rate": 14.68
     },
     "reverse": {
      "num": 128095,
@@ -32652,9 +32652,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.09
     },
     "redlight": {
-     "num": 883,
-     "den": 4074,
-     "rate": 21.67
+     "num": 972,
+     "den": 4462,
+     "rate": 21.78
     },
     "reverse": {
      "num": 173498,
@@ -32849,9 +32849,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.19
     },
     "redlight": {
-     "num": 15301,
-     "den": 64842,
-     "rate": 23.6
+     "num": 16906,
+     "den": 71139,
+     "rate": 23.76
     },
     "reverse": {
      "num": 5761947,
@@ -33046,9 +33046,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.47
     },
     "redlight": {
-     "num": 450,
-     "den": 1929,
-     "rate": 23.33
+     "num": 509,
+     "den": 2134,
+     "rate": 23.85
     },
     "reverse": {
      "num": 716246,
@@ -33243,9 +33243,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.19
     },
     "redlight": {
-     "num": 2307,
-     "den": 11481,
-     "rate": 20.09
+     "num": 2517,
+     "den": 12591,
+     "rate": 19.99
     },
     "reverse": {
      "num": 685023,
@@ -33440,9 +33440,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.37
     },
     "redlight": {
-     "num": 1016,
-     "den": 4199,
-     "rate": 24.2
+     "num": 1115,
+     "den": 4631,
+     "rate": 24.08
     },
     "reverse": {
      "num": 208769,
@@ -33637,9 +33637,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.92
     },
     "redlight": {
-     "num": 1530,
-     "den": 7076,
-     "rate": 21.62
+     "num": 1721,
+     "den": 7774,
+     "rate": 22.14
     },
     "reverse": {
      "num": 426401,
@@ -33834,9 +33834,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.11
     },
     "redlight": {
-     "num": 4796,
-     "den": 18688,
-     "rate": 25.66
+     "num": 5291,
+     "den": 20503,
+     "rate": 25.81
     },
     "reverse": {
      "num": 2328164,
@@ -34031,9 +34031,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.85
     },
     "redlight": {
-     "num": 3196,
-     "den": 14180,
-     "rate": 22.54
+     "num": 3531,
+     "den": 15554,
+     "rate": 22.7
     },
     "reverse": {
      "num": 764483,
@@ -34228,9 +34228,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.0
     },
     "redlight": {
-     "num": 2006,
-     "den": 7289,
-     "rate": 27.52
+     "num": 2222,
+     "den": 7952,
+     "rate": 27.94
     },
     "reverse": {
      "num": 632861,
@@ -34425,9 +34425,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.5
     },
     "redlight": {
-     "num": 55472,
-     "den": 290056,
-     "rate": 19.12
+     "num": 61057,
+     "den": 318810,
+     "rate": 19.15
     },
     "reverse": {
      "num": 18803327,
@@ -34622,9 +34622,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.77
     },
     "redlight": {
-     "num": 4069,
-     "den": 19820,
-     "rate": 20.53
+     "num": 4478,
+     "den": 21753,
+     "rate": 20.59
     },
     "reverse": {
      "num": 2632137,
@@ -34819,9 +34819,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.33
     },
     "redlight": {
-     "num": 2831,
-     "den": 15361,
-     "rate": 18.43
+     "num": 3097,
+     "den": 16828,
+     "rate": 18.4
     },
     "reverse": {
      "num": 981307,
@@ -35016,9 +35016,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.2
     },
     "redlight": {
-     "num": 3615,
-     "den": 18100,
-     "rate": 19.97
+     "num": 3973,
+     "den": 19911,
+     "rate": 19.95
     },
     "reverse": {
      "num": 1016266,
@@ -35213,9 +35213,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.84
     },
     "redlight": {
-     "num": 1372,
-     "den": 7706,
-     "rate": 17.8
+     "num": 1495,
+     "den": 8510,
+     "rate": 17.57
     },
     "reverse": {
      "num": 1219092,
@@ -35410,8 +35410,8 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.04
     },
     "redlight": {
-     "num": 765,
-     "den": 4332,
+     "num": 841,
+     "den": 4763,
      "rate": 17.66
     },
     "reverse": {
@@ -35607,9 +35607,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.63
     },
     "redlight": {
-     "num": 3669,
-     "den": 17102,
-     "rate": 21.45
+     "num": 4009,
+     "den": 18755,
+     "rate": 21.38
     },
     "reverse": {
      "num": 1096241,
@@ -35804,9 +35804,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.47
     },
     "redlight": {
-     "num": 4976,
-     "den": 22282,
-     "rate": 22.33
+     "num": 5497,
+     "den": 24567,
+     "rate": 22.38
     },
     "reverse": {
      "num": 1317627,
@@ -36001,9 +36001,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.76
     },
     "redlight": {
-     "num": 3529,
-     "den": 15388,
-     "rate": 22.93
+     "num": 3907,
+     "den": 16993,
+     "rate": 22.99
     },
     "reverse": {
      "num": 1403717,
@@ -36198,9 +36198,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.27
     },
     "redlight": {
-     "num": 3531,
-     "den": 15995,
-     "rate": 22.08
+     "num": 3922,
+     "den": 17660,
+     "rate": 22.21
     },
     "reverse": {
      "num": 1513966,
@@ -36395,9 +36395,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.0
     },
     "redlight": {
-     "num": 5689,
-     "den": 38020,
-     "rate": 14.96
+     "num": 6248,
+     "den": 41677,
+     "rate": 14.99
     },
     "reverse": {
      "num": 876933,
@@ -36592,9 +36592,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.93
     },
     "redlight": {
-     "num": 6784,
-     "den": 44611,
-     "rate": 15.21
+     "num": 7498,
+     "den": 48977,
+     "rate": 15.31
     },
     "reverse": {
      "num": 1101541,
@@ -36789,9 +36789,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.33
     },
     "redlight": {
-     "num": 3125,
-     "den": 22868,
-     "rate": 13.67
+     "num": 3510,
+     "den": 25406,
+     "rate": 13.82
     },
     "reverse": {
      "num": 997179,
@@ -36986,9 +36986,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.48
     },
     "redlight": {
-     "num": 597,
-     "den": 2911,
-     "rate": 20.51
+     "num": 645,
+     "den": 3155,
+     "rate": 20.44
     },
     "reverse": {
      "num": 114932,
@@ -37183,9 +37183,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.27
     },
     "redlight": {
-     "num": 4558,
-     "den": 17472,
-     "rate": 26.09
+     "num": 4946,
+     "den": 18977,
+     "rate": 26.06
     },
     "reverse": {
      "num": 1814110,
@@ -37380,9 +37380,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.17
     },
     "redlight": {
-     "num": 4543,
-     "den": 17681,
-     "rate": 25.69
+     "num": 4980,
+     "den": 19401,
+     "rate": 25.67
     },
     "reverse": {
      "num": 1748874,
@@ -37577,9 +37577,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.32
     },
     "redlight": {
-     "num": 1819,
-     "den": 10407,
-     "rate": 17.48
+     "num": 2011,
+     "den": 11477,
+     "rate": 17.52
     },
     "reverse": {
      "num": 408522,
@@ -37774,9 +37774,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.67
     },
     "redlight": {
-     "num": 48000,
-     "den": 342717,
-     "rate": 14.01
+     "num": 53355,
+     "den": 377999,
+     "rate": 14.12
     },
     "reverse": {
      "num": 6871336,
@@ -37971,9 +37971,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.57
     },
     "redlight": {
-     "num": 37419,
-     "den": 264659,
-     "rate": 14.14
+     "num": 41467,
+     "den": 291617,
+     "rate": 14.22
     },
     "reverse": {
      "num": 5140546,
@@ -38168,9 +38168,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.2
     },
     "redlight": {
-     "num": 2681,
-     "den": 23783,
-     "rate": 11.27
+     "num": 2984,
+     "den": 26317,
+     "rate": 11.34
     },
     "reverse": {
      "num": 694923,
@@ -38365,9 +38365,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.07
     },
     "redlight": {
-     "num": 4198,
-     "den": 26224,
-     "rate": 16.01
+     "num": 4762,
+     "den": 29176,
+     "rate": 16.32
     },
     "reverse": {
      "num": 480554,
@@ -38562,9 +38562,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.56
     },
     "redlight": {
-     "num": 2799,
-     "den": 27946,
-     "rate": 10.02
+     "num": 3100,
+     "den": 30836,
+     "rate": 10.05
     },
     "reverse": {
      "num": 752689,
@@ -38759,9 +38759,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.29
     },
     "redlight": {
-     "num": 9454,
-     "den": 53246,
-     "rate": 17.76
+     "num": 10433,
+     "den": 58491,
+     "rate": 17.84
     },
     "reverse": {
      "num": 949851,
@@ -38956,9 +38956,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.05
     },
     "redlight": {
-     "num": 2442,
-     "den": 19987,
-     "rate": 12.22
+     "num": 2666,
+     "den": 21921,
+     "rate": 12.16
     },
     "reverse": {
      "num": 644108,
@@ -39153,9 +39153,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.61
     },
     "redlight": {
-     "num": 7903,
-     "den": 52938,
-     "rate": 14.93
+     "num": 8723,
+     "den": 58117,
+     "rate": 15.01
     },
     "reverse": {
      "num": 621780,
@@ -39350,9 +39350,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.69
     },
     "redlight": {
-     "num": 1295,
-     "den": 16916,
-     "rate": 7.66
+     "num": 1470,
+     "den": 18771,
+     "rate": 7.83
     },
     "reverse": {
      "num": 511255,
@@ -39547,9 +39547,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.05
     },
     "redlight": {
-     "num": 6647,
-     "den": 43619,
-     "rate": 15.24
+     "num": 7329,
+     "den": 47988,
+     "rate": 15.27
     },
     "reverse": {
      "num": 485386,
@@ -39744,9 +39744,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.98
     },
     "redlight": {
-     "num": 10581,
-     "den": 78058,
-     "rate": 13.56
+     "num": 11888,
+     "den": 86382,
+     "rate": 13.76
     },
     "reverse": {
      "num": 1730790,
@@ -39941,9 +39941,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.15
     },
     "redlight": {
-     "num": 2454,
-     "den": 20815,
-     "rate": 11.79
+     "num": 2748,
+     "den": 22977,
+     "rate": 11.96
     },
     "reverse": {
      "num": 476065,
@@ -40138,9 +40138,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.44
     },
     "redlight": {
-     "num": 7096,
-     "den": 49006,
-     "rate": 14.48
+     "num": 7967,
+     "den": 54252,
+     "rate": 14.69
     },
     "reverse": {
      "num": 925242,
@@ -40335,9 +40335,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.75
     },
     "redlight": {
-     "num": 976,
-     "den": 7416,
-     "rate": 13.16
+     "num": 1110,
+     "den": 8244,
+     "rate": 13.46
     },
     "reverse": {
      "num": 303513,
@@ -40532,9 +40532,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.61
     },
     "redlight": {
-     "num": 55,
-     "den": 821,
-     "rate": 6.7
+     "num": 63,
+     "den": 909,
+     "rate": 6.93
     },
     "reverse": {
      "num": 25970,
@@ -40729,9 +40729,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.29
     },
     "redlight": {
-     "num": 20172,
-     "den": 103611,
-     "rate": 19.47
+     "num": 22239,
+     "den": 114186,
+     "rate": 19.48
     },
     "reverse": {
      "num": 3615968,
@@ -40926,9 +40926,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.76
     },
     "redlight": {
-     "num": 3758,
-     "den": 20596,
-     "rate": 18.25
+     "num": 4259,
+     "den": 22947,
+     "rate": 18.56
     },
     "reverse": {
      "num": 515635,
@@ -41123,9 +41123,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 1.76
     },
     "redlight": {
-     "num": 3758,
-     "den": 20596,
-     "rate": 18.25
+     "num": 4259,
+     "den": 22947,
+     "rate": 18.56
     },
     "reverse": {
      "num": 515635,
@@ -41320,9 +41320,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.62
     },
     "redlight": {
-     "num": 16414,
-     "den": 83015,
-     "rate": 19.77
+     "num": 17980,
+     "den": 91239,
+     "rate": 19.71
     },
     "reverse": {
      "num": 3100333,
@@ -41517,9 +41517,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.23
     },
     "redlight": {
-     "num": 4638,
-     "den": 31919,
-     "rate": 14.53
+     "num": 5147,
+     "den": 35217,
+     "rate": 14.62
     },
     "reverse": {
      "num": 431449,
@@ -41714,9 +41714,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.92
     },
     "redlight": {
-     "num": 1816,
-     "den": 6763,
-     "rate": 26.85
+     "num": 2013,
+     "den": 7564,
+     "rate": 26.61
     },
     "reverse": {
      "num": 798568,
@@ -41911,9 +41911,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.11
     },
     "redlight": {
-     "num": 3465,
-     "den": 13347,
-     "rate": 25.96
+     "num": 3769,
+     "den": 14574,
+     "rate": 25.86
     },
     "reverse": {
      "num": 980471,
@@ -42108,9 +42108,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 3.25
     },
     "redlight": {
-     "num": 1336,
-     "den": 5610,
-     "rate": 23.81
+     "num": 1446,
+     "den": 6173,
+     "rate": 23.42
     },
     "reverse": {
      "num": 239718,
@@ -42305,9 +42305,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 2.28
     },
     "redlight": {
-     "num": 5159,
-     "den": 25376,
-     "rate": 20.33
+     "num": 5605,
+     "den": 27711,
+     "rate": 20.23
     },
     "reverse": {
      "num": 650127,
@@ -42499,9 +42499,9 @@ window.MONTHLY_SUMMARY = {
      "rate": 0.68
     },
     "redlight": {
-     "num": 169,
-     "den": 870,
-     "rate": 19.43
+     "num": 192,
+     "den": 1010,
+     "rate": 19.01
     },
     "reverse": {
      "num": 45687,
