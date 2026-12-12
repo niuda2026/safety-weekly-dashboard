@@ -251,7 +251,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797063441371"></script>
+<script src="data.js?t=1797063741377"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -3782,18 +3782,18 @@ function renderTail(){
   var dk=tailDomKey();
   var dimAgg={};
   list.forEach(function(x){
-    var key=x[dk]||'-';
+    var key=x[dk]||'(未分配)';
     if(!dimAgg[key])dimAgg[key]={n:0,R:0,items:{h:0,s:0,r:0,v:0},base:0};
     dimAgg[key].n++;
     dimAgg[key].R+=x.R;
     x.items.forEach(function(k){dimAgg[key].items[k]++;});
   });
   base.forEach(function(r){
-    var key=(dk==='region'?r.region:dk==='subr'?r.subr:dk==='city'?r.city:r.site)||'-';
+    var key=(dk==='region'?r.region:dk==='subr'?r.subr:dk==='city'?r.city:r.site)||'(未分配)';
     if(!dimAgg[key])dimAgg[key]={n:0,R:0,items:{h:0,s:0,r:0,v:0},base:0};
     dimAgg[key].base++;
   });
-  var dimRows=Object.keys(dimAgg).map(function(k){
+  var dimRows=Object.keys(dimAgg).filter(function(k){return k!=='(未分配)'||dimAgg[k].n>0;}).map(function(k){
     var a=dimAgg[k];
     return {name:k,n:a.n,base:a.base,avgR:a.n?a.R/a.n:0,items:a.items};
   }).sort(function(x,y){return y.n-x.n || y.avgR-x.avgR;}).slice(0,15);
