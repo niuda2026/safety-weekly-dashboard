@@ -151,6 +151,48 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 #clothing-table-wrap .lv-total .cell-good { background: rgba(46,125,50,.22) !important; color: #2e7d32 !important; }
 #clothing-table-wrap .lv-total .cell-bad { background: rgba(198,40,40,.18) !important; color: #c62828 !important; }
 
+/* ══════ 尾部骑手多维分析 ══════ */
+.tail-note{padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #FFE0B2;font-size:12px;color:#6D4C41;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.tail-note b{color:#BF360C}
+.tail-note .tn-tag{background:#fff;border:1px solid #FFCC80;border-radius:10px;padding:1px 8px;font-size:11px;color:#E65100}
+.tail-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:10px;padding:10px 16px 0}
+.tail-block{background:#fff;border:1px solid #d6e4f0;border-radius:8px;padding:10px 12px;box-shadow:0 1px 4px rgba(11,79,138,.08);min-width:0}
+.tail-block h4{margin:0 0 8px;font-size:12px;color:#0B4F8A;font-weight:700;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
+.tail-block h4 small{font-weight:400;color:#90a4ae;font-size:10px;letter-spacing:0}
+.tail-bandrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:#37474f}
+.tail-bandrow .bd-tag{width:26px;flex:none;text-align:center;font-weight:800;color:#fff;border-radius:3px;font-size:11px;padding:2px 0}
+.tail-bandrow .bd-bar{flex:1;height:14px;background:#eef3f8;border-radius:2px;overflow:hidden;min-width:40px}
+.tail-bandrow .bd-bar i{display:block;height:100%;border-radius:2px}
+.tail-bandrow .bd-num{width:78px;flex:none;text-align:right;font-variant-numeric:tabular-nums;color:#0B4F8A;font-weight:600}
+.tail-bandrow .bd-num em{font-style:normal;color:#90a4ae;font-weight:400;font-size:10px}
+.tail-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed #eef3f8;font-size:11px}
+.tail-item:last-child{border-bottom:none}
+.tail-item .ti-name{width:96px;flex:none;color:#37474f;font-weight:600}
+.tail-item .ti-bar{flex:1;height:12px;background:#eef3f8;border-radius:2px;overflow:hidden;min-width:60px}
+.tail-item .ti-bar i{display:block;height:100%}
+.tail-item .ti-num{width:104px;flex:none;text-align:right;color:#0B4F8A;font-variant-numeric:tabular-nums}
+.tail-item .ti-num small{color:#90a4ae;font-size:10px}
+.tail-dimbar{display:flex;gap:6px;flex-wrap:wrap}
+.tail-dimbar button{padding:3px 12px;font-size:11px;border:1px solid #8FB8DA;background:#fff;color:#0B4F8A;border-radius:12px;cursor:pointer}
+.tail-dimbar button.on{background:#0B4F8A;color:#fff;border-color:#0B4F8A;font-weight:600}
+#tail-dim-table{width:100%;border-collapse:collapse;font-size:11.5px}
+#tail-dim-table th{background:#EAF2F9;color:#0B4F8A;padding:5px 6px;border:1px solid #d6e4f0;font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:2}
+#tail-dim-table td{padding:4px 6px;border:1px solid #eef3f8;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tail-dim-table td.dm-name{text-align:left;max-width:230px;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+#tail-dim-table tr:hover td{background:#f0f7ff}
+#tail-dim-table .hs{display:inline-block;min-width:34px;padding:1px 5px;border-radius:3px;font-size:11px;font-weight:600}
+#tail-table thead th{cursor:pointer;user-select:none}
+#tail-table thead th .th-ar{font-size:9px;opacity:.65;margin-left:2px}
+#tail-table td.num{font-variant-numeric:tabular-nums;font-weight:600}
+#tail-table td.rk{color:#90a4ae;font-size:11px}
+#tail-table tr.top3 td{background:#fff5f5}
+#tail-table td.spark-td{padding:2px 4px}
+.tail-spark{display:block;margin:0 auto}
+.badge-multi{display:inline-block;padding:1px 6px;border-radius:9px;font-size:10px;font-weight:700;color:#fff;letter-spacing:.3px}
+.tail-pager{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 16px;font-size:12px;color:#4F6E87}
+.tail-pager button{padding:3px 10px;border:1px solid #8FB8DA;background:#fff;color:#0B4F8A;border-radius:4px;cursor:pointer;font-size:12px}
+.tail-pager button:disabled{opacity:.45;cursor:not-allowed}
+.tail-pager button.cur{background:#0B4F8A;color:#fff;border-color:#0B4F8A;font-weight:700}
 </style>
 <script src="/_libs/html2canvas-1.4.1.min.js"></script>
 
@@ -158,7 +200,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797040641639"></script>
+<script src="data.js?t=1797040941683"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -181,6 +223,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 <div class="tab-bar">
   <div class="tab-item active" data-tab="four" onclick="switchTab(&#39;four&#39;)">🚦 骑手交通四项-站</div>
   <div class="tab-item" data-tab="rider" onclick="switchTab(&#39;rider&#39;)">👤 骑手交通四项-骑手明细</div>
+  <div class="tab-item" data-tab="tail" onclick="switchTab(&#39;tail&#39;)">🎯 骑手交通四项-尾部骑手多维分析</div>
 </div>
 <!-- ══ 骑手交通四项-站（站维度：戴盔系带率+路口超速率+闯红灯率+里程逆行率） ══ -->
 <div class="panel active" id="panel-four">
