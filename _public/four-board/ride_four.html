@@ -186,6 +186,25 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 #tail-dim-table .hs{display:inline-block;min-width:34px;padding:1px 5px;border-radius:3px;font-size:11px;font-weight:600}
 #tail-table thead th{cursor:pointer;user-select:none}
 #tail-table thead th .th-ar{font-size:9px;opacity:.65;margin-left:2px}
+.th-tri{display:inline-block;margin-left:2px;padding:0 2px;font-size:11px;line-height:1;color:#cfe2f3;cursor:pointer;border-radius:3px;user-select:none}
+.th-tri:hover{background:rgba(255,255,255,.22);color:#fff}
+.th-tri.on{color:#ffd54f;background:rgba(0,0,0,.18);font-weight:700}
+#tail-th-pop{position:fixed;z-index:10002;display:none;width:232px;max-height:360px;background:#fff;border:1px solid #8FB8DA;border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.2);font-size:12px;color:#263b4a;overflow:hidden}
+#tail-th-pop .ttp-h{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#EAF2F9;color:#0B4F8A;font-size:12px}
+#tail-th-pop .ttp-h span{cursor:pointer;color:#78909c;font-size:13px}
+#tail-th-pop .ttp-search{padding:6px 8px 2px}
+#tail-th-pop .ttp-search input{width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #b8d2e8;border-radius:3px;font-size:11px;outline:none}
+#tail-th-pop .ttp-list{max-height:196px;overflow:auto;padding:3px 6px}
+#tail-th-pop label{display:block;padding:3px 4px;cursor:pointer;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tail-th-pop label:hover{background:#eef5fb}
+#tail-th-pop label input{margin-right:5px;vertical-align:-1px}
+#tail-th-pop .ttp-f{display:flex;gap:5px;justify-content:flex-end;padding:6px 8px;border-top:1px solid #e3edf5;background:#f7fbfd}
+#tail-th-pop button{padding:3px 8px;border:1px solid #8FB8DA;background:#fff;color:#0B4F8A;border-radius:3px;cursor:pointer;font-size:11px;white-space:nowrap}
+#tail-th-pop button.pri{background:#0B4F8A;color:#fff;border-color:#0B4F8A}
+#tail-th-pop .ttp-num{padding:8px 10px}
+#tail-th-pop .ttp-num label{display:inline-block;padding:0;font-size:11px;color:#546e7a}
+#tail-th-pop .ttp-num input{width:72px;padding:3px 5px;border:1px solid #b8d2e8;border-radius:3px;font-size:12px;margin:0 3px 0 2px}
+#tail-th-pop .ttp-quick{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 #tail-table td.num{font-variant-numeric:tabular-nums;font-weight:600}
 #tail-table td.rk{color:#90a4ae;font-size:11px}
 #tail-table tr.top3 td{background:#fff5f5}
@@ -225,7 +244,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797061641324"></script>
+<script src="data.js?t=1797061941303"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -3264,8 +3283,26 @@ var tailDim='site';
 var tailSort={key:'R',dir:1};
 var tailPage=1;
 var TAIL_PAGE_SIZE=100;
-var tailSel={region:[],subregion:[],city:[],site:[],items:[]};
+var tailSel={region:[],subregion:[],city:[],site:[],items:[],rider:[],rid:[],band:[],qty:null,q:null};
 var tailSearchText='';
+var TAIL_TH_CFG={
+  region:{label:'大区',type:'ms',ms:'tl-region'},
+  subregion:{label:'区域',type:'ms',ms:'tl-subregion'},
+  city:{label:'城市',type:'ms',ms:'tl-city'},
+  site:{label:'站点名称',type:'ms',ms:'tl-site'},
+  rider:{label:'骑手名称',type:'list',key:'rider'},
+  rid:{label:'骑手ID',type:'list',key:'rid'},
+  qty:{label:'当日单量',type:'num',key:'qty'},
+  h:{label:'戴盔系带率',type:'num',key:'q',rate:'h'},
+  s:{label:'路口超速率',type:'num',key:'q',rate:'s'},
+  r:{label:'闯红灯率',type:'num',key:'q',rate:'r'},
+  v:{label:'里程逆行率',type:'num',key:'q',rate:'v'},
+  items:{label:'越线项',type:'ms',ms:'tl-items',map:'items'},
+  R:{label:'风险分',type:'num',key:'R'},
+  band:{label:'分层',type:'list',key:'band'},
+  trend:{label:'近7日走势',type:'none'}
+};
+var tailThKey=null;
 
 function tailBandOf(R){
   for(var i=0;i<TAIL_BANDS.length;i++){ if(R>=TAIL_BANDS[i].min)return TAIL_BANDS[i]; }
@@ -3330,6 +3367,19 @@ function tailFiltered(){
       var hit=false;
       for(var i=0;i<s.items.length;i++){ if(x.items.indexOf(s.items[i])>=0){hit=true;break;} }
       if(!hit)return false;
+    }
+    if(s.rider.length&&s.rider.indexOf(x.rider)<0)return false;
+    if(s.rid.length&&s.rid.indexOf(x.rid)<0)return false;
+    if(s.band.length&&s.band.indexOf(tailBandOf(x.R).k)<0)return false;
+    if(s.qty){ var q=x.qty; if(q===null||q===undefined)return false; if(s.qty[0]!==null&&q<s.qty[0])return false; if(s.qty[1]!==null&&q>s.qty[1])return false; }
+    if(s.R){ if(s.R[0]!==null&&x.R<s.R[0])return false; if(s.R[1]!==null&&x.R>s.R[1])return false; }
+    if(s.q){
+      for(var qi=0;qi<4;qi++){
+        var qk=TAIL_KEYS[qi],rg=s.q[qk];if(!rg)continue;
+        var qv=x.rates[qk];if(qv===null||qv===undefined)return false;
+        if(rg[0]!==null&&qv<rg[0])return false;
+        if(rg[1]!==null&&qv>rg[1])return false;
+      }
     }
     if(tailSearchText){
       var hay=[x.rid,x.rider,x.site,x.city,x.subr,x.region].join(' ').toLowerCase();
@@ -3463,6 +3513,155 @@ function tailSpark(rid,keys){
     '<title>'+m2.short+'近7日：'+real.map(function(v){return v.toFixed(1);}).join(' → ')+'</title></svg>'+
     '<div style="font-size:9px;color:#90a4ae;line-height:10px;margin-top:1px;">'+m2.short+' '+lastV.toFixed(1)+'%</div>';
 }
+/* ── 表头三角筛选 ── */
+function tailEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function tailMsSetVals(msId,vals){
+  var wrap=document.getElementById(msId);if(!wrap)return;
+  var keep={};(vals||[]).forEach(function(v){keep[String(v)]=1;});
+  wrap.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.checked=!!keep[String(cb.value)];
+    cb.parentElement.classList.toggle('checked',cb.checked);
+  });
+  updateMsLabel(msId);
+}
+function tailThOpts(key){
+  var cfg=TAIL_TH_CFG[key],out=[];
+  if(cfg.type==='ms'){
+    var wrap=document.getElementById(cfg.ms);
+    if(wrap)wrap.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      out.push({v:cb.value,t:(cb.parentElement.querySelector('span')||{textContent:cb.value}).textContent});
+    });
+    return out;
+  }
+  if(cfg.type==='list'){
+    var seen={};
+    if(key==='band')TAIL_BANDS.forEach(function(b){out.push({v:b.k,t:b.name});});
+    else tailPool().forEach(function(x){
+      var v=x[key];if(v===null||v===undefined||seen[v])return;seen[v]=1;out.push({v:String(v),t:String(v)});
+    });
+    if(key==='rider')out.sort(function(a,b){return a.t.localeCompare(b.t,'zh');});
+    if(key==='rid')out.sort(function(a,b){return a.v.localeCompare(b.v);});
+  }
+  return out;
+}
+function tailThCur(key){
+  var cfg=TAIL_TH_CFG[key];
+  if(cfg.type==='ms')return getMsVals(cfg.ms);
+  return (tailSel[cfg.key]||[]).slice();
+}
+function tailThActive(key){
+  var cfg=TAIL_TH_CFG[key];if(!cfg||cfg.type==='none')return false;
+  if(cfg.type==='ms')return getMsVals(cfg.ms).length>0;
+  if(cfg.type==='list')return (tailSel[cfg.key]||[]).length>0;
+  if(cfg.key==='q'){
+    var q=tailSel.q||{};
+    return TAIL_KEYS.some(function(k){return !!q[k];});
+  }
+  return !!tailSel[cfg.key];
+}
+function tailThClose(){var p=document.getElementById('tail-th-pop');if(p)p.style.display='none';tailThKey=null;}
+function tailThOpen(e,key){
+  e.stopPropagation();
+  var cfg=TAIL_TH_CFG[key];if(!cfg||cfg.type==='none')return;
+  var pop=document.getElementById('tail-th-pop');
+  if(!pop){pop=document.createElement('div');pop.id='tail-th-pop';document.body.appendChild(pop);
+    pop.addEventListener('click',function(ev){ev.stopPropagation();});}
+  tailThKey=key;
+  var h='<div class="ttp-h"><b>'+cfg.label+' 筛选</b><span onclick="tailThClose()">✕</span></div>';
+  if(cfg.type==='num'){
+    var rg=(cfg.key==='q')?((tailSel.q||{})[cfg.rate]||null):tailSel[cfg.key];
+    rg=rg||[null,null];
+    h+='<div class="ttp-num">'+
+      '<label>最小 <input id="ttp-min" type="number" step="any" value="'+(rg[0]===null?'':rg[0])+'"></label>'+
+      '<label>最大 <input id="ttp-max" type="number" step="any" value="'+(rg[1]===null?'':rg[1])+'"></label>'+
+      '<div class="ttp-quick">';
+    if(cfg.rate){
+      var m=TAIL_META[cfg.rate];
+      h+='<button onclick="tailThQuick('+key+',\'over\')">仅越线</button>'+
+         '<button onclick="tailThQuick('+key+',\'ok\')">仅达标</button>'+
+         '<button onclick="tailThQuick('+key+',\'all\')">全部</button>';
+    }else if(key==='R'){
+      h+='<button onclick="tailThQuick(\'R\',80)">≥80</button><button onclick="tailThQuick(\'R\',70)">≥70</button>'+
+         '<button onclick="tailThQuick(\'R\',60)">≥60</button><button onclick="tailThQuick(\'R\',0)">全部</button>';
+    }else{
+      h+='<button onclick="tailThQuick(\'qty\',1000)">≥1000</button><button onclick="tailThQuick(\'qty\',100)">≥100</button>'+
+         '<button onclick="tailThQuick(\'qty\',0)">全部</button>';
+    }
+    h+='</div></div><div class="ttp-f"><button class="pri" onclick="tailThApplyNum()">应用</button></div>';
+  }else{
+    var opts=tailThOpts(key),cur=tailThCur(key),keep={};
+    cur.forEach(function(v){keep[String(v)]=1;});
+    h+='<div class="ttp-search"><input id="ttp-search" placeholder="输入关键字过滤..." oninput="tailThSearch()"></div>'+
+       '<div class="ttp-list" id="ttp-list">'+opts.map(function(o){
+         return '<label data-txt="'+tailEsc(o.t)+'"><input type="checkbox" value="'+tailEsc(o.v)+'"'+(keep[String(o.v)]?' checked':'')+'> <span>'+tailEsc(o.t)+'</span></label>';
+       }).join('')+'</div>'+
+       '<div class="ttp-f"><button onclick="tailThAll(1)">全选</button><button onclick="tailThAll(0)">清空</button>'+
+       '<button class="pri" onclick="tailThApplyList()">确定</button></div>';
+  }
+  pop.innerHTML=h;pop.style.display='block';
+  var r=e.currentTarget.getBoundingClientRect();
+  var left=Math.min(Math.max(4,r.left),Math.max(4,window.innerWidth-238));
+  var top=r.bottom+3;
+  if(top+pop.offsetHeight>window.innerHeight-6)top=Math.max(4,r.top-pop.offsetHeight-3);
+  pop.style.left=left+'px';pop.style.top=top+'px';
+  if(cfg.type!=='num')setTimeout(function(){var s=document.getElementById('ttp-search');if(s)s.focus();},0);
+}
+function tailThSearch(){
+  var s=document.getElementById('ttp-search');if(!s)return;
+  var q=s.value.trim().toLowerCase();
+  document.querySelectorAll('#ttp-list label').forEach(function(l){
+    l.style.display=(!q||(l.getAttribute('data-txt')||'').toLowerCase().indexOf(q)>=0)?'':'none';
+  });
+}
+function tailThAll(on){
+  document.querySelectorAll('#ttp-list label').forEach(function(l){
+    var cb=l.querySelector('input[type=checkbox]');if(!cb)return;
+    cb.checked=!!on;
+  });
+}
+function tailThApplyList(){
+  if(!tailThKey)return;
+  var cfg=TAIL_TH_CFG[tailThKey],vals=[];
+  document.querySelectorAll('#ttp-list input[type=checkbox]:checked').forEach(function(cb){vals.push(cb.value);});
+  if(cfg.type==='ms')tailMsSetVals(cfg.ms,vals);
+  else tailSel[cfg.key]=vals;
+  tailThClose();tailPage=1;renderTail();
+}
+function tailThQuick(key,mode){
+  var cfg=TAIL_TH_CFG[key],mn=document.getElementById('ttp-min'),mx=document.getElementById('ttp-max');
+  if(!mn||!mx)return;
+  if(cfg.rate){
+    var m=TAIL_META[cfg.rate];
+    if(mode==='over'){mn.value=m.goodHigh?'':(m.target+0.001);mx.value=m.goodHigh?(m.target-0.001):'';}
+    else if(mode==='ok'){mn.value=m.goodHigh?m.target:'';mx.value=m.goodHigh?'':m.target;}
+    else{mn.value='';mx.value='';}
+  }else if(key==='R'){mn.value=(mode===0?'':mode);mx.value='';}
+  else{mn.value=(mode===0?'':mode);mx.value='';}
+}
+function tailThApplyNum(){
+  if(!tailThKey)return;
+  var cfg=TAIL_TH_CFG[tailThKey];
+  var mn=document.getElementById('ttp-min'),mx=document.getElementById('ttp-max');
+  if(!mn||!mx)return;
+  var a=mn.value===''?null:parseFloat(mn.value),b=mx.value===''?null:parseFloat(mx.value);
+  if(a!==null&&isNaN(a))a=null;if(b!==null&&isNaN(b))b=null;
+  var rg=[a,b];
+  if(cfg.key==='q'){if(!tailSel.q)tailSel.q={};tailSel.q[cfg.rate]=rg;}
+  else tailSel[cfg.key]=rg;
+  tailThClose();tailPage=1;renderTail();
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#tail-th-pop')&&!e.target.closest('.th-tri'))tailThClose();
+});
+window.addEventListener('scroll',function(e){
+  if(!e.target||e.target===document||e.target===document.body||e.target===document.documentElement)tailThClose();
+});
+window.addEventListener('resize',tailThClose);
+function thBtn(key){
+  if(TAIL_TH_CFG[key].type==='none')return '';
+  return '<span class="th-tri'+(tailThActive(key)?' on':'')+'" title="筛选" onclick="tailThOpen(event,\''+key+'\')">▾</span>';
+}
+
 /* ── 主体渲染 ── */
 function renderTail(){
   tailSyncSel();
@@ -3617,19 +3816,19 @@ function renderTail(){
   if(thead){
     thead.innerHTML='<tr>'+
       '<th style="min-width:44px;">排名</th>'+
-      '<th style="min-width:74px;cursor:default;">大区</th>'+
-      '<th style="min-width:74px;cursor:default;">区域</th>'+
-      '<th style="min-width:66px;cursor:default;">城市</th>'+
-      '<th style="min-width:180px;cursor:default;">站点名称</th>'+
-      '<th style="min-width:84px;cursor:default;">骑手ID</th>'+
-      '<th style="min-width:70px;cursor:default;">骑手名称</th>'+
-      '<th style="min-width:66px;" title="当日配送完成量（仅作活跃度参考，与累计率无关）" onclick="tailSortBy(\'qty\')">当日单量'+sortAr('qty')+'</th>'+
+      '<th style="min-width:74px;cursor:default;">大区'+thBtn('region')+'</th>'+
+      '<th style="min-width:74px;cursor:default;">区域'+thBtn('subregion')+'</th>'+
+      '<th style="min-width:66px;cursor:default;">城市'+thBtn('city')+'</th>'+
+      '<th style="min-width:180px;cursor:default;">站点名称'+thBtn('site')+'</th>'+
+      '<th style="min-width:84px;cursor:default;">骑手ID'+thBtn('rid')+'</th>'+
+      '<th style="min-width:70px;cursor:default;">骑手名称'+thBtn('rider')+'</th>'+
+      '<th style="min-width:66px;" title="当日配送完成量（仅作活跃度参考，与累计率无关）" onclick="tailSortBy(\'qty\')">当日单量'+sortAr('qty')+thBtn('qty')+'</th>'+
       TAIL_KEYS.map(function(k){
-        return '<th style="min-width:82px;" title="'+TAIL_META[k].name+'（目标'+TAIL_META[k].target+'%）" onclick="tailSortBy(\''+k+'\')">'+TAIL_META[k].name+sortAr(k)+'</th>';
+        return '<th style="min-width:82px;" title="'+TAIL_META[k].name+'（目标'+TAIL_META[k].target+'%）" onclick="tailSortBy(\''+k+'\')">'+TAIL_META[k].name+sortAr(k)+thBtn(k)+'</th>';
       }).join('')+
-      '<th style="min-width:78px;" onclick="tailSortBy(\'items\')">越线项'+sortAr('items')+'</th>'+
-      '<th style="min-width:72px;" onclick="tailSortBy(\'R\')">风险分'+sortAr('R')+'</th>'+
-      '<th style="min-width:64px;cursor:default;">分层</th>'+
+      '<th style="min-width:78px;" onclick="tailSortBy(\'items\')">越线项'+sortAr('items')+thBtn('items')+'</th>'+
+      '<th style="min-width:72px;" onclick="tailSortBy(\'R\')">风险分'+sortAr('R')+thBtn('R')+'</th>'+
+      '<th style="min-width:64px;cursor:default;">分层'+thBtn('band')+'</th>'+
       '<th style="min-width:108px;cursor:default;">近7日走势</th>'+
       '</tr>';
   }
@@ -3708,7 +3907,8 @@ function onTailSearch(){
   tailPage=1;renderTail();
 }
 function clearTailFilter(){
-  tailSel={region:[],subregion:[],city:[],site:[],items:[]};
+  tailSel={region:[],subregion:[],city:[],site:[],items:[],rider:[],rid:[],band:[],qty:null,q:null,R:null};
+  tailThClose();
   tailSearchText='';
   var se=document.getElementById('tail-search');if(se)se.value='';
   tailSort={key:'R',dir:1};
