@@ -200,7 +200,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797040941683"></script>
+<script src="data.js?t=1797041241679"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -281,6 +281,67 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
     </table>
   </div>
   <div class="pagination" id="rider-pagination"><span class="pg-info">第 1 / 56 页，共 16617 条</span>&nbsp;<button onclick="goPage(1)" disabled="">首页</button><button onclick="goPage(0)" disabled="">上一页</button><button class="cur" onclick="goPage(1)">1</button><button class="" onclick="goPage(2)">2</button><button class="" onclick="goPage(3)">3</button><button onclick="goPage(2)">下一页</button><button onclick="goPage(56)">末页</button></div>
+</div>
+
+<!-- ══ 尾部骑手多维分析（本月1号至今四项尾部骑手） ══ -->
+<div class="panel" id="panel-tail">
+  <div class="tail-note" id="tail-note"></div>
+  <div class="summary-row" id="tail-cards"></div>
+  <div class="filter-bar">
+    <label>尾部范围</label>
+    <select id="tail-range" onchange="onTailRangeChange()">
+      <option value="100">风险分 Top100</option>
+      <option value="300" selected>风险分 Top300</option>
+      <option value="500">风险分 Top500</option>
+      <option value="800">风险分 Top800</option>
+      <option value="0">全部 S 级（≥60 分）</option>
+    </select>
+    <label>大区</label>
+    <div class="ms-wrap" id="tl-region"><div class="ms-btn" onclick="toggleMs('tl-region')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-region-drop"></div></div>
+    <label>区域</label>
+    <div class="ms-wrap" id="tl-subregion"><div class="ms-btn" onclick="toggleMs('tl-subregion')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-subregion-drop"></div></div>
+    <label>城市</label>
+    <div class="ms-wrap" id="tl-city"><div class="ms-btn" onclick="toggleMs('tl-city')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-city-drop"></div></div>
+    <label>站点</label>
+    <div class="ms-wrap" id="tl-site"><div class="ms-btn" onclick="toggleMs('tl-site')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-site-drop"></div></div>
+    <label>越线项</label>
+    <div class="ms-wrap" id="tl-items"><div class="ms-btn" onclick="toggleMs('tl-items')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-items-drop"></div></div>
+    <label>搜索</label>
+    <input type="text" id="tail-search" placeholder="骑手/工号/站点/城市..." style="padding:5px 8px;border:1px solid #8FB8DA;border-radius:4px;font-size:12px;min-width:150px;outline:none;" oninput="onTailSearch()">
+    <button class="btn btn-secondary" onclick="clearTailFilter()">清除</button>
+    <button class="btn btn-export" onclick="exportTail()">⬇ 导出Excel</button>
+    <button class="btn btn-export" onclick="captureScreenshot('tail')" style="margin-left:6px;">📷 一键截图</button>
+    <span id="tail-count" style="color:#4F6E87;font-size:12px;margin-left:4px"></span>
+  </div>
+
+  <div class="tail-grid">
+    <div class="tail-block">
+      <h4>风险分层分布 <small id="tail-band-cap">尾部名单内</small></h4>
+      <div id="tail-bands"></div>
+    </div>
+    <div class="tail-block">
+      <h4>四项越线画像 <small>越目标线人数 / 平均超出幅度</small></h4>
+      <div id="tail-item-profiles"></div>
+    </div>
+  </div>
+
+  <div class="tail-block" style="margin:10px 16px 0;">
+    <h4>维度透视 <div class="tail-dimbar" id="tail-dimbar">
+      <button data-dim="region" onclick="setTailDim('region')">大区</button>
+      <button data-dim="subregion" onclick="setTailDim('subregion')">区域</button>
+      <button data-dim="city" onclick="setTailDim('city')">城市</button>
+      <button data-dim="site" class="on" onclick="setTailDim('site')">站点</button>
+    </div></h4>
+    <div style="max-height:300px;overflow:auto;"><table id="tail-dim-table"><thead id="tail-dim-thead"></thead><tbody id="tail-dim-tbody"></tbody></table></div>
+  </div>
+
+  <div class="table-wrap" id="tail-table-wrap" style="max-height:calc(100vh - 240px);margin:10px 16px 0;border:1px solid #d6e4f0;border-radius:6px;">
+    <table class="dt" id="tail-table">
+      <thead id="tail-thead"><tr><th>加载中...</th></tr></thead>
+      <tbody id="tail-tbody"></tbody>
+    </table>
+  </div>
+  <div class="tail-pager" id="tail-pager"></div>
 </div>
 
 <!-- ══ 中西管控名单 ══ -->
@@ -396,6 +457,7 @@ function switchTab(tab){
   document.querySelectorAll('.panel').forEach(function(el){el.classList.toggle('active',el.id==='panel-'+tab);});
   if(tab==='rider')renderRider();
   if(tab==='four')renderFour();
+  if(tab==='tail'&&typeof renderTail==='function')renderTail();
   }
 
 // ══ hash 导航（供总工作台 iframe 锚点跳转用） ══
@@ -405,6 +467,8 @@ function switchTab(tab){
     'four-site': 'four',
     'rider-detail': 'rider',
     'rider': 'rider',
+    'tail': 'tail',
+    'tail-rider': 'tail',
     'equity': 'four',
     'rating': 'four',
     'clothing': 'four',
@@ -1801,15 +1865,17 @@ function captureScreenshot(panelId) {
     targetEl = document.querySelector('#panel-speed-site .table-wrap-station');
   } else if (panelId === 'speed-rider') {
     targetEl = document.querySelector('#panel-speed-rider .table-wrap-rider');
+  } else if (panelId === 'tail') {
+    targetEl = document.getElementById('panel-tail');
   } else {
     targetEl = document.getElementById('panel-' + panelId);
   }
 
   if (!targetEl) { alert('未找到截图目标元素'); return; }
 
-  // Clone target（four/rider 面板：连带页头标题栏+目标栏+汇总卡片一起截）
+  // Clone target（four/rider/tail 面板：连带页头标题栏+目标栏+汇总卡片一起截）
   var clone;
-  if (panelId === 'four' || panelId === 'rider') {
+  if (panelId === 'four' || panelId === 'rider' || panelId === 'tail') {
     clone = document.createElement('div');
     var hdrEl = document.querySelector('body > .header');
     if (hdrEl) clone.appendChild(hdrEl.cloneNode(true));
@@ -1842,7 +1908,7 @@ function captureScreenshot(panelId) {
   clone.style.backgroundColor = '#ffffff';
 
   // 展开内部表格滚动容器（否则行数被 max-height 裁剪）
-  if (panelId === 'four' || panelId === 'rider') {
+  if (panelId === 'four' || panelId === 'rider' || panelId === 'tail') {
     clone.querySelectorAll('.table-wrap, .table-wrap-station, .table-wrap-rider').forEach(function(w) {
       w.style.maxHeight = 'none';
       w.style.overflow = 'visible';
@@ -3143,5 +3209,512 @@ document.addEventListener('DOMContentLoaded',function(){
   window.addEventListener('resize',onS);
   pgfix();
 })();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   尾部骑手多维分析（本月 1 号至今）
+   - 数据源：RIDER_MONTH（当月 Σnum/Σden，即本月 1 号至今累计）
+   - 综合风险分：四项各自 0~25 分（达标 0；越目标线 5~15；越红档 15~25）合计 0~100
+   - 尾部池：按风险分降序取 TopN（或全部 S 级），再叠加维度/问题项/搜索筛选
+   ══════════════════════════════════════════════════════════════════════ */
+var TAIL_KEYS=['h','s','r','v'];
+var TAIL_META={
+  h:{name:'戴盔系带率',short:'戴盔',target:99.2,red:97,goodHigh:true,min:3},
+  s:{name:'路口超速率',short:'超速',target:2.5,red:3.9,goodHigh:false,min:50},
+  r:{name:'闯红灯率',short:'闯红灯',target:15,red:24,goodHigh:false,min:10},
+  v:{name:'里程逆行率',short:'逆行',target:2.3,red:4.2,goodHigh:false,min:3000}
+};
+var TAIL_BANDS=[
+  {k:'S',name:'S 极危',min:80,color:'#b71c1c'},
+  {k:'A',name:'A 高危',min:70,color:'#e65100'},
+  {k:'B',name:'B 较高',min:60,color:'#f9a825'},
+  {k:'C',name:'C 关注',min:45,color:'#1565c0'},
+  {k:'D',name:'D 正常',min:-1,color:'#78909c'}
+];
+var TAIL_ROWS=null;
+var tailRange='300';
+var tailDim='site';
+var tailSort={key:'R',dir:1};
+var tailPage=1;
+var TAIL_PAGE_SIZE=100;
+var tailSel={region:[],subregion:[],city:[],site:[],items:[]};
+var tailSearchText='';
+
+function tailBandOf(R){
+  for(var i=0;i<TAIL_BANDS.length;i++){ if(R>=TAIL_BANDS[i].min)return TAIL_BANDS[i]; }
+  return TAIL_BANDS[TAIL_BANDS.length-1];
+}
+function tailSev(k,v){
+  var m=TAIL_META[k],t=m.target,rd=m.red;
+  if(v===null||v===undefined||isNaN(v))return 0;
+  if(m.goodHigh){
+    if(v>=t)return 0;
+    if(v>=rd)return 5+10*(t-v)/Math.max(t-rd,1e-9);
+    return 15+10*Math.min(1,(rd-v)/Math.max(rd*0.1,1e-9));
+  }
+  if(v<=t)return 0;
+  if(v<=rd)return 5+10*(v-t)/Math.max(rd-t,1e-9);
+  return 15+10*Math.min(1,(v-rd)/Math.max(rd*0.5,1e-9));
+}
+function tailBuild(){
+  if(TAIL_ROWS)return TAIL_ROWS;
+  var D=(typeof RIDER_MONTH!=='undefined'&&RIDER_MONTH&&RIDER_MONTH.data)?RIDER_MONTH.data:{};
+  var out=[];
+  RIDERS.forEach(function(r){
+    var e=D[String(r.rid)];
+    if(!e)return;
+    var rates={},sv=[0,0,0,0],items=[];
+    for(var i=0;i<4;i++){
+      var k=TAIL_KEYS[i],n=e[i*2],d=e[i*2+1];
+      var v=(d>0)?(n/d*100):null;
+      rates[k]=v;
+      if(d>=TAIL_META[k].min){ sv[i]=tailSev(k,v); }
+      if(sv[i]>0)items.push(k);
+    }
+    var R=Math.round(sv.reduce(function(a,b){return a+b;},0)*100)/100;
+    out.push({rid:String(r.rid),rider:r.rider,region:r.region,subr:r.subr,city:r.city,site:r.site,
+              qty:r.order_qty,R:R,rates:rates,sv:sv,items:items});
+  });
+  out.sort(function(a,b){return b.R-a.R || (a.rid>b.rid?1:-1);});
+  TAIL_ROWS=out;
+  return out;
+}
+function tailPool(){
+  var all=tailBuild();
+  if(tailRange==='0'){
+    return all.filter(function(x){return x.R>=60;});
+  }
+  var n=parseInt(tailRange,10)||300;
+  return all.slice(0,n);
+}
+function tailMatchBase(r){
+  var s=tailSel;
+  if(s.region.length&&s.region.indexOf(r.region)<0)return false;
+  if(s.subregion.length&&s.subregion.indexOf(r.subr)<0)return false;
+  if(s.city.length&&s.city.indexOf(r.city)<0)return false;
+  if(s.site.length&&s.site.indexOf(r.site)<0)return false;
+  return true;
+}
+function tailFiltered(){
+  var s=tailSel;
+  return tailPool().filter(function(x){
+    if(!tailMatchBase(x))return false;
+    if(s.items.length){
+      var hit=false;
+      for(var i=0;i<s.items.length;i++){ if(x.items.indexOf(s.items[i])>=0){hit=true;break;} }
+      if(!hit)return false;
+    }
+    if(tailSearchText){
+      var hay=[x.rid,x.rider,x.site,x.city,x.subr,x.region].join(' ').toLowerCase();
+      if(hay.indexOf(tailSearchText)<0)return false;
+    }
+    return true;
+  });
+}
+function tailBaseRows(){
+  return RIDERS.filter(function(r){
+    return tailMatchBase({region:r.region,subr:r.subr,city:r.city,site:r.site});
+  });
+}
+function tailDomKey(){
+  return tailDim==='region'?'region':tailDim==='subregion'?'subr':tailDim==='city'?'city':'site';
+}
+function tailWorse(k,a,b){ // 返回 >0 表示 a 比 b 更差
+  var m=TAIL_META[k];
+  if((a===null||a===undefined)&&(b===null||b===undefined))return 0;
+  if(a===null||a===undefined)return -1;
+  if(b===null||b===undefined)return 1;
+  return m.goodHigh?(b-a):(a-b);
+}
+function tailSortRows(list){
+  var key=tailSort.key,dir=tailSort.dir; // dir=1：最差/最多在前
+  var arr=list.slice();
+  arr.sort(function(a,b){
+    var c;
+    if(key==='R'){ c=a.R-b.R; }
+    else if(key==='qty'){ c=(a.qty||0)-(b.qty||0); }
+    else if(key==='items'){ c=a.items.length-b.items.length; }
+    else { c=tailWorse(key,a.rates[key],b.rates[key]); }
+    return dir*(-c);
+  });
+  return arr;
+}
+/* ── 筛选下拉 ── */
+function tailFillMs(msId,opts,sel){
+  var drop=document.getElementById(msId+'-drop');
+  if(!drop)return;
+  var keep={};(sel||[]).forEach(function(v){keep[v]=1;});
+  drop.innerHTML=opts.map(function(o){
+    var v=String(o).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    var on=keep[o]?' checked':'';
+    return '<label class="ms-item'+(on?' checked':'')+'"><input type="checkbox" value="'+v+'"'+on+'> <span>'+o+'</span></label>';
+  }).join('');
+  drop.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.onchange=function(){
+      cb.parentElement.classList.toggle('checked',cb.checked);
+      updateMsLabel(msId);
+      tailSyncSel();
+      tailPage=1;
+      renderTail();
+    };
+  });
+  updateMsLabel(msId);
+}
+function tailSyncSel(){
+  ['region','subregion','city','site','items'].forEach(function(k){
+    tailSel[k]=getMsVals('tl-'+k);
+  });
+}
+function tailInitFilters(){
+  var rs=tailBuild();
+  var selR=tailSel.region,selS=tailSel.subregion,selC=tailSel.city;
+  var regions=[];rs.forEach(function(x){if(x.region&&regions.indexOf(x.region)<0)regions.push(x.region);});
+  regions.sort(function(a,b){var i=REGION_ORDER.indexOf(a),j=REGION_ORDER.indexOf(b);if(i<0)i=99;if(j<0)j=99;return i-j;});
+  var subrs=[];rs.forEach(function(x){if((!selR.length||selR.indexOf(x.region)>=0)&&x.subr&&subrs.indexOf(x.subr)<0)subrs.push(x.subr);});
+  subrs.sort(function(a,b){return a.localeCompare(b,'zh');});
+  var cities=[];rs.forEach(function(x){if((!selS.length||selS.indexOf(x.subr)>=0)&&(!selR.length||selR.indexOf(x.region)>=0)&&x.city&&cities.indexOf(x.city)<0)cities.push(x.city);});
+  cities.sort(function(a,b){return a.localeCompare(b,'zh');});
+  var sites=[];rs.forEach(function(x){if((!selC.length||selC.indexOf(x.city)>=0)&&(!selS.length||selS.indexOf(x.subr)>=0)&&(!selR.length||selR.indexOf(x.region)>=0)&&x.site&&sites.indexOf(x.site)<0)sites.push(x.site);});
+  sites.sort(function(a,b){return a.localeCompare(b,'zh');});
+  tailFillMs('tl-region',regions,selR);
+  tailFillMs('tl-subregion',subrs,selS);
+  tailFillMs('tl-city',cities,selC);
+  tailFillMs('tl-site',sites,tailSel.site);
+  var itemOpts=TAIL_KEYS.map(function(k){return TAIL_META[k].short+'越线';});
+  tailFillMs('tl-items',itemOpts,tailSel.items.map(function(k){return TAIL_META[k].short+'越线';}));
+}
+function tailItemKeyOfLabel(label){
+  for(var i=0;i<TAIL_KEYS.length;i++){ if(TAIL_META[TAIL_KEYS[i]].short+'越线'===label)return TAIL_KEYS[i]; }
+  return null;
+}
+/* ── 格式化 ── */
+function tailPct(v,dft){
+  if(v===null||v===undefined||isNaN(v))return dft===undefined?'-':dft;
+  return v.toFixed(2)+'%';
+}
+function tailRateCls(k,v){
+  var m=TAIL_META[k];
+  if(v===null||v===undefined||isNaN(v))return 'rn';
+  var ok=m.goodHigh?(v>=m.target):(v<=m.target);
+  if(ok)return 'rg';
+  var mid=m.goodHigh?(v>=m.red):(v<=m.red);
+  return mid?'ry':'rr';
+}
+function tailSpark(rid,keys){
+  var d=(typeof RIDER_DAILY!=='undefined'&&RIDER_DAILY)?RIDER_DAILY[String(rid)]:null;
+  if(!d)return '<span class="rn">-</span>';
+  var key=null,best=-1;
+  (keys&&keys.length?keys:TAIL_KEYS).forEach(function(k){
+    var arr=d[k];if(!arr)return;
+    var last=null;for(var i=arr.length-1;i>=0;i--){if(arr[i]!==null&&arr[i]!==undefined){last=arr[i];break;}}
+    if(last===null)return;
+    var m=TAIL_META[k];
+    var bad=Math.abs(last-m.target)/(m.goodHigh?(100-m.target):m.target);
+    if(bad>best){best=bad;key=k;}
+  });
+  if(!key)key=TAIL_KEYS[0];
+  var vals=(d[key]||[]).map(function(v){return (v===null||v===undefined||isNaN(v))?null:v;});
+  var real=vals.filter(function(v){return v!==null;});
+  if(!real.length)return '<span class="rn">-</span>';
+  var mn=Math.min.apply(null,real),mx=Math.max.apply(null,real),span=(mx-mn)||1;
+  var W=74,H=20,P=2,segs=[],cur=[];
+  for(var i=0;i<vals.length;i++){
+    if(vals[i]===null){ if(cur.length>1)segs.push(cur); cur=[]; continue; }
+    var x=P+i*(W-P*2)/Math.max(vals.length-1,1);
+    var y=H-P-(vals[i]-mn)/span*(H-P*2);
+    cur.push([Math.round(x*10)/10,Math.round(y*10)/10]);
+  }
+  if(cur.length>1)segs.push(cur);
+  var m2=TAIL_META[key],lastV=real[real.length-1];
+  var col=m2.goodHigh?(lastV>=m2.target?'#2e7d32':'#c62828'):(lastV<=m2.target?'#2e7d32':'#c62828');
+  var pts=segs.map(function(seg){
+    return '<polyline fill="none" stroke="'+col+'" stroke-width="1.4" stroke-linejoin="round" points="'+
+      seg.map(function(p){return p[0]+','+p[1];}).join(' ')+'"/>';
+  }).join('');
+  return '<svg class="tail-spark" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+pts+
+    '<title>'+m2.short+'近7日：'+real.map(function(v){return v.toFixed(1);}).join(' → ')+'</title></svg>'+
+    '<div style="font-size:9px;color:#90a4ae;line-height:1;margin-top:-1px;">'+m2.short+' '+lastV.toFixed(1)+'%</div>';
+}
+/* ── 主体渲染 ── */
+function renderTail(){
+  tailSyncSel();
+  tailInitFilters();
+  var pool=tailPool();
+  var list=tailSortRows(tailFiltered());
+  var base=tailBaseRows();
+
+  /* ── 口径说明 ── */
+  var note=document.getElementById('tail-note');
+  if(note){
+    var mm=(typeof RIDER_MONTH!=='undefined'&&RIDER_MONTH)?RIDER_MONTH:null;
+    var days=(mm&&mm.days)?mm.days:[];
+    var rng=days.length?(days[0]+' ~ '+days[days.length-1]+'（'+days.length+' 天）'):'-';
+    note.innerHTML=
+      '<span>统计区间：<b>本月 '+rng+'</b></span>'+
+      '<span class="tn-tag">累计率 = Σ分子 / Σ分母（RIDER_MONTH 月累计）</span>'+
+      '<span class="tn-tag">样本门槛：戴盔≥3 · 超速≥50 · 闯红灯≥10 · 逆行≥3000m</span>'+
+      '<span class="tn-tag">风险分 = 四项各 0~25（越目标线 5~15 / 越红档 15~25）</span>'+
+      '<span style="color:#8D6E63;">尾部池按风险分降序取全局前 '+(tailRange==='0'?'S 级':tailRange)+' 名，筛选与透视均在该池内进行</span>';
+  }
+
+  /* ── KPI 卡 ── */
+  var nTail=list.length, nBase=base.length;
+  var avgR=nTail?list.reduce(function(a,x){return a+x.R;},0)/nTail:0;
+  var full4=list.filter(function(x){return x.items.length===4;}).length;
+  var full3=list.filter(function(x){return x.items.length===3;}).length;
+  var full2=list.filter(function(x){return x.items.length===2;}).length;
+  var sites={},cities={};
+  list.forEach(function(x){sites[x.site]=1;cities[x.city]=1;});
+  var cards=document.getElementById('tail-cards');
+  if(cards){
+    cards.innerHTML=
+      '<div class="card red"><div class="c-label">尾部骑手数</div><div class="c-value">'+nTail.toLocaleString()+'</div><div class="c-sub">全局池 '+pool.length.toLocaleString()+' 名 · 当前筛选后</div></div>'+
+      '<div class="card red"><div class="c-label">占在册骑手比</div><div class="c-value">'+(nBase?(nTail/nBase*100).toFixed(2):'0.00')+'%</div><div class="c-sub">在册 '+nBase.toLocaleString()+' 名（同筛选范围）</div></div>'+
+      '<div class="card yellow"><div class="c-label">平均风险分</div><div class="c-value">'+avgR.toFixed(1)+'</div><div class="c-sub">满分 100 · 越高越差</div></div>'+
+      '<div class="card red"><div class="c-label">四项全部越线</div><div class="c-value">'+full4+'</div><div class="c-sub">三项 '+full3+' · 二项 '+full2+' 人</div></div>'+
+      '<div class="card"><div class="c-label">覆盖站点</div><div class="c-value">'+Object.keys(sites).length+'</div><div class="c-sub">尾部骑手分布站点数</div></div>'+
+      '<div class="card"><div class="c-label">覆盖城市</div><div class="c-value">'+Object.keys(cities).length+'</div><div class="c-sub">尾部骑手分布城市数</div></div>';
+  }
+
+  /* ── 风险分层（全量为背景，标注池内命中） ── */
+  var all=tailBuild();
+  var bandCnt={},bandInPool={};
+  TAIL_BANDS.forEach(function(b){bandCnt[b.k]=0;bandInPool[b.k]=0;});
+  all.forEach(function(x){bandCnt[tailBandOf(x.R).k]++;});
+  list.forEach(function(x){bandInPool[tailBandOf(x.R).k]++;});
+  var bandsEl=document.getElementById('tail-bands');
+  if(bandsEl){
+    var rowsHtml=TAIL_BANDS.map(function(b){
+      var c=bandCnt[b.k]||0,p=bandInPool[b.k]||0;
+      var pct=all.length?(c/all.length*100):0;
+      var poolPct=c?(p/c*100):0;
+      return '<div class="tail-bandrow">'+
+        '<span class="bd-tag" style="background:'+b.color+';">'+b.k+'</span>'+
+        '<span style="width:44px;flex:none;color:#546e7a;">'+b.name.replace(/^[A-Z] /,'')+'</span>'+
+        '<span class="bd-bar" title="全量 '+c+' 人，占 '+(all.length?(c/all.length*100).toFixed(2):'0')+'%"><i style="width:'+Math.max(pct*1.6,0.6).toFixed(1)+'%;background:'+b.color+';opacity:.35;"></i></span>'+
+        '<span class="bd-num">'+p+'<em> / '+c.toLocaleString()+'</em></span>'+
+        '</div>';
+    }).join('');
+    var stack=TAIL_BANDS.map(function(b){
+      var c=bandCnt[b.k]||0,w=all.length?(c/all.length*100):0;
+      if(w<=0)return '';
+      return '<i style="display:block;width:'+w+'%;background:'+b.color+';" title="'+b.name+' '+c+' 人 '+(all.length?(c/all.length*100).toFixed(2):'0')+'%"></i>';
+    }).join('');
+    bandsEl.innerHTML=rowsHtml+
+      '<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:#eef3f8;">'+stack+'</div>'+
+      '<div style="font-size:10px;color:#90a4ae;margin-top:4px;line-height:1.5;">左侧数字＝当前筛选命中列表人数，右侧＝全量该档人数；底部条为全量占比</div>';
+  }
+
+  /* ── 四项越线画像 ── */
+  var prof=document.getElementById('tail-item-profiles');
+  if(prof){
+    prof.innerHTML=TAIL_KEYS.map(function(k){
+      var m=TAIL_META[k];
+      var hit=list.filter(function(x){return x.items.indexOf(k)>=0;});
+      var ratio=nTail?hit.length/nTail*100:0;
+      var dev=0,cnt=0;
+      hit.forEach(function(x){
+        var v=x.rates[k];if(v===null||v===undefined)return;
+        dev += m.goodHigh?(m.target-v):(v-m.target);
+        cnt++;
+      });
+      var avgDev=cnt?dev/cnt:0;
+      var allHit=all.filter(function(x){return x.items.indexOf(k)>=0;}).length;
+      var col=ratio>=50?'#c62828':ratio>=25?'#e65100':'#f9a825';
+      return '<div class="tail-item">'+
+        '<span class="ti-name" style="color:'+col+';">'+m.short+'</span>'+
+        '<span class="ti-bar" title="'+hit.length+' / '+nTail+' 人越线"><i style="width:'+ratio.toFixed(1)+'%;background:'+col+';"></i></span>'+
+        '<span class="ti-num">'+hit.length+' 人 <small>('+ratio.toFixed(1)+'%)</small></span>'+
+        '<span style="width:96px;flex:none;text-align:right;font-size:10px;color:#78909c;" title="相对目标线平均偏离，单位百分点">均偏 '+(avgDev>=0?'+':'')+avgDev.toFixed(2)+'pp</span>'+
+        '<span style="width:82px;flex:none;text-align:right;font-size:10px;color:#b0bec5;" title="全量越线人数">全量 '+allHit+' 人</span>'+
+        '</div>';
+    }).join('');
+  }
+
+  /* ── 维度透视 ── */
+  document.querySelectorAll('#tail-dimbar button').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-dim')===tailDim);
+  });
+  var dk=tailDomKey();
+  var dimAgg={};
+  list.forEach(function(x){
+    var key=x[dk]||'-';
+    if(!dimAgg[key])dimAgg[key]={n:0,R:0,items:{h:0,s:0,r:0,v:0},base:0};
+    dimAgg[key].n++;
+    dimAgg[key].R+=x.R;
+    x.items.forEach(function(k){dimAgg[key].items[k]++;});
+  });
+  base.forEach(function(r){
+    var key=(dk==='region'?r.region:dk==='subr'?r.subr:dk==='city'?r.city:r.site)||'-';
+    if(!dimAgg[key])dimAgg[key]={n:0,R:0,items:{h:0,s:0,r:0,v:0},base:0};
+    dimAgg[key].base++;
+  });
+  var dimRows=Object.keys(dimAgg).map(function(k){
+    var a=dimAgg[k];
+    return {name:k,n:a.n,base:a.base,avgR:a.n?a.R/a.n:0,items:a.items};
+  }).sort(function(x,y){return y.n-x.n || y.avgR-x.avgR;}).slice(0,15);
+  var dimHead=document.getElementById('tail-dim-thead');
+  if(dimHead){
+    dimHead.innerHTML='<tr><th style="text-align:left;">'+
+      ({region:'大区',subregion:'区域',city:'城市',site:'站点'})[tailDim]+
+      '</th><th>在册</th><th>尾部</th><th>尾部占比</th>'+
+      TAIL_KEYS.map(function(k){return '<th>'+TAIL_META[k].short+'</th>';}).join('')+
+      '<th>平均风险分</th><th>主导问题</th></tr>';
+  }
+  var dimBody=document.getElementById('tail-dim-tbody');
+  if(dimBody){
+    dimBody.innerHTML=dimRows.map(function(d){
+      var pct=d.base?d.n/d.base*100:0;
+      var c1=pct>=15?'#c62828':pct>=8?'#e65100':'#37474f';
+      var cnts=TAIL_KEYS.map(function(k){
+        var v=d.items[k]||0,w=d.n?v/d.n*100:0;
+        var bg=w>=50?'rgba(198,40,40,.22)':w>=25?'rgba(230,81,0,.18)':w>0?'rgba(249,168,37,.16)':'transparent';
+        return '<td><span class="hs" style="background:'+bg+';">'+v+'</span></td>';
+      }).join('');
+      var top=TAIL_KEYS.slice().sort(function(a,b){return (d.items[b]||0)-(d.items[a]||0);})[0];
+      return '<tr><td class="dm-name">'+d.name+'</td><td>'+d.base+'</td><td style="font-weight:700;">'+d.n+'</td>'+
+        '<td style="color:'+c1+';font-weight:700;">'+pct.toFixed(1)+'%</td>'+cnts+
+        '<td style="font-weight:600;color:'+(d.avgR>=70?'#c62828':d.avgR>=60?'#e65100':'#0B4F8A')+';">'+d.avgR.toFixed(1)+'</td>'+
+        '<td style="color:#546e7a;">'+(d.items[top]?TAIL_META[top].short:'-')+'</td></tr>';
+    }).join('')||'<tr><td colspan="10" style="color:#90a4ae;padding:14px;">当前筛选无数据</td></tr>';
+  }
+
+  /* ── 明细表 ── */
+  var thead=document.getElementById('tail-thead');
+  function sortAr(key){
+    if(tailSort.key!==key)return '<span class="th-ar">⇅</span>';
+    return '<span class="th-ar">'+(tailSort.dir>0?'▼':'▲')+'</span>';
+  }
+  if(thead){
+    thead.innerHTML='<tr>'+
+      '<th style="min-width:44px;">排名</th>'+
+      '<th style="min-width:74px;cursor:default;">大区</th>'+
+      '<th style="min-width:74px;cursor:default;">区域</th>'+
+      '<th style="min-width:66px;cursor:default;">城市</th>'+
+      '<th style="min-width:180px;cursor:default;">站点名称</th>'+
+      '<th style="min-width:84px;cursor:default;">骑手ID</th>'+
+      '<th style="min-width:70px;cursor:default;">骑手名称</th>'+
+      '<th style="min-width:66px;" onclick="tailSortBy(\'qty\')">本月单量'+sortAr('qty')+'</th>'+
+      TAIL_KEYS.map(function(k){
+        return '<th style="min-width:82px;" title="'+TAIL_META[k].name+'（目标'+TAIL_META[k].target+'%）" onclick="tailSortBy(\''+k+'\')">'+TAIL_META[k].name+sortAr(k)+'</th>';
+      }).join('')+
+      '<th style="min-width:64px;" onclick="tailSortBy(\'items\')">越线项'+sortAr('items')+'</th>'+
+      '<th style="min-width:64px;" onclick="tailSortBy(\'R\')">风险分'+sortAr('R')+'</th>'+
+      '<th style="min-width:56px;cursor:default;">分层</th>'+
+      '<th style="min-width:86px;cursor:default;">近7日走势</th>'+
+      '</tr>';
+  }
+  var total=list.length;
+  var totalPages=Math.max(1,Math.ceil(total/TAIL_PAGE_SIZE));
+  if(tailPage>totalPages)tailPage=totalPages;
+  var pgStart=(tailPage-1)*TAIL_PAGE_SIZE;
+  var pageRows=list.slice(pgStart,pgStart+TAIL_PAGE_SIZE);
+  var tbody=document.getElementById('tail-tbody');
+  if(tbody){
+    tbody.innerHTML=pageRows.map(function(x,idx){
+      var rank=pgStart+idx+1;
+      var b=tailBandOf(x.R);
+      var worst=TAIL_KEYS.slice().sort(function(a,c){return x.sv[TAIL_KEYS.indexOf(c)]-x.sv[TAIL_KEYS.indexOf(a)];})[0];
+      return '<tr'+(rank<=3?' class="top3"':'')+'>'+
+        '<td class="rk">'+rank+'</td>'+
+        '<td>'+x.region+'</td>'+
+        '<td>'+x.subr+'</td>'+
+        '<td>'+x.city+'</td>'+
+        '<td style="text-align:left;">'+x.site+'</td>'+
+        '<td style="font-size:11px;">'+x.rid+'</td>'+
+        '<td style="text-align:left;font-weight:600;">'+x.rider+'</td>'+
+        '<td class="num">'+((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty).toLocaleString())+'</td>'+
+        TAIL_KEYS.map(function(k){
+          var v=x.rates[k];
+          return '<td class="'+tailRateCls(k,v)+'" title="目标 '+(TAIL_META[k].goodHigh?'≥':'≤')+TAIL_META[k].target+'%">'+
+            (x.sv[TAIL_KEYS.indexOf(k)]>0?'▲ ':'')+tailPct(v)+'</td>';
+        }).join('')+
+        '<td><span class="badge-multi" style="background:'+(x.items.length>=3?'#b71c1c':x.items.length===2?'#e65100':'#f9a825')+';">'+x.items.length+' 项</span></td>'+
+        '<td class="num" style="color:'+(x.R>=80?'#b71c1c':x.R>=70?'#e65100':'#0B4F8A')+';">'+x.R.toFixed(1)+'</td>'+
+        '<td><span class="badge-multi" style="background:'+b.color+';">'+b.k+'</span></td>'+
+        '<td class="spark-td">'+tailSpark(x.rid,x.items.length?[worst]:null)+'</td>'+
+        '</tr>';
+    }).join('')||'<tr><td colspan="16" style="color:#90a4ae;padding:20px;">当前条件下无尾部骑手</td></tr>';
+  }
+
+  /* ── 分页 ── */
+  var pager=document.getElementById('tail-pager');
+  if(pager){
+    if(totalPages<=1){
+      pager.innerHTML='<span>共 '+total+' 条</span>';
+    }else{
+      var h='<span>第 '+tailPage+' / '+totalPages+' 页 · 共 '+total+' 条</span>'+
+        '<button onclick="tailGo(1)"'+(tailPage===1?' disabled':'')+'>首页</button>'+
+        '<button onclick="tailGo('+(tailPage-1)+')"'+(tailPage===1?' disabled':'')+'>上一页</button>';
+      var s=Math.max(1,tailPage-2),e=Math.min(totalPages,s+4);s=Math.max(1,e-4);
+      for(var p=s;p<=e;p++){h+='<button class="'+(p===tailPage?'cur':'')+'" onclick="tailGo('+p+')">'+p+'</button>';}
+      h+='<button onclick="tailGo('+(tailPage+1)+')"'+(tailPage===totalPages?' disabled':'')+'>下一页</button>'+
+        '<button onclick="tailGo('+totalPages+')"'+(tailPage===totalPages?' disabled':'')+'>末页</button>';
+      pager.innerHTML=h;
+    }
+  }
+
+  var cntEl=document.getElementById('tail-count');
+  if(cntEl){
+    var latest=(typeof LATEST_DATE!=='undefined'&&LATEST_DATE)?LATEST_DATE:'-';
+    cntEl.textContent='尾部 '+total+' 名 · 在册 '+nBase+' 名 · 数据截至 '+latest;
+  }
+}
+function tailSortBy(key){
+  if(tailSort.key===key)tailSort.dir=-tailSort.dir;
+  else{tailSort.key=key;tailSort.dir=1;}
+  tailPage=1;
+  renderTail();
+}
+function tailGo(p){tailPage=p;renderTail();}
+function setTailDim(dim){tailDim=dim;renderTail();}
+function onTailRangeChange(){
+  var el=document.getElementById('tail-range');
+  tailRange=el?el.value:'300';
+  tailPage=1;renderTail();
+}
+function onTailSearch(){
+  var el=document.getElementById('tail-search');
+  tailSearchText=el?(el.value||'').trim().toLowerCase():'';
+  tailPage=1;renderTail();
+}
+function clearTailFilter(){
+  tailSel={region:[],subregion:[],city:[],site:[],items:[]};
+  tailSearchText='';
+  var se=document.getElementById('tail-search');if(se)se.value='';
+  tailSort={key:'R',dir:1};
+  tailPage=1;
+  renderTail();
+}
+function exportTail(){
+  var list=tailSortRows(tailFiltered());
+  var head='<tr>'+
+    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','本月单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
+    TAIL_KEYS.map(function(k){return '<th>'+TAIL_META[k].name+'</th>';}).join('')+
+    '<th>越线项</th><th>风险分</th><th>分层</th><th>主导问题</th></tr>';
+  var body=list.map(function(x,i){
+    var b=tailBandOf(x.R);
+    var worst=TAIL_KEYS.slice().sort(function(a,c){return x.sv[TAIL_KEYS.indexOf(c)]-x.sv[TAIL_KEYS.indexOf(a)];})[0];
+    return '<tr><td>'+(i+1)+'</td><td>'+x.region+'</td><td>'+x.subr+'</td><td>'+x.city+'</td><td>'+x.site+'</td>'+
+      '<td>'+x.rid+'</td><td>'+x.rider+'</td><td>'+((x.qty===null||x.qty===undefined)?'':Math.round(x.qty))+'</td>'+
+      TAIL_KEYS.map(function(k){
+        var v=x.rates[k];
+        var cls=tailRateCls(k,v);
+        return '<td class="'+cls+'">'+tailPct(v,'')+'</td>';
+      }).join('')+
+      '<td>'+x.items.length+'</td><td>'+x.R.toFixed(1)+'</td><td>'+b.k+'</td><td>'+TAIL_META[worst].short+'</td></tr>';
+  }).join('');
+  var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}th,td{border:.5pt solid #C9D8E8;padding:2px 5px;font-size:10pt;white-space:nowrap;}'+
+    'th{background:#0B4F8A;color:#fff;font-weight:600;text-align:center;}td{text-align:center;}'+
+    '.rg{background:#e8f5e9;color:#2e7d32;font-weight:600;}.ry{background:#fff3e0;color:#e65100;font-weight:600;}'+
+    '.rr{background:#ffebee;color:#c62828;font-weight:600;}.rn{color:#90a4ae;}</style>';
+  var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8">'+css+'</head><body><table>'+head+body+'</table></body></html>';
+  var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  var mm=(typeof RIDER_MONTH!=='undefined'&&RIDER_MONTH&&RIDER_MONTH.days)?(RIDER_MONTH.days[0]+'至'+RIDER_MONTH.days[RIDER_MONTH.days.length-1]):'本月';
+  a.download='骑手四项-尾部骑手多维分析_'+(mm||'')+'_'+new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')+'.xls';
+  a.click();
+}
 </script>
 </body></html>
