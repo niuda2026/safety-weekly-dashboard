@@ -244,7 +244,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797061941303"></script>
+<script src="data.js?t=1797062241304"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -3577,9 +3577,9 @@ function tailThOpen(e,key){
       '<div class="ttp-quick">';
     if(cfg.rate){
       var m=TAIL_META[cfg.rate];
-      h+='<button onclick="tailThQuick('+key+',\'over\')">仅越线</button>'+
-         '<button onclick="tailThQuick('+key+',\'ok\')">仅达标</button>'+
-         '<button onclick="tailThQuick('+key+',\'all\')">全部</button>';
+      h+='<button onclick="tailThQuick(\''+key+'\',\'over\')">仅越线</button>'+
+         '<button onclick="tailThQuick(\''+key+'\',\'ok\')">仅达标</button>'+
+         '<button onclick="tailThQuick(\''+key+'\',\'all\')">全部</button>';
     }else if(key==='R'){
       h+='<button onclick="tailThQuick(\'R\',80)">≥80</button><button onclick="tailThQuick(\'R\',70)">≥70</button>'+
          '<button onclick="tailThQuick(\'R\',60)">≥60</button><button onclick="tailThQuick(\'R\',0)">全部</button>';
@@ -3650,11 +3650,9 @@ function tailThApplyNum(){
   else tailSel[cfg.key]=rg;
   tailThClose();tailPage=1;renderTail();
 }
+var tailThOpenedAt=0;
 document.addEventListener('click',function(e){
   if(!e.target.closest('#tail-th-pop')&&!e.target.closest('.th-tri'))tailThClose();
-});
-window.addEventListener('scroll',function(e){
-  if(!e.target||e.target===document||e.target===document.body||e.target===document.documentElement)tailThClose();
 });
 window.addEventListener('resize',tailThClose);
 function thBtn(key){
