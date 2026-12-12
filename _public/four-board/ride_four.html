@@ -195,10 +195,13 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .tail-pager{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 16px;font-size:12px;color:#4F6E87}
 .tail-pager button{padding:3px 10px;border:1px solid #8FB8DA;background:#fff;color:#0B4F8A;border-radius:4px;cursor:pointer;font-size:12px}
 .tail-pager button:disabled{opacity:.45;cursor:not-allowed}
+.tail-pager button{white-space:nowrap}
 .tail-pager button.cur{background:#0B4F8A;color:#fff;border-color:#0B4F8A;font-weight:700}
 @media (max-width:820px){
   .tab-bar{flex-wrap:wrap;padding:0 6px}
   .tab-item{padding:8px 10px;font-size:12px}
+  .tail-pager{flex-wrap:wrap;gap:4px;padding:8px 10px}
+  .tail-pager button{padding:3px 8px;font-size:11px}
   .tail-actions{flex-wrap:wrap;margin-left:0;width:100%;white-space:normal}
   #tail-count{white-space:normal}
   .tail-grid{grid-template-columns:1fr;padding:8px 10px 0}
@@ -209,7 +212,11 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
   .tail-item{flex-wrap:wrap;gap:3px}
   .tail-item .ti-num{width:auto}
   .tail-item .ti-name{width:60px}
-  #tail-dim-table td.dm-name{max-width:150px}
+  #tail-dim-table td.dm-name{max-width:112px;font-size:11px}
+  #tail-dim-table th:nth-child(9),#tail-dim-table td:nth-child(9),
+  #tail-dim-table th:nth-child(10),#tail-dim-table td:nth-child(10){display:none}
+  #tail-dim-table th,#tail-dim-table td{padding:4px 3px;font-size:11px}
+  #tail-dim-table .hs{min-width:26px;padding:1px 3px;font-size:10px}
 }
 </style>
 <script src="/_libs/html2canvas-1.4.1.min.js"></script>
@@ -218,7 +225,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797041841691"></script>
+<script src="data.js?t=1797042141697"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -312,7 +319,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
       <option value="300" selected>风险分 Top300</option>
       <option value="500">风险分 Top500</option>
       <option value="800">风险分 Top800</option>
-      <option value="0">全部 S 级（≥60 分）</option>
+      <option value="0">B 级及以上（风险分 ≥60）</option>
     </select>
     <label>大区</label>
     <div class="ms-wrap" id="tl-region"><div class="ms-btn" onclick="toggleMs('tl-region')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-region-drop"></div></div>
@@ -3475,7 +3482,7 @@ function renderTail(){
       '<span class="tn-tag">累计率 = Σ分子 / Σ分母（RIDER_MONTH 月累计）</span>'+
       '<span class="tn-tag">样本门槛：戴盔≥3 · 超速≥50 · 闯红灯≥10 · 逆行≥3000m</span>'+
       '<span class="tn-tag">风险分 = 四项各 0~25（越目标线 5~15 / 越红档 15~25）</span>'+
-      '<span style="color:#8D6E63;">尾部池按风险分降序取全局前 '+(tailRange==='0'?'S 级':tailRange)+' 名，筛选与透视均在该池内进行</span>';
+      '<span style="color:#8D6E63;">尾部池按风险分降序取全局前 '+(tailRange==='0'?'B 级及以上':tailRange)+' 名，筛选与透视均在该池内进行</span>';
   }
 
   /* ── KPI 卡 ── */
