@@ -153,11 +153,12 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 #clothing-table-wrap .lv-total .cell-bad { background: rgba(198,40,40,.18) !important; color: #c62828 !important; }
 
 /* ══════ 尾部骑手多维分析 ══════ */
+.tail-actions{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
 #tail-cards .card{max-width:none}
 .tail-note{padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #FFE0B2;font-size:12px;color:#6D4C41;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .tail-note b{color:#BF360C}
 .tail-note .tn-tag{background:#fff;border:1px solid #FFCC80;border-radius:10px;padding:1px 8px;font-size:11px;color:#E65100}
-.tail-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:10px;padding:10px 16px 0}
+.tail-grid{display:grid;grid-template-columns:clamp(340px,26%,440px) minmax(0,1fr);gap:10px;padding:10px 16px 0}
 .tail-block{background:#fff;border:1px solid #d6e4f0;border-radius:8px;padding:10px 12px;box-shadow:0 1px 4px rgba(11,79,138,.08);min-width:0}
 .tail-block h4{margin:0 0 8px;font-size:12px;color:#0B4F8A;font-weight:700;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
 .tail-block h4 small{font-weight:400;color:#90a4ae;font-size:10px;letter-spacing:0}
@@ -198,6 +199,8 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 @media (max-width:820px){
   .tab-bar{flex-wrap:wrap;padding:0 6px}
   .tab-item{padding:8px 10px;font-size:12px}
+  .tail-actions{flex-wrap:wrap;margin-left:0;width:100%;white-space:normal}
+  #tail-count{white-space:normal}
   .tail-grid{grid-template-columns:1fr;padding:8px 10px 0}
   .tail-block{margin-left:0!important;margin-right:0!important}
   #panel-tail .table-wrap{margin:8px 10px 0!important;max-height:70vh!important}
@@ -215,7 +218,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797041541684"></script>
+<script src="data.js?t=1797041841691"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -323,10 +326,12 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
     <div class="ms-wrap" id="tl-items"><div class="ms-btn" onclick="toggleMs('tl-items')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="tl-items-drop"></div></div>
     <label>搜索</label>
     <input type="text" id="tail-search" placeholder="骑手/工号/站点/城市..." style="padding:5px 8px;border:1px solid #8FB8DA;border-radius:4px;font-size:12px;min-width:150px;outline:none;" oninput="onTailSearch()">
-    <button class="btn btn-secondary" onclick="clearTailFilter()">清除</button>
-    <button class="btn btn-export" onclick="exportTail()">⬇ 导出Excel</button>
-    <button class="btn btn-export" onclick="captureScreenshot('tail')" style="margin-left:6px;">📷 一键截图</button>
-    <span id="tail-count" style="color:#4F6E87;font-size:12px;margin-left:4px"></span>
+    <span class="tail-actions">
+      <button class="btn btn-secondary" onclick="clearTailFilter()">清除</button>
+      <button class="btn btn-export" onclick="exportTail()">⬇ 导出Excel</button>
+      <button class="btn btn-export" onclick="captureScreenshot('tail')">📷 一键截图</button>
+      <span id="tail-count" style="color:#4F6E87;font-size:12px;white-space:nowrap;"></span>
+    </span>
   </div>
 
   <div class="tail-grid">
@@ -3376,9 +3381,10 @@ function tailFillMs(msId,opts,sel){
   updateMsLabel(msId);
 }
 function tailSyncSel(){
-  ['region','subregion','city','site','items'].forEach(function(k){
+  ['region','subregion','city','site'].forEach(function(k){
     tailSel[k]=getMsVals('tl-'+k);
   });
+  tailSel.items=getMsVals('tl-items').map(tailItemKeyOfLabel).filter(function(k){return !!k;});
 }
 function tailInitFilters(){
   var rs=tailBuild();
@@ -3610,7 +3616,7 @@ function renderTail(){
       '<th style="min-width:180px;cursor:default;">站点名称</th>'+
       '<th style="min-width:84px;cursor:default;">骑手ID</th>'+
       '<th style="min-width:70px;cursor:default;">骑手名称</th>'+
-      '<th style="min-width:66px;" onclick="tailSortBy(\'qty\')">本月单量'+sortAr('qty')+'</th>'+
+      '<th style="min-width:66px;" title="当日配送完成量（仅作活跃度参考，与累计率无关）" onclick="tailSortBy(\'qty\')">当日单量'+sortAr('qty')+'</th>'+
       TAIL_KEYS.map(function(k){
         return '<th style="min-width:82px;" title="'+TAIL_META[k].name+'（目标'+TAIL_META[k].target+'%）" onclick="tailSortBy(\''+k+'\')">'+TAIL_META[k].name+sortAr(k)+'</th>';
       }).join('')+
@@ -3700,12 +3706,20 @@ function clearTailFilter(){
   var se=document.getElementById('tail-search');if(se)se.value='';
   tailSort={key:'R',dir:1};
   tailPage=1;
+  // 先清 DOM 勾选状态，否则 renderTail 里的 tailSyncSel 会把旧勾选读回来
+  ['region','subregion','city','site','items'].forEach(function(k){
+    var drop=document.getElementById('tl-'+k+'-drop');
+    if(drop)drop.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      cb.checked=false;cb.parentElement.classList.remove('checked');
+    });
+    updateMsLabel('tl-'+k);
+  });
   renderTail();
 }
 function exportTail(){
   var list=tailSortRows(tailFiltered());
   var head='<tr>'+
-    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','本月单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
+    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','当日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
     TAIL_KEYS.map(function(k){return '<th>'+TAIL_META[k].name+'</th>';}).join('')+
     '<th>越线项</th><th>风险分</th><th>分层</th><th>主导问题</th></tr>';
   var body=list.map(function(x,i){
