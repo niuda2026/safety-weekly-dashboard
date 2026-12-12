@@ -158,6 +158,10 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .tail-note{padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #FFE0B2;font-size:12px;color:#6D4C41;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .tail-note b{color:#BF360C}
 .tail-note .tn-tag{background:#fff;border:1px solid #FFCC80;border-radius:10px;padding:1px 8px;font-size:11px;color:#E65100}
+.tn-detail{flex-basis:100%;width:100%;border-top:1px dashed #FFCC80;margin-top:2px;padding-top:5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:#5D4037;font-size:11px;line-height:1.7}
+.tn-detail .tn-detail-tag{background:#fff;border:1px solid #FFE0B2;border-radius:4px;padding:1px 7px;color:#6D4C41}
+.tn-detail .tn-detail-tag b{color:#BF360C}
+.tn-detail .tn-bd{display:inline-block;padding:0 6px;border-radius:8px;color:#fff;font-weight:700;font-size:10px;margin-right:3px}
 .tail-grid{display:grid;grid-template-columns:clamp(340px,26%,440px) minmax(0,1fr);gap:10px;padding:10px 16px 0}
 .tail-block{background:#fff;border:1px solid #d6e4f0;border-radius:8px;padding:10px 12px;box-shadow:0 1px 4px rgba(11,79,138,.08);min-width:0}
 .tail-block h4{margin:0 0 8px;font-size:12px;color:#0B4F8A;font-weight:700;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
@@ -228,6 +232,9 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
   #panel-tail .table-wrap{margin:8px 10px 0!important;max-height:70vh!important}
   .tail-note{padding:8px 10px;gap:6px;font-size:11px}
   .tail-note .tn-tag{font-size:10px;padding:1px 6px}
+  .tn-detail{gap:4px 8px;font-size:10px;line-height:1.55}
+  .tn-detail .tn-detail-tag{padding:1px 5px;white-space:normal}
+  .tn-detail .tn-bd{padding:0 4px;margin-right:1px;font-size:9px}
   .tail-item{flex-wrap:wrap;gap:3px}
   .tail-item .ti-num{width:auto}
   .tail-item .ti-name{width:60px}
@@ -244,7 +251,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797062541335"></script>
+<script src="data.js?t=1797062841330"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -3679,7 +3686,18 @@ function renderTail(){
       '<span class="tn-tag">累计率 = Σ分子 / Σ分母（RIDER_MONTH 月累计）</span>'+
       '<span class="tn-tag">样本门槛：戴盔≥3 · 超速≥50 · 闯红灯≥10 · 逆行≥3000m</span>'+
       '<span class="tn-tag">风险分 = 四项各 0~25（越目标线 5~15 / 越红档 15~25）</span>'+
-      '<span style="color:#8D6E63;">尾部池按风险分降序取全局前 '+(tailRange==='0'?'B 级及以上':tailRange)+' 名，筛选与透视均在该池内进行</span>';
+      '<span style="color:#8D6E63;">尾部池按风险分降序取全局前 '+(tailRange==='0'?'B 级及以上':tailRange)+' 名，筛选与透视均在该池内进行</span>'+
+      '<div class="tn-detail">'+
+        '<span class="tn-detail-tag"><b>风险分算法</b>　四项各 0~25 分，合计 0~100，越高越差：达标 0 分；越目标线但未越红档按偏离线性 5~15 分；越红档 15~25 分（封顶）；样本量不足则该项计 0 分</span>'+
+        '<span class="tn-detail-tag"><b>目标线 / 红档</b>　'+TAIL_KEYS.map(function(k){
+          var m=TAIL_META[k];
+          return m.short+' '+(m.goodHigh?'≥':'≤')+m.target+'% / '+(m.goodHigh?'&lt;':'&gt;')+m.red+'%';
+        }).join('　')+'（戴盔越高越好，其余越低越好）</span>'+
+        '<span class="tn-detail-tag"><b>分层等级</b>　'+TAIL_BANDS.map(function(b){
+          return '<span class="tn-bd" style="background:'+b.color+';">'+b.k+'</span>'+b.name.replace(/^[A-Z] /,'')+' '+(b.min>=0?'≥'+b.min:'&lt;'+TAIL_BANDS[TAIL_BANDS.length-2].min);
+        }).join('　')+'</span>'+
+        '<span class="tn-detail-tag">尾部池默认取全局前 300 名；「B 级及以上」即风险分 ≥60（S/A/B 三档）</span>'+
+      '</div>';
   }
 
   /* ── KPI 卡 ── */
