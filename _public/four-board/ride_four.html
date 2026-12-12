@@ -11,7 +11,8 @@ body{background:#F0F6FC;color:#1a2e45;font-family:'Segoe UI','Microsoft YaHei','
 .header-title{font-size:20px;font-weight:700;color:#ffffff;letter-spacing:1px;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .header-sub{font-size:12px;color:#B3D0E8;margin-top:3px}
 .header-right{text-align:right;font-size:12px;color:#B3D0E8;line-height:1.8}
-.tab-bar{display:flex;position:sticky;top:0;z-index:60;background:#0B4F8A;border-bottom:2px solid #0A3D6B;padding:0 16px;gap:4px;box-shadow:0 2px 6px rgba(11,79,138,.25)}
+.tab-bar{display:flex;position:sticky;top:0;z-index:60;background:#0B4F8A;border-bottom:2px solid #0A3D6B;padding:0 16px;gap:4px;box-shadow:0 2px 6px rgba(11,79,138,.25);overflow-x:auto;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
 .tab-item{padding:10px 22px;cursor:pointer;color:#8FB8DA;border-bottom:3px solid transparent;font-size:13px;font-weight:500;transition:all .2s;white-space:nowrap}
 .tab-item:hover{color:#fff;background:rgba(255,255,255,.1)}
 .tab-item.active{color:#fff;border-bottom:3px solid #fff;background:rgba(255,255,255,.15)}
@@ -152,6 +153,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 #clothing-table-wrap .lv-total .cell-bad { background: rgba(198,40,40,.18) !important; color: #c62828 !important; }
 
 /* ══════ 尾部骑手多维分析 ══════ */
+#tail-cards .card{max-width:none}
 .tail-note{padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #FFE0B2;font-size:12px;color:#6D4C41;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .tail-note b{color:#BF360C}
 .tail-note .tn-tag{background:#fff;border:1px solid #FFCC80;border-radius:10px;padding:1px 8px;font-size:11px;color:#E65100}
@@ -193,6 +195,19 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .tail-pager button{padding:3px 10px;border:1px solid #8FB8DA;background:#fff;color:#0B4F8A;border-radius:4px;cursor:pointer;font-size:12px}
 .tail-pager button:disabled{opacity:.45;cursor:not-allowed}
 .tail-pager button.cur{background:#0B4F8A;color:#fff;border-color:#0B4F8A;font-weight:700}
+@media (max-width:820px){
+  .tab-bar{flex-wrap:wrap;padding:0 6px}
+  .tab-item{padding:8px 10px;font-size:12px}
+  .tail-grid{grid-template-columns:1fr;padding:8px 10px 0}
+  .tail-block{margin-left:0!important;margin-right:0!important}
+  #panel-tail .table-wrap{margin:8px 10px 0!important;max-height:70vh!important}
+  .tail-note{padding:8px 10px;gap:6px;font-size:11px}
+  .tail-note .tn-tag{font-size:10px;padding:1px 6px}
+  .tail-item{flex-wrap:wrap;gap:3px}
+  .tail-item .ti-num{width:auto}
+  .tail-item .ti-name{width:60px}
+  #tail-dim-table td.dm-name{max-width:150px}
+}
 </style>
 <script src="/_libs/html2canvas-1.4.1.min.js"></script>
 
@@ -200,7 +215,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797041241679"></script>
+<script src="data.js?t=1797041541684"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -223,7 +238,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 <div class="tab-bar">
   <div class="tab-item active" data-tab="four" onclick="switchTab(&#39;four&#39;)">🚦 骑手交通四项-站</div>
   <div class="tab-item" data-tab="rider" onclick="switchTab(&#39;rider&#39;)">👤 骑手交通四项-骑手明细</div>
-  <div class="tab-item" data-tab="tail" onclick="switchTab(&#39;tail&#39;)">🎯 骑手交通四项-尾部骑手多维分析</div>
+  <div class="tab-item" data-tab="tail" onclick="switchTab(&#39;tail&#39;)">🎯 尾部骑手多维分析</div>
 </div>
 <!-- ══ 骑手交通四项-站（站维度：戴盔系带率+路口超速率+闯红灯率+里程逆行率） ══ -->
 <div class="panel active" id="panel-four">
@@ -3219,10 +3234,10 @@ document.addEventListener('DOMContentLoaded',function(){
    ══════════════════════════════════════════════════════════════════════ */
 var TAIL_KEYS=['h','s','r','v'];
 var TAIL_META={
-  h:{name:'戴盔系带率',short:'戴盔',target:99.2,red:97,goodHigh:true,min:3},
-  s:{name:'路口超速率',short:'超速',target:2.5,red:3.9,goodHigh:false,min:50},
-  r:{name:'闯红灯率',short:'闯红灯',target:15,red:24,goodHigh:false,min:10},
-  v:{name:'里程逆行率',short:'逆行',target:2.3,red:4.2,goodHigh:false,min:3000}
+  h:{name:'戴盔系带率',short:'戴盔',target:99.2,red:97,goodHigh:true,min:3,color:'#00695c'},
+  s:{name:'路口超速率',short:'超速',target:2.5,red:3.9,goodHigh:false,min:50,color:'#4527a0'},
+  r:{name:'闯红灯率',short:'闯红灯',target:15,red:24,goodHigh:false,min:10,color:'#ad1457'},
+  v:{name:'里程逆行率',short:'逆行',target:2.3,red:4.2,goodHigh:false,min:3000,color:'#e65100'}
 };
 var TAIL_BANDS=[
   {k:'S',name:'S 极危',min:80,color:'#b71c1c'},
@@ -3417,7 +3432,7 @@ function tailSpark(rid,keys){
   var real=vals.filter(function(v){return v!==null;});
   if(!real.length)return '<span class="rn">-</span>';
   var mn=Math.min.apply(null,real),mx=Math.max.apply(null,real),span=(mx-mn)||1;
-  var W=74,H=20,P=2,segs=[],cur=[];
+  var W=76,H=16,P=3,segs=[],cur=[];
   for(var i=0;i<vals.length;i++){
     if(vals[i]===null){ if(cur.length>1)segs.push(cur); cur=[]; continue; }
     var x=P+i*(W-P*2)/Math.max(vals.length-1,1);
@@ -3433,7 +3448,7 @@ function tailSpark(rid,keys){
   }).join('');
   return '<svg class="tail-spark" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+pts+
     '<title>'+m2.short+'近7日：'+real.map(function(v){return v.toFixed(1);}).join(' → ')+'</title></svg>'+
-    '<div style="font-size:9px;color:#90a4ae;line-height:1;margin-top:-1px;">'+m2.short+' '+lastV.toFixed(1)+'%</div>';
+    '<div style="font-size:9px;color:#90a4ae;line-height:10px;margin-top:1px;">'+m2.short+' '+lastV.toFixed(1)+'%</div>';
 }
 /* ── 主体渲染 ── */
 function renderTail(){
@@ -3486,13 +3501,14 @@ function renderTail(){
   if(bandsEl){
     var rowsHtml=TAIL_BANDS.map(function(b){
       var c=bandCnt[b.k]||0,p=bandInPool[b.k]||0;
-      var pct=all.length?(c/all.length*100):0;
-      var poolPct=c?(p/c*100):0;
+      var hitPct=c?(p/c*100):0;                       // 该档被尾部池命中比例
+      var sharePct=all.length?(c/all.length*100):0;    // 该档占全量比例
       return '<div class="tail-bandrow">'+
         '<span class="bd-tag" style="background:'+b.color+';">'+b.k+'</span>'+
         '<span style="width:44px;flex:none;color:#546e7a;">'+b.name.replace(/^[A-Z] /,'')+'</span>'+
-        '<span class="bd-bar" title="全量 '+c+' 人，占 '+(all.length?(c/all.length*100).toFixed(2):'0')+'%"><i style="width:'+Math.max(pct*1.6,0.6).toFixed(1)+'%;background:'+b.color+';opacity:.35;"></i></span>'+
+        '<span class="bd-bar" title="该档 '+c+' 人，命中 '+p+' 人（'+(c?(p/c*100).toFixed(1):'0')+'%）"><i style="width:'+Math.max(hitPct,0).toFixed(1)+'%;background:'+b.color+';opacity:.85;"></i></span>'+
         '<span class="bd-num">'+p+'<em> / '+c.toLocaleString()+'</em></span>'+
+        '<span style="width:52px;flex:none;text-align:right;font-size:10px;color:#b0bec5;" title="该档占全量骑手比例">'+sharePct.toFixed(1)+'%</span>'+
         '</div>';
     }).join('');
     var stack=TAIL_BANDS.map(function(b){
@@ -3502,7 +3518,7 @@ function renderTail(){
     }).join('');
     bandsEl.innerHTML=rowsHtml+
       '<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:#eef3f8;">'+stack+'</div>'+
-      '<div style="font-size:10px;color:#90a4ae;margin-top:4px;line-height:1.5;">左侧数字＝当前筛选命中列表人数，右侧＝全量该档人数；底部条为全量占比</div>';
+      '<div style="font-size:10px;color:#90a4ae;margin-top:4px;line-height:1.5;">进度条＝该档被尾部池命中比例；左侧数字＝当前命中 / 该档全量；右列＝该档占全量骑手比例（底部条为全量构成）</div>';
   }
 
   /* ── 四项越线画像 ── */
@@ -3520,10 +3536,10 @@ function renderTail(){
       });
       var avgDev=cnt?dev/cnt:0;
       var allHit=all.filter(function(x){return x.items.indexOf(k)>=0;}).length;
-      var col=ratio>=50?'#c62828':ratio>=25?'#e65100':'#f9a825';
+      var col=m.color;
       return '<div class="tail-item">'+
         '<span class="ti-name" style="color:'+col+';">'+m.short+'</span>'+
-        '<span class="ti-bar" title="'+hit.length+' / '+nTail+' 人越线"><i style="width:'+ratio.toFixed(1)+'%;background:'+col+';"></i></span>'+
+        '<span class="ti-bar" title="'+hit.length+' / '+nTail+' 人越线（全量该项越线 '+allHit+' 人）"><i style="width:'+ratio.toFixed(1)+'%;background:'+col+';"></i></span>'+
         '<span class="ti-num">'+hit.length+' 人 <small>('+ratio.toFixed(1)+'%)</small></span>'+
         '<span style="width:96px;flex:none;text-align:right;font-size:10px;color:#78909c;" title="相对目标线平均偏离，单位百分点">均偏 '+(avgDev>=0?'+':'')+avgDev.toFixed(2)+'pp</span>'+
         '<span style="width:82px;flex:none;text-align:right;font-size:10px;color:#b0bec5;" title="全量越线人数">全量 '+allHit+' 人</span>'+
@@ -3582,7 +3598,7 @@ function renderTail(){
   /* ── 明细表 ── */
   var thead=document.getElementById('tail-thead');
   function sortAr(key){
-    if(tailSort.key!==key)return '<span class="th-ar">⇅</span>';
+    if(tailSort.key!==key)return '';
     return '<span class="th-ar">'+(tailSort.dir>0?'▼':'▲')+'</span>';
   }
   if(thead){
@@ -3598,10 +3614,10 @@ function renderTail(){
       TAIL_KEYS.map(function(k){
         return '<th style="min-width:82px;" title="'+TAIL_META[k].name+'（目标'+TAIL_META[k].target+'%）" onclick="tailSortBy(\''+k+'\')">'+TAIL_META[k].name+sortAr(k)+'</th>';
       }).join('')+
-      '<th style="min-width:64px;" onclick="tailSortBy(\'items\')">越线项'+sortAr('items')+'</th>'+
-      '<th style="min-width:64px;" onclick="tailSortBy(\'R\')">风险分'+sortAr('R')+'</th>'+
-      '<th style="min-width:56px;cursor:default;">分层</th>'+
-      '<th style="min-width:86px;cursor:default;">近7日走势</th>'+
+      '<th style="min-width:78px;" onclick="tailSortBy(\'items\')">越线项'+sortAr('items')+'</th>'+
+      '<th style="min-width:72px;" onclick="tailSortBy(\'R\')">风险分'+sortAr('R')+'</th>'+
+      '<th style="min-width:64px;cursor:default;">分层</th>'+
+      '<th style="min-width:108px;cursor:default;">近7日走势</th>'+
       '</tr>';
   }
   var total=list.length;
