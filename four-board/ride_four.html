@@ -274,7 +274,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797164841901"></script>
+<script src="data.js?t=1797165141928"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -452,7 +452,6 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
         <button class="btn btn-export" onclick="captureScreenshot('day3')">📷 一键截图</button>
       </span>
     </div>
-    <div id="t3-count" class="t3-count-line"></div>
     <div class="tail-grid">
       <div class="tail-block">
         <h4>命中项数分布 <small>≥2天不达标即命中</small></h4>
@@ -3725,10 +3724,6 @@ function tailThApplyList(){
   document.querySelectorAll('#ttp-list input[type=checkbox]:checked').forEach(function(cb){vals.push(cb.value);});
   if(T3_SUB==='day3'){
     t3Sel[t3SelKeyOf(cfg)]=vals;
-    if(cfg.key==='city'&&vals.length===1){
-      var hit=(T3_ROWS||[]).filter(function(x){return x.city===vals[0];})[0];
-      if(hit){t3Sel.region=[hit.region];t3Sel.subregion=[hit.subr];}
-    }
     if(cfg.key==='region'||cfg.key==='subr'||cfg.key==='city')t3Cascade(cfg.key==='subr'?'subregion':cfg.key);
     t3InitFilters();
     tailThClose();t3Page=1;renderT3();return;
@@ -4083,12 +4078,6 @@ function t3Init(){
   out.sort(function(a,b){return b.n-a.n||b.nr-a.nr||b.dev-a.dev||(a.rid>b.rid?1:-1);});
   T3_ROWS=out;
 }
-function t3SeedParents(){
-  if(t3Sel.region.length||t3Sel.subregion.length)return;
-  var c=t3Sel.city[0];if(!c)return;
-  var hit=(T3_ROWS||[]).filter(function(x){return x.city===c;})[0];
-  if(hit){t3Sel.region=[hit.region];t3Sel.subregion=[hit.subr];}
-}
 function t3Cascade(level){
   var rows=T3_ROWS||[],seen;
   if(level==='region'){
@@ -4099,9 +4088,9 @@ function t3Cascade(level){
   }else if(level==='subregion'){
     seen={};rows.forEach(function(x){if((!t3Sel.region.length||t3Sel.region.indexOf(x.region)>=0)&&(!t3Sel.subregion.length||t3Sel.subregion.indexOf(x.subr)>=0))seen[x.city]=1;});
     t3Sel.city=t3Sel.city.filter(function(v){return !!seen[v];});
-  }else if(level==='city'&&t3Sel.city.length===1){
-    var hit=rows.filter(function(x){return x.city===t3Sel.city[0];})[0];
-    if(hit){t3Sel.region=[hit.region];t3Sel.subregion=[hit.subr];}
+  }else if(level==='city'){
+    // 城市为多选：不反推上级大区/区域。反推会把城市下拉裁到单城范围，导致勾选第二个城市时选项消失。
+    // 上级若为用户显式所选，保留其限制（多选城市在该范围内进行）。
   }
   seen={};rows.forEach(function(x){if(t3MatchBase(x)&&x.site)seen[x.site]=1;});
   t3Sel.site=t3Sel.site.filter(function(v){return !!seen[v];});
@@ -4191,7 +4180,7 @@ function t3InitFilters(){
   var sites=t3Unique(all.filter(function(x){return t3MatchBase(x);}).map(function(x){return x.site;}),true);
   t3FillMs('t3-region',regions,t3Sel.region,false,'region');
   t3FillMs('t3-subregion',subs,t3Sel.subregion,false,'subregion');
-  t3FillMs('t3-city',cities,t3Sel.city,true,'city');
+  t3FillMs('t3-city',cities,t3Sel.city,false,'city');
   t3FillMs('t3-site',sites,t3Sel.site,false,'site');
   var itemOpts=TAIL_KEYS.map(function(k){return TAIL_META[k].short+'越线';});
   t3FillMs('t3-items',itemOpts,t3Sel.items.map(function(k){return TAIL_META[k].short+'越线';}),false);
@@ -4266,7 +4255,7 @@ function renderT3(){
       '<span class="tn-tag">命中：某项<b>≥2天</b>越目标线（缺值日不计数）</span>'+
       '<span class="tn-tag">展示3天原始率值 + 四项达成情况，不算均值、无风险分</span>'+
       '<span class="tn-tag">门槛：戴盔&lt;'+TAIL_META.h.target+'% · 超速&gt;'+TAIL_META.s.target+'% · 闯红灯&gt;'+TAIL_META.r.target+'% · 逆行&gt;'+TAIL_META.v.target+'%</span>'+
-      '<span style="color:#8D6E63;">当前入围：命中项 ≥'+min+' 项；大区/区域/城市（单选）/站点联动筛选，表头 ▾ 可筛，透视仅当前范围内站点</span>';
+      '<span style="color:#8D6E63;">当前入围：命中项 ≥'+min+' 项；大区/区域/城市/站点均支持多选联动，表头 ▾ 可筛，透视仅当前范围内站点</span>';
   }
   /* KPI */
   var nTail=list.length,nBase=base.length;
@@ -4405,9 +4394,6 @@ function renderT3(){
       pager.innerHTML=h;
     }
   }
-  var cntEl=document.getElementById('t3-count');
-  if(cntEl)cntEl.innerHTML='<span class="t3c-row">尾部 '+total+' 名 · 在册 '+nBase+' 名</span>'+
-    '<span class="t3c-row">近3日 '+(T3_DAYS[0]||'-')+'~'+(T3_DAYS[2]||'-')+'</span>';
 }
 function t3Go(p){t3Page=p;renderT3();}
 function onT3Change(){t3Page=1;renderT3();}
