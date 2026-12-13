@@ -167,6 +167,11 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .t3-d3{color:#c62828;font-weight:700}
 .t3-d2{color:#e65100;font-weight:700}
 .t3-d1{color:#f9a825}
+.t3-st-3{color:#b71c1c;font-weight:700}
+.t3-st-2{color:#e65100;font-weight:700}
+.t3-st-1{color:#f9a825}
+.t3-st-ok{color:#2e7d32}
+.t3-st-miss{color:#78909c}
 .tail-actions{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}
 #tail-cards .card{max-width:none}
 .tail-note{padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #FFE0B2;font-size:12px;color:#6D4C41;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -265,7 +270,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797134541882"></script>
+<script src="data.js?t=1797134841933"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -352,7 +357,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 <div class="panel" id="panel-tail">
   <div class="tail-subtabs">
     <div class="ts-tab on" data-sub="month" onclick="setTailSub('month')">📅 月度尾部分析（本月累计）</div>
-    <div class="ts-tab" data-sub="day3" onclick="setTailSub('day3')">⚡ 近3日城市站点尾部（连续越线）</div>
+    <div class="ts-tab" data-sub="day3" onclick="setTailSub('day3')">⚡ 近3日城市站点尾部（≥2天命中）</div>
   </div>
   <div class="tail-subpage on" id="tail-sub-month">
   <div class="tail-note" id="tail-note"></div>
@@ -416,7 +421,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
   <div class="tail-pager" id="tail-pager"></div>
   </div><!-- /tail-sub-month -->
 
-  <!-- ══ 近3日城市站点尾部（连续越线项数，无风险分） ══ -->
+  <!-- ══ 近3日城市站点尾部（≥2天命中项数，无风险分） ══ -->
   <div class="tail-subpage" id="tail-sub-day3">
     <div class="t3-note" id="t3-note"></div>
     <div class="summary-row" id="t3-cards"></div>
@@ -429,9 +434,9 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
       <div class="ms-wrap" id="t3-city"><div class="ms-btn" onclick="toggleMs('t3-city')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="t3-city-drop"></div></div>
       <label>站点</label>
       <div class="ms-wrap" id="t3-site"><div class="ms-btn" onclick="toggleMs('t3-site')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="t3-site-drop"></div></div>
-      <label>连续越线项</label>
+      <label>命中项数</label>
       <select id="t3-min" onchange="onT3Change()" style="padding:5px 8px;border:1px solid #8FB8DA;border-radius:4px;font-size:12px;">
-        <option value="1">≥1 项</option><option value="2" selected>≥2 项</option><option value="3">≥3 项</option>
+        <option value="1" selected>≥1 项</option><option value="2">≥2 项</option><option value="3">≥3 项</option><option value="4">=4 项</option>
       </select>
       <label>越线项</label>
       <div class="ms-wrap" id="t3-items"><div class="ms-btn" onclick="toggleMs('t3-items')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="t3-items-drop"></div></div>
@@ -446,11 +451,11 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
     </div>
     <div class="tail-grid">
       <div class="tail-block">
-        <h4>连续越线项数分布 <small>按天连续判定</small></h4>
+        <h4>命中项数分布 <small>≥2天不达标即命中</small></h4>
         <div id="t3-bands"></div>
       </div>
       <div class="tail-block">
-        <h4>四项连续越线画像 <small>连续3天越线人数 / 平均偏离</small></h4>
+        <h4>四项命中画像 <small>命中骑手数 / 平均偏离</small></h4>
         <div id="t3-profiles"></div>
       </div>
     </div>
@@ -4003,8 +4008,8 @@ function renderTail(){
 }
 /* ════════════════════════════════════════════════════════════════════
    近3日城市站点尾部（子页2）
-   - 判定：某项连续3天均越目标线才算该项越线；展示3天原始率值，不算均值、不算风险分
-   - 分层：连续越线项数 0~4（入围门槛 ≥1/≥2/≥3）
+   - 判定：某项≥2天越目标线即命中该骑手（缺值日不计数）；展示3天原始率值，不算均值、不算风险分
+   - 分层：命中项数 0~4（入围门槛 ≥1/≥2/≥3/=4），四项达成情况逐项展示
    - 对比：城市单选 + 站点联动，透视只到站点，不跨城市混排
    ════════════════════════════════════════════════════════════════════ */
 var T3_SUB='month';
@@ -4019,7 +4024,7 @@ var T3_TH_CFG={
   rider:{label:'骑手名称',type:'list',key:'rider'},
   rid:{label:'骑手ID',type:'list',key:'rid'},
   qty:{label:'当日单量',type:'num',key:'qty'},
-  n:{label:'连续越线项',type:'num',key:'n'},
+  n:{label:'命中项数',type:'num',key:'n'},
   nr:{label:'红档项',type:'num',key:'nr'}
 };
 function t3SelKeyOf(cfg){return cfg.key==='subr'?'subregion':cfg.key;}
@@ -4044,22 +4049,31 @@ function t3Init(){
   Object.keys(D).forEach(function(rid){
     var e=D[rid]||{},r=meta[rid];
     if(!r)return;
-    var days={},items=[],redItems=[],devSum=0,devCnt=0,valid=true;
+    var days={},items=[],redItems=[],daysBad={},daysRed={},validDays={},devSum=0,devCnt=0;
     for(var i=0;i<TAIL_KEYS.length;i++){
       var k=TAIL_KEYS[i],m=TAIL_META[k],arr=e[k]||[],vals=[];
       for(var j=0;j<3;j++){var v=arr[T3_DAYS.length-3+j];vals.push((v===undefined||v===null||isNaN(v))?null:v);}
       days[k]=vals;
-      if(vals.some(function(v){return v===null;}))continue;
-      var breach=vals.every(function(v){return m.goodHigh?v<m.target:v>m.target;});
-      var red=vals.some(function(v){return m.goodHigh?v<m.red:v>m.red;});
-      if(breach){
+      var bad=0,red=0,valid=0;
+      vals.forEach(function(v){
+        if(v===null)return;
+        valid++;
+        var isBad=m.goodHigh?v<m.target:v>m.target;
+        if(!isBad)return;
+        bad++;
+        if(m.goodHigh?v<m.red:v>m.red)red++;
+        devSum+=m.goodHigh?(m.target-v):(v-m.target);devCnt++;
+      });
+      daysBad[k]=bad;daysRed[k]=red;validDays[k]=valid;
+      if(valid<2)continue;          // 至少2天有值才参与判定
+      if(bad>=2){                   // ≥2天不达标即命中该项
         items.push(k);
-        if(red)redItems.push(k);
-        vals.forEach(function(v){devSum+=m.goodHigh?(m.target-v):(v-m.target);devCnt++;});
+        if(red>0)redItems.push(k);
       }
     }
     out.push({rid:rid,rider:r.rider,region:r.region,subr:r.subr,city:r.city,site:r.site,
               qty:r.order_qty,days:days,items:items,redItems:redItems,
+              daysBad:daysBad,daysRed:daysRed,validDays:validDays,
               n:items.length,nr:redItems.length,dev:devCnt?devSum/devCnt:0});
   });
   out.sort(function(a,b){return b.n-a.n||b.nr-a.nr||b.dev-a.dev||(a.rid>b.rid?1:-1);});
@@ -4090,7 +4104,7 @@ function t3Cascade(level){
 }
 function t3Pool(){
   if(!T3_ROWS)t3Init();
-  var min=parseInt(document.getElementById('t3-min').value,10)||2;
+  var min=parseInt(document.getElementById('t3-min').value,10)||1;
   return T3_ROWS.filter(function(x){return x.n>=min;});
 }
 function t3MatchBase(r){
@@ -4202,22 +4216,42 @@ function t3Cell(k,v,i){
   return '<td class="'+cls+'" title="'+m.short+' '+T3_DAYS[i]+'｜目标 '+(m.goodHigh?'≥':'≤')+m.target+'%｜红档 '+(m.goodHigh?'<':'>')+m.red+'%">'+
     (red?'▲ ':'')+t3Pct(v)+'</td>';
 }
+function t3StatusLabel(x,k){
+  var bad=x.daysBad[k]||0,red=x.daysRed[k]||0,valid=x.validDays[k]||0;
+  var cls='t3-st-ok',txt='达标';
+  if(bad>=3){cls='t3-st-3';txt='3天越线';}
+  else if(bad===2){cls='t3-st-2';txt='2天越线';}
+  else if(bad===1){cls='t3-st-1';txt='1天越线';}
+  else if(valid<3){cls='t3-st-miss';txt='达标(缺'+(3-valid)+'天)';}
+  if(red)txt+='·含红档';
+  return {cls:cls,txt:txt,bad:bad,red:red};
+}
+function t3ItemStatus(x,k){
+  var s=t3StatusLabel(x,k),m=TAIL_META[k];
+  return '<span class="'+s.cls+'" title="'+m.name+'｜近3日越线 '+s.bad+' 天｜红档 '+s.red+' 天">'+m.short+' '+s.txt+'</span>';
+}
+function t3StatusSummary(x){
+  return TAIL_KEYS.map(function(k){return t3ItemStatus(x,k);}).join('<i style="color:#cfd8dc;font-style:normal;">｜</i>');
+}
+function t3StatusPlain(x){
+  return TAIL_KEYS.map(function(k){return TAIL_META[k].short+' '+t3StatusLabel(x,k).txt;}).join(' / ');
+}
 function renderT3(){
   if(!T3_ROWS)t3Init();
   if(!T3_INITED){ t3InitFilters(); T3_INITED=true; }  // 首次先把默认城市写进勾选框，再回读
   else { t3SyncSel(); t3InitFilters(); }
   var pool=t3Pool(),list=t3SortRows(t3Filtered()),base=t3BaseRows();
-  var min=parseInt(document.getElementById('t3-min').value,10)||2;
+  var min=parseInt(document.getElementById('t3-min').value,10)||1;
 
   /* 口径说明 */
   var note=document.getElementById('t3-note');
   if(note){
     note.innerHTML=
       '<span>统计区间：<b>近3日 '+(T3_DAYS.length?T3_DAYS[0]+' ~ '+T3_DAYS[T3_DAYS.length-1]:'-')+'</b></span>'+
-      '<span class="tn-tag">连续越线：某项3天<b>全部</b>越目标线才算该项越线</span>'+
-      '<span class="tn-tag">展示3天原始率值，不算均值、无风险分</span>'+
+      '<span class="tn-tag">命中：某项<b>≥2天</b>越目标线（缺值日不计数）</span>'+
+      '<span class="tn-tag">展示3天原始率值 + 四项达成情况，不算均值、无风险分</span>'+
       '<span class="tn-tag">门槛：戴盔&lt;'+TAIL_META.h.target+'% · 超速&gt;'+TAIL_META.s.target+'% · 闯红灯&gt;'+TAIL_META.r.target+'% · 逆行&gt;'+TAIL_META.v.target+'%</span>'+
-      '<span style="color:#8D6E63;">当前入围：连续越线项 ≥'+min+' 项；大区/区域/城市（单选）/站点联动筛选，表头 ▾ 可筛，透视仅当前范围内站点</span>';
+      '<span style="color:#8D6E63;">当前入围：命中项 ≥'+min+' 项；大区/区域/城市（单选）/站点联动筛选，表头 ▾ 可筛，透视仅当前范围内站点</span>';
   }
   /* KPI */
   var nTail=list.length,nBase=base.length;
@@ -4227,9 +4261,9 @@ function renderT3(){
   var cards=document.getElementById('t3-cards');
   if(cards){
     cards.innerHTML=
-      '<div class="card red"><div class="c-label">尾部骑手数</div><div class="c-value">'+nTail.toLocaleString()+'</div><div class="c-sub">连续越线≥'+min+'项 · 当前筛选后</div></div>'+
+      '<div class="card red"><div class="c-label">尾部骑手数</div><div class="c-value">'+nTail.toLocaleString()+'</div><div class="c-sub">命中≥'+min+'项 · 当前筛选后</div></div>'+
       '<div class="card red"><div class="c-label">占在册骑手比</div><div class="c-value">'+(nBase?(nTail/nBase*100).toFixed(2):'0.00')+'%</div><div class="c-sub">在册 '+nBase.toLocaleString()+' 名（同城市/站点）</div></div>'+
-      '<div class="card red"><div class="c-label">连续3项+越线</div><div class="c-value">'+full+'</div><div class="c-sub">4项全越 '+list.filter(function(x){return x.n===4;}).length+' 人</div></div>'+
+      '<div class="card red"><div class="c-label">命中3项+</div><div class="c-value">'+full+'</div><div class="c-sub">4项全命中 '+list.filter(function(x){return x.n===4;}).length+' 人</div></div>'+
       '<div class="card yellow"><div class="c-label">含红档越线</div><div class="c-value">'+redN+'</div><div class="c-sub">至少1天越红档线</div></div>'+
       '<div class="card"><div class="c-label">覆盖站点</div><div class="c-value">'+Object.keys(sites).length+'</div><div class="c-sub">尾部骑手分布站点数</div></div>'+
       '<div class="card"><div class="c-label">统计天数</div><div class="c-value">'+T3_DAYS.length+'</div><div class="c-sub">'+(T3_DAYS[0]||'-')+' ~ '+(T3_DAYS[2]||'-')+'</div></div>';
@@ -4280,7 +4314,7 @@ function renderT3(){
   }).sort(function(a,b){return b.n-a.n||b.red-a.red;}).slice(0,15);
   var dh=document.getElementById('t3-dim-thead');
   if(dh)dh.innerHTML='<tr><th style="text-align:left;">站点名称</th><th>在册</th><th>尾部</th><th>尾部占比</th>'+
-    TAIL_KEYS.map(function(k){var m=TAIL_META[k];return '<th style="background:'+m.color+';" title="'+m.name+'">'+m.short+'连续越线</th>';}).join('')+
+    TAIL_KEYS.map(function(k){var m=TAIL_META[k];return '<th style="background:'+m.color+';" title="'+m.name+'｜≥2天不达标即命中">'+m.short+'命中</th>';}).join('')+
     '<th>含红档</th><th>主导问题</th></tr>';
   var db=document.getElementById('t3-dim-tbody');
   if(db){
@@ -4313,9 +4347,10 @@ function renderT3(){
         var m=TAIL_META[k];
         return T3_DAYS.map(function(d){return '<th style="min-width:74px;background:'+m.color+';" title="'+m.name+' '+d+'">'+m.short+'<br>'+d+'</th>';}).join('');
       }).join('')+
-      '<th style="min-width:80px;cursor:default;">连续越线项'+thBtn('n')+'</th>'+
+      '<th style="min-width:80px;cursor:default;">命中项数'+thBtn('n')+'</th>'+
       '<th style="min-width:70px;cursor:default;">红档项'+thBtn('nr')+'</th>'+
-      '<th style="min-width:120px;">越线明细</th></tr>';
+      '<th style="min-width:140px;">命中项3日值</th>'+
+      '<th style="min-width:320px;">四项达成情况</th></tr>';
   }
   var total=list.length,totalPages=Math.max(1,Math.ceil(total/T3_PAGE_SIZE));
   if(t3Page>totalPages)t3Page=totalPages;
@@ -4335,8 +4370,9 @@ function renderT3(){
         TAIL_KEYS.map(function(k){return x.days[k].map(function(v,j){return t3Cell(k,v,j);}).join('');}).join('')+
         '<td><span class="badge-multi" style="background:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':'#f9a825')+';">'+x.n+' 项</span></td>'+
         '<td class="num" style="color:#c62828;font-weight:700;">'+x.nr+'</td>'+
-        '<td style="text-align:left;font-size:11px;white-space:normal;min-width:180px;">'+detail+'</td></tr>';
-    }).join('')||'<tr><td colspan="35" style="color:#90a4ae;padding:20px;">当前条件下无尾部骑手</td></tr>';
+        '<td style="text-align:left;font-size:11px;white-space:normal;min-width:140px;">'+detail+'</td>'+
+        '<td style="text-align:left;font-size:11px;white-space:normal;min-width:320px;">'+t3StatusSummary(x)+'</td></tr>';
+    }).join('')||'<tr><td colspan="24" style="color:#90a4ae;padding:20px;">当前条件下无尾部骑手</td></tr>';
   }
   var pager=document.getElementById('t3-pager');
   if(pager){
@@ -4363,7 +4399,7 @@ function clearT3Filter(){
   t3Sel={region:[],subregion:[],city:['秦皇岛'],site:[],items:[],rider:[],rid:[]};
   t3NumSel={qty:null,n:null,nr:null};t3SearchText='';t3Page=1;  // 清除后回到默认单城市，不回到全国混排
   var s=document.getElementById('t3-search');if(s)s.value='';
-  var m=document.getElementById('t3-min');if(m)m.value='2';
+  var m=document.getElementById('t3-min');if(m)m.value='1';
   t3InitFilters();   // 用新状态重填勾选框（renderT3 会从 DOM 回读）
   renderT3();
 }
@@ -4371,12 +4407,12 @@ function exportT3(){
   var list=t3SortRows(t3Filtered());
   var head='<tr>'+['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','当日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
     TAIL_KEYS.map(function(k){return T3_DAYS.map(function(d){return '<th>'+TAIL_META[k].short+' '+d+'</th>';}).join('');}).join('')+
-    '<th>连续越线项</th><th>红档项</th><th>越线明细</th></tr>';
+    '<th>命中项数</th><th>红档项</th><th>命中项3日值</th><th>四项达成情况</th></tr>';
   var body=list.map(function(x,i){
     return '<tr><td>'+(i+1)+'</td><td>'+x.region+'</td><td>'+x.subr+'</td><td>'+x.city+'</td><td>'+x.site+'</td>'+
       '<td>'+x.rid+'</td><td>'+x.rider+'</td><td>'+((x.qty===null||x.qty===undefined)?'':Math.round(x.qty))+'</td>'+
       TAIL_KEYS.map(function(k){return x.days[k].map(function(v){return '<td>'+(v===null?'':v.toFixed(2)+'%')+'</td>';}).join('');}).join('')+
-      '<td>'+x.n+'</td><td>'+x.nr+'</td><td>'+x.items.map(function(k){return TAIL_META[k].short;}).join('/')+'</td></tr>';
+      '<td>'+x.n+'</td><td>'+x.nr+'</td><td>'+x.items.map(function(k){return TAIL_META[k].short;}).join('/')+'</td><td>'+t3StatusPlain(x)+'</td></tr>';
   }).join('');
   var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}th,td{border:.5pt solid #C9D8E8;padding:2px 5px;font-size:10pt;white-space:nowrap;}'+
     'th{background:#0B4F8A;color:#fff;font-weight:600;text-align:center;}td{text-align:center;}</style>';
