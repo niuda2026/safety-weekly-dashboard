@@ -274,7 +274,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797165141928"></script>
+<script src="data.js?t=1797165441959"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -4009,7 +4009,7 @@ function renderTail(){
    近3日城市站点尾部（子页2）
    - 判定：某项≥2天越目标线即命中该骑手（缺值日不计数）；展示3天原始率值，不算均值、不算风险分
    - 分层：命中项数 0~4（入围门槛 ≥1/≥2/≥3/=4），四项达成情况逐项展示
-   - 对比：城市单选 + 站点联动，透视只到站点，不跨城市混排
+   - 对比：大区/区域/城市/站点均可多选联动；默认单城市（秦皇岛），多选城市后按所选范围并集展示
    ════════════════════════════════════════════════════════════════════ */
 var T3_SUB='month';
 var T3_DAYS=[], T3_ROWS=null;
@@ -4230,11 +4230,11 @@ function t3StatusPlain(x){
   return TAIL_KEYS.map(function(k){return TAIL_META[k].short+' '+t3StatusLabel(x,k).txt;}).join(' / ');
 }
 // 近3日表固定列（排名→昨日单量，共8列）：横向滚动时保留身份与单量，与骑手明细主面板同策略
-var T3_FIX_W=[44,74,74,66,180,84,70,66];
+var T3_FIX_W=[44,74,74,70,180,84,72,78];
 var T3_FIX_LEFT=(function(){var a=[],s=0;for(var i=0;i<T3_FIX_W.length;i++){a.push(s);s+=T3_FIX_W[i];}return a;})();
 function t3FixTh(i,inner,extra){
   var last=i===T3_FIX_W.length-1;
-  return '<th style="position:sticky;left:'+T3_FIX_LEFT[i]+'px;z-index:6;min-width:'+T3_FIX_W[i]+'px;'+(extra||'')+'" class="sticky-col'+(last?' sticky-last':'')+'">'+inner+'</th>';
+  return '<th style="position:sticky;left:'+T3_FIX_LEFT[i]+'px;z-index:6;min-width:'+T3_FIX_W[i]+'px;white-space:nowrap;'+(extra||'')+'" class="sticky-col'+(last?' sticky-last':'')+'">'+inner+'</th>';
 }
 function t3FixTd(i,inner,extra){
   var last=i===T3_FIX_W.length-1;
