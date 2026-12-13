@@ -265,7 +265,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797125241613"></script>
+<script src="data.js?t=1797125541728"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -421,6 +421,10 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
     <div class="t3-note" id="t3-note"></div>
     <div class="summary-row" id="t3-cards"></div>
     <div class="filter-bar">
+      <label>大区</label>
+      <div class="ms-wrap" id="t3-region"><div class="ms-btn" onclick="toggleMs('t3-region')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="t3-region-drop"></div></div>
+      <label>区域</label>
+      <div class="ms-wrap" id="t3-subregion"><div class="ms-btn" onclick="toggleMs('t3-subregion')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="t3-subregion-drop"></div></div>
       <label>城市</label>
       <div class="ms-wrap" id="t3-city"><div class="ms-btn" onclick="toggleMs('t3-city')"><span class="ms-label">全部</span><span class="ms-arrow">▾</span></div><div class="ms-drop" id="t3-city-drop"></div></div>
       <label>站点</label>
@@ -3603,8 +3607,9 @@ function tailMsSetVals(msId,vals){
   });
   updateMsLabel(msId);
 }
+function thCfg(key){return (T3_SUB==='day3'?T3_TH_CFG:TAIL_TH_CFG)[key];}
 function tailThOpts(key){
-  var cfg=TAIL_TH_CFG[key],out=[];
+  var cfg=thCfg(key),out=[];
   if(cfg.type==='ms'){
     var wrap=document.getElementById(cfg.ms);
     if(wrap)wrap.querySelectorAll('input[type=checkbox]').forEach(function(cb){
@@ -3615,8 +3620,8 @@ function tailThOpts(key){
   if(cfg.type==='list'){
     var seen={};
     if(key==='band')TAIL_BANDS.forEach(function(b){out.push({v:b.k,t:b.name});});
-    else tailPool().forEach(function(x){
-      var v=x[key];if(v===null||v===undefined||seen[v])return;seen[v]=1;out.push({v:String(v),t:String(v)});
+    else (T3_SUB==='day3'?(T3_ROWS||[]):tailPool()).forEach(function(x){
+      var v=x[cfg.key];if(v===null||v===undefined||seen[v])return;seen[v]=1;out.push({v:String(v),t:String(v)});
     });
     if(key==='rider')out.sort(function(a,b){return a.t.localeCompare(b.t,'zh');});
     if(key==='rid')out.sort(function(a,b){return a.v.localeCompare(b.v);});
@@ -3624,14 +3629,15 @@ function tailThOpts(key){
   return out;
 }
 function tailThCur(key){
-  var cfg=TAIL_TH_CFG[key];
+  var cfg=thCfg(key);
   if(cfg.type==='ms')return getMsVals(cfg.ms);
-  return (tailSel[cfg.key]||[]).slice();
+  return ((T3_SUB==='day3'?t3Sel:tailSel)[(T3_SUB==='day3'?t3SelKeyOf(cfg):cfg.key)]||[]).slice();
 }
 function tailThActive(key){
-  var cfg=TAIL_TH_CFG[key];if(!cfg||cfg.type==='none')return false;
+  var cfg=thCfg(key);if(!cfg||cfg.type==='none')return false;
   if(cfg.type==='ms')return getMsVals(cfg.ms).length>0;
-  if(cfg.type==='list')return (tailSel[cfg.key]||[]).length>0;
+  if(cfg.type==='list')return ((T3_SUB==='day3'?t3Sel:tailSel)[(T3_SUB==='day3'?t3SelKeyOf(cfg):cfg.key)]||[]).length>0;
+  if(T3_SUB==='day3'&&cfg.type==='num')return !!t3NumSel[cfg.key];
   if(cfg.key==='q'){
     var q=tailSel.q||{};
     return TAIL_KEYS.some(function(k){return !!q[k];});
@@ -3641,14 +3647,14 @@ function tailThActive(key){
 function tailThClose(){var p=document.getElementById('tail-th-pop');if(p)p.style.display='none';tailThKey=null;}
 function tailThOpen(e,key){
   e.stopPropagation();
-  var cfg=TAIL_TH_CFG[key];if(!cfg||cfg.type==='none')return;
+  var cfg=thCfg(key);if(!cfg||cfg.type==='none')return;
   var pop=document.getElementById('tail-th-pop');
   if(!pop){pop=document.createElement('div');pop.id='tail-th-pop';document.body.appendChild(pop);
     pop.addEventListener('click',function(ev){ev.stopPropagation();});}
   tailThKey=key;
   var h='<div class="ttp-h"><b>'+cfg.label+' 筛选</b><span onclick="tailThClose()">✕</span></div>';
   if(cfg.type==='num'){
-    var rg=(cfg.key==='q')?((tailSel.q||{})[cfg.rate]||null):tailSel[cfg.key];
+    var rg=(cfg.key==='q')?((tailSel.q||{})[cfg.rate]||null):(T3_SUB==='day3'?t3NumSel:tailSel)[cfg.key];
     rg=rg||[null,null];
     h+='<div class="ttp-num">'+
       '<label>最小 <input id="ttp-min" type="number" step="any" value="'+(rg[0]===null?'':rg[0])+'"></label>'+
@@ -3662,6 +3668,12 @@ function tailThOpen(e,key){
     }else if(key==='R'){
       h+='<button onclick="tailThQuick(\'R\',80)">≥80</button><button onclick="tailThQuick(\'R\',70)">≥70</button>'+
          '<button onclick="tailThQuick(\'R\',60)">≥60</button><button onclick="tailThQuick(\'R\',0)">全部</button>';
+    }else if(T3_SUB==='day3'&&cfg.key==='n'){
+      h+='<button onclick="tailThQuick(\'n\',4)">=4项</button><button onclick="tailThQuick(\'n\',3)">≥3项</button>'+
+         '<button onclick="tailThQuick(\'n\',2)">≥2项</button><button onclick="tailThQuick(\'n\',0)">全部</button>';
+    }else if(T3_SUB==='day3'&&cfg.key==='nr'){
+      h+='<button onclick="tailThQuick(\'nr\',1)">含红档</button><button onclick="tailThQuick(\'nr\',2)">≥2项</button>'+
+         '<button onclick="tailThQuick(\'nr\',0)">全部</button>';
     }else{
       h+='<button onclick="tailThQuick(\'qty\',1000)">≥1000</button><button onclick="tailThQuick(\'qty\',100)">≥100</button>'+
          '<button onclick="tailThQuick(\'qty\',0)">全部</button>';
@@ -3700,15 +3712,26 @@ function tailThAll(on){
 }
 function tailThApplyList(){
   if(!tailThKey)return;
-  var cfg=TAIL_TH_CFG[tailThKey],vals=[];
+  var cfg=thCfg(tailThKey),vals=[];
   document.querySelectorAll('#ttp-list input[type=checkbox]:checked').forEach(function(cb){vals.push(cb.value);});
+  if(T3_SUB==='day3'){
+    t3Sel[t3SelKeyOf(cfg)]=vals;
+    if(cfg.key==='city'&&vals.length===1){
+      var hit=(T3_ROWS||[]).filter(function(x){return x.city===vals[0];})[0];
+      if(hit){t3Sel.region=[hit.region];t3Sel.subregion=[hit.subr];}
+    }
+    if(cfg.key==='region'||cfg.key==='subr'||cfg.key==='city')t3Cascade(cfg.key==='subr'?'subregion':cfg.key);
+    t3InitFilters();
+    tailThClose();t3Page=1;renderT3();return;
+  }
   if(cfg.type==='ms')tailMsSetVals(cfg.ms,vals);
   else tailSel[cfg.key]=vals;
   tailThClose();tailPage=1;renderTail();
 }
 function tailThQuick(key,mode){
-  var cfg=TAIL_TH_CFG[key],mn=document.getElementById('ttp-min'),mx=document.getElementById('ttp-max');
+  var cfg=thCfg(key),mn=document.getElementById('ttp-min'),mx=document.getElementById('ttp-max');
   if(!mn||!mx)return;
+  if(T3_SUB==='day3'){mn.value=(mode===0?'':mode);mx.value='';return;}
   if(cfg.rate){
     var m=TAIL_META[cfg.rate];
     if(mode==='over'){mn.value=m.goodHigh?'':(m.target+0.001);mx.value=m.goodHigh?(m.target-0.001):'';}
@@ -3719,12 +3742,13 @@ function tailThQuick(key,mode){
 }
 function tailThApplyNum(){
   if(!tailThKey)return;
-  var cfg=TAIL_TH_CFG[tailThKey];
+  var cfg=thCfg(tailThKey);
   var mn=document.getElementById('ttp-min'),mx=document.getElementById('ttp-max');
   if(!mn||!mx)return;
   var a=mn.value===''?null:parseFloat(mn.value),b=mx.value===''?null:parseFloat(mx.value);
   if(a!==null&&isNaN(a))a=null;if(b!==null&&isNaN(b))b=null;
   var rg=[a,b];
+  if(T3_SUB==='day3'){t3NumSel[cfg.key]=rg;tailThClose();t3Page=1;renderT3();return;}
   if(cfg.key==='q'){if(!tailSel.q)tailSel.q={};tailSel.q[cfg.rate]=rg;}
   else tailSel[cfg.key]=rg;
   tailThClose();tailPage=1;renderTail();
@@ -3735,7 +3759,8 @@ document.addEventListener('click',function(e){
 });
 window.addEventListener('resize',tailThClose);
 function thBtn(key){
-  if(TAIL_TH_CFG[key].type==='none')return '';
+  var cfg=thCfg(key);
+  if(!cfg||cfg.type==='none')return '';
   return '<span class="th-tri'+(tailThActive(key)?' on':'')+'" title="筛选" onclick="tailThOpen(event,\''+key+'\')">▾</span>';
 }
 
@@ -3984,7 +4009,20 @@ function renderTail(){
    ════════════════════════════════════════════════════════════════════ */
 var T3_SUB='month';
 var T3_DAYS=[], T3_ROWS=null;
-var t3Sel={city:['秦皇岛'],site:[],items:[]};  // 默认单城市：跨区域站点属性不同，不做全国混排
+var t3Sel={region:[],subregion:[],city:['秦皇岛'],site:[],items:[],rider:[],rid:[]};  // 默认单城市：跨区域站点属性不同，不做全国混排
+var t3NumSel={qty:null,n:null,nr:null};
+var T3_TH_CFG={
+  region:{label:'大区',type:'list',key:'region'},
+  subregion:{label:'区域',type:'list',key:'subr'},
+  city:{label:'城市',type:'list',key:'city'},
+  site:{label:'站点名称',type:'list',key:'site'},
+  rider:{label:'骑手名称',type:'list',key:'rider'},
+  rid:{label:'骑手ID',type:'list',key:'rid'},
+  qty:{label:'当日单量',type:'num',key:'qty'},
+  n:{label:'连续越线项',type:'num',key:'n'},
+  nr:{label:'红档项',type:'num',key:'nr'}
+};
+function t3SelKeyOf(cfg){return cfg.key==='subr'?'subregion':cfg.key;}
 var t3SearchText='', t3Page=1, t3Sort={key:'n',dir:1}, T3_PAGE_SIZE=100, T3_INITED=false;
 
 function setTailSub(sub){
@@ -4027,19 +4065,54 @@ function t3Init(){
   out.sort(function(a,b){return b.n-a.n||b.nr-a.nr||b.dev-a.dev||(a.rid>b.rid?1:-1);});
   T3_ROWS=out;
 }
+function t3SeedParents(){
+  if(t3Sel.region.length||t3Sel.subregion.length)return;
+  var c=t3Sel.city[0];if(!c)return;
+  var hit=(T3_ROWS||[]).filter(function(x){return x.city===c;})[0];
+  if(hit){t3Sel.region=[hit.region];t3Sel.subregion=[hit.subr];}
+}
+function t3Cascade(level){
+  var rows=T3_ROWS||[],seen;
+  if(level==='region'){
+    seen={};rows.forEach(function(x){if(!t3Sel.region.length||t3Sel.region.indexOf(x.region)>=0){seen[x.subr]=1;}});
+    t3Sel.subregion=t3Sel.subregion.filter(function(v){return !!seen[v];});
+    seen={};rows.forEach(function(x){if(!t3Sel.region.length||t3Sel.region.indexOf(x.region)>=0){seen[x.city]=1;}});
+    t3Sel.city=t3Sel.city.filter(function(v){return !!seen[v];});
+  }else if(level==='subregion'){
+    seen={};rows.forEach(function(x){if((!t3Sel.region.length||t3Sel.region.indexOf(x.region)>=0)&&(!t3Sel.subregion.length||t3Sel.subregion.indexOf(x.subr)>=0))seen[x.city]=1;});
+    t3Sel.city=t3Sel.city.filter(function(v){return !!seen[v];});
+  }else if(level==='city'&&t3Sel.city.length===1){
+    var hit=rows.filter(function(x){return x.city===t3Sel.city[0];})[0];
+    if(hit){t3Sel.region=[hit.region];t3Sel.subregion=[hit.subr];}
+  }
+  seen={};rows.forEach(function(x){if(t3MatchBase(x)&&x.site)seen[x.site]=1;});
+  t3Sel.site=t3Sel.site.filter(function(v){return !!seen[v];});
+}
 function t3Pool(){
   if(!T3_ROWS)t3Init();
   var min=parseInt(document.getElementById('t3-min').value,10)||2;
   return T3_ROWS.filter(function(x){return x.n>=min;});
 }
 function t3MatchBase(r){
+  if(t3Sel.region.length&&t3Sel.region.indexOf(r.region)<0)return false;
+  if(t3Sel.subregion.length&&t3Sel.subregion.indexOf(r.subr)<0)return false;
   if(t3Sel.city.length&&t3Sel.city.indexOf(r.city)<0)return false;
   if(t3Sel.site.length&&t3Sel.site.indexOf(r.site)<0)return false;
+  if(t3Sel.rider.length&&t3Sel.rider.indexOf(r.rider)<0)return false;
+  if(t3Sel.rid.length&&t3Sel.rid.indexOf(String(r.rid))<0)return false;
+  return true;
+}
+function t3InRange(v,rg){
+  if(!rg)return true;
+  if(v===null||v===undefined||isNaN(v))return false;
+  if(rg[0]!==null&&v<rg[0])return false;
+  if(rg[1]!==null&&v>rg[1])return false;
   return true;
 }
 function t3Filtered(){
   return t3Pool().filter(function(x){
     if(!t3MatchBase(x))return false;
+    if(!t3InRange(x.qty,t3NumSel.qty)||!t3InRange(x.n,t3NumSel.n)||!t3InRange(x.nr,t3NumSel.nr))return false;
     if(t3Sel.items.length){
       var hit=false;
       t3Sel.items.forEach(function(k){if(x.items.indexOf(k)>=0)hit=true;});
@@ -4055,7 +4128,7 @@ function t3Filtered(){
 function t3BaseRows(){
   return RIDERS.filter(function(r){return t3MatchBase({city:r.city,site:r.site});});
 }
-function t3FillMs(msId,opts,sel,single){
+function t3FillMs(msId,opts,sel,single,cascade){
   var drop=document.getElementById(msId+'-drop');
   if(!drop)return;
   var keep={};(sel||[]).forEach(function(v){keep[v]=1;});
@@ -4071,26 +4144,37 @@ function t3FillMs(msId,opts,sel,single){
       }
       cb.parentElement.classList.toggle('checked',cb.checked);
       updateMsLabel(msId);
-      t3SyncSel();t3Page=1;renderT3();
+      t3SyncSel();
+      if(cascade)t3Cascade(cascade);
+      t3InitFilters();t3Page=1;renderT3();
     };
   });
   updateMsLabel(msId);
 }
 function t3SyncSel(){
+  t3Sel.region=getMsVals('t3-region');
+  t3Sel.subregion=getMsVals('t3-subregion');
   t3Sel.city=getMsVals('t3-city');
   t3Sel.site=getMsVals('t3-site');
   t3Sel.items=getMsVals('t3-items').map(tailItemKeyOfLabel).filter(function(k){return !!k;});
 }
+function t3Unique(list,sort){
+  var seen={},out=[];list.forEach(function(v){if(v&&!seen[v]){seen[v]=1;out.push(v);}});
+  if(sort)out.sort(function(a,b){return String(a).localeCompare(String(b),'zh');});
+  return out;
+}
 function t3InitFilters(){
   var all=T3_ROWS||[];
-  var cities=[];all.forEach(function(x){if(x.city&&cities.indexOf(x.city)<0)cities.push(x.city);});
-  cities.sort(function(a,b){return a.localeCompare(b,'zh');});
-  var sites=[];all.forEach(function(x){
-    if((!t3Sel.city.length||t3Sel.city.indexOf(x.city)>=0)&&x.site&&sites.indexOf(x.site)<0)sites.push(x.site);
-  });
-  sites.sort(function(a,b){return a.localeCompare(b,'zh');});
-  t3FillMs('t3-city',cities,t3Sel.city,true);
-  t3FillMs('t3-site',sites,t3Sel.site,false);
+  var regions=t3Unique(all.map(function(x){return x.region;}),true);
+  var subs=t3Unique(all.filter(function(x){return !t3Sel.region.length||t3Sel.region.indexOf(x.region)>=0;}).map(function(x){return x.subr;}),true);
+  var cities=t3Unique(all.filter(function(x){
+    return (!t3Sel.region.length||t3Sel.region.indexOf(x.region)>=0)&&(!t3Sel.subregion.length||t3Sel.subregion.indexOf(x.subr)>=0);
+  }).map(function(x){return x.city;}),true);
+  var sites=t3Unique(all.filter(function(x){return t3MatchBase(x);}).map(function(x){return x.site;}),true);
+  t3FillMs('t3-region',regions,t3Sel.region,false,'region');
+  t3FillMs('t3-subregion',subs,t3Sel.subregion,false,'subregion');
+  t3FillMs('t3-city',cities,t3Sel.city,true,'city');
+  t3FillMs('t3-site',sites,t3Sel.site,false,'site');
   var itemOpts=TAIL_KEYS.map(function(k){return TAIL_META[k].short+'越线';});
   t3FillMs('t3-items',itemOpts,t3Sel.items.map(function(k){return TAIL_META[k].short+'越线';}),false);
 }
@@ -4121,8 +4205,7 @@ function t3Cell(k,v,i){
 function renderT3(){
   if(!T3_ROWS)t3Init();
   if(!T3_INITED){ t3InitFilters(); T3_INITED=true; }  // 首次先把默认城市写进勾选框，再回读
-  t3SyncSel();
-  t3InitFilters();
+  else { t3SyncSel(); t3InitFilters(); }
   var pool=t3Pool(),list=t3SortRows(t3Filtered()),base=t3BaseRows();
   var min=parseInt(document.getElementById('t3-min').value,10)||2;
 
@@ -4134,7 +4217,7 @@ function renderT3(){
       '<span class="tn-tag">连续越线：某项3天<b>全部</b>越目标线才算该项越线</span>'+
       '<span class="tn-tag">展示3天原始率值，不算均值、无风险分</span>'+
       '<span class="tn-tag">门槛：戴盔&lt;'+TAIL_META.h.target+'% · 超速&gt;'+TAIL_META.s.target+'% · 闯红灯&gt;'+TAIL_META.r.target+'% · 逆行&gt;'+TAIL_META.v.target+'%</span>'+
-      '<span style="color:#8D6E63;">当前入围：连续越线项 ≥'+min+' 项；城市单选、站点联动，透视仅本城市内站点</span>';
+      '<span style="color:#8D6E63;">当前入围：连续越线项 ≥'+min+' 项；大区/区域/城市（单选）/站点联动筛选，表头 ▾ 可筛，透视仅当前范围内站点</span>';
   }
   /* KPI */
   var nTail=list.length,nBase=base.length;
@@ -4197,7 +4280,8 @@ function renderT3(){
   }).sort(function(a,b){return b.n-a.n||b.red-a.red;}).slice(0,15);
   var dh=document.getElementById('t3-dim-thead');
   if(dh)dh.innerHTML='<tr><th style="text-align:left;">站点名称</th><th>在册</th><th>尾部</th><th>尾部占比</th>'+
-    TAIL_KEYS.map(function(k){return '<th>'+TAIL_META[k].short+'连续越线</th>';}).join('')+'<th>含红档</th><th>主导问题</th></tr>';
+    TAIL_KEYS.map(function(k){var m=TAIL_META[k];return '<th style="background:'+m.color+';" title="'+m.name+'">'+m.short+'连续越线</th>';}).join('')+
+    '<th>含红档</th><th>主导问题</th></tr>';
   var db=document.getElementById('t3-dim-tbody');
   if(db){
     db.innerHTML=dimRows.map(function(d){
@@ -4217,13 +4301,21 @@ function renderT3(){
   var thead=document.getElementById('t3-thead');
   if(thead){
     thead.innerHTML='<tr>'+
-      '<th style="min-width:44px;">排名</th><th style="min-width:74px;">大区</th><th style="min-width:74px;">区域</th>'+
-      '<th style="min-width:66px;">城市</th><th style="min-width:180px;">站点名称</th>'+
-      '<th style="min-width:84px;">骑手ID</th><th style="min-width:70px;">骑手名称</th><th style="min-width:66px;">当日单量</th>'+
+      '<th style="min-width:44px;">排名</th>'+
+      '<th style="min-width:74px;cursor:default;">大区'+thBtn('region')+'</th>'+
+      '<th style="min-width:74px;cursor:default;">区域'+thBtn('subregion')+'</th>'+
+      '<th style="min-width:66px;cursor:default;">城市'+thBtn('city')+'</th>'+
+      '<th style="min-width:180px;cursor:default;">站点名称'+thBtn('site')+'</th>'+
+      '<th style="min-width:84px;cursor:default;">骑手ID'+thBtn('rid')+'</th>'+
+      '<th style="min-width:70px;cursor:default;">骑手名称'+thBtn('rider')+'</th>'+
+      '<th style="min-width:66px;cursor:default;" title="当日配送完成量，仅作活跃度参考">当日单量'+thBtn('qty')+'</th>'+
       TAIL_KEYS.map(function(k){
-        return T3_DAYS.map(function(d){return '<th style="min-width:74px;" title="'+TAIL_META[k].name+' '+d+'">'+TAIL_META[k].short+'<br>'+d+'</th>';}).join('');
+        var m=TAIL_META[k];
+        return T3_DAYS.map(function(d){return '<th style="min-width:74px;background:'+m.color+';" title="'+m.name+' '+d+'">'+m.short+'<br>'+d+'</th>';}).join('');
       }).join('')+
-      '<th style="min-width:80px;">连续越线项</th><th style="min-width:70px;">红档项</th><th style="min-width:120px;">越线明细</th></tr>';
+      '<th style="min-width:80px;cursor:default;">连续越线项'+thBtn('n')+'</th>'+
+      '<th style="min-width:70px;cursor:default;">红档项'+thBtn('nr')+'</th>'+
+      '<th style="min-width:120px;">越线明细</th></tr>';
   }
   var total=list.length,totalPages=Math.max(1,Math.ceil(total/T3_PAGE_SIZE));
   if(t3Page>totalPages)t3Page=totalPages;
@@ -4268,7 +4360,8 @@ function onT3Search(){
   t3Page=1;renderT3();
 }
 function clearT3Filter(){
-  t3Sel={city:['秦皇岛'],site:[],items:[]};t3SearchText='';t3Page=1;  // 清除后回到默认单城市，不回到全国混排
+  t3Sel={region:[],subregion:[],city:['秦皇岛'],site:[],items:[],rider:[],rid:[]};
+  t3NumSel={qty:null,n:null,nr:null};t3SearchText='';t3Page=1;  // 清除后回到默认单城市，不回到全国混排
   var s=document.getElementById('t3-search');if(s)s.value='';
   var m=document.getElementById('t3-min');if(m)m.value='2';
   t3InitFilters();   // 用新状态重填勾选框（renderT3 会从 DOM 回读）
