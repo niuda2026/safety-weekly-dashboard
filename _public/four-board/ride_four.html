@@ -265,7 +265,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797124341585"></script>
+<script src="data.js?t=1797124641611"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -577,7 +577,10 @@ function switchTab(tab){
   document.querySelectorAll('.panel').forEach(function(el){el.classList.toggle('active',el.id==='panel-'+tab);});
   if(tab==='rider')renderRider();
   if(tab==='four')renderFour();
-  if(tab==='tail'&&typeof renderTail==='function')renderTail();
+  if(tab==='tail'){
+    if(typeof T3_SUB!=='undefined'&&T3_SUB==='day3'&&typeof renderT3==='function')renderT3();
+    else if(typeof renderTail==='function')renderTail();
+  }
   }
 
 // ══ hash 导航（供总工作台 iframe 锚点跳转用） ══
@@ -3981,8 +3984,8 @@ function renderTail(){
    ════════════════════════════════════════════════════════════════════ */
 var T3_SUB='month';
 var T3_DAYS=[], T3_ROWS=null;
-var t3Sel={city:[],site:[],items:[]};
-var t3SearchText='', t3Page=1, t3Sort={key:'n',dir:1}, T3_PAGE_SIZE=100;
+var t3Sel={city:['秦皇岛'],site:[],items:[]};  // 默认单城市：跨区域站点属性不同，不做全国混排
+var t3SearchText='', t3Page=1, t3Sort={key:'n',dir:1}, T3_PAGE_SIZE=100, T3_INITED=false;
 
 function setTailSub(sub){
   T3_SUB=sub;
@@ -4117,6 +4120,7 @@ function t3Cell(k,v,i){
 }
 function renderT3(){
   if(!T3_ROWS)t3Init();
+  if(!T3_INITED){ t3InitFilters(); T3_INITED=true; }  // 首次先把默认城市写进勾选框，再回读
   t3SyncSel();
   t3InitFilters();
   var pool=t3Pool(),list=t3SortRows(t3Filtered()),base=t3BaseRows();
@@ -4171,7 +4175,7 @@ function renderT3(){
       var allHit=T3_ROWS.filter(function(x){return x.items.indexOf(k)>=0;}).length;
       return '<div class="tail-item"><span class="ti-name" style="color:'+m.color+';">'+m.short+'</span>'+
         '<span class="ti-bar"><i style="width:'+ratio.toFixed(1)+'%;background:'+m.color+';"></i></span>'+
-        '<span class="ti-num">'+hit.length+' 人 <small>('+ratio.toFixed(1+'%)')</small></span>'+
+        '<span class="ti-num">'+hit.length+' 人 <small>('+ratio.toFixed(1)+'%)</small></span>'+
         '<span style="width:100px;flex:none;text-align:right;font-size:10px;color:#78909c;">全量 '+allHit+' 人 · 均偏 '+dev.toFixed(2)+'pp</span></div>';
     }).join('');
   }
@@ -4264,9 +4268,10 @@ function onT3Search(){
   t3Page=1;renderT3();
 }
 function clearT3Filter(){
-  t3Sel={city:[],site:[],items:[]};t3SearchText='';t3Page=1;
+  t3Sel={city:['秦皇岛'],site:[],items:[]};t3SearchText='';t3Page=1;  // 清除后回到默认单城市，不回到全国混排
   var s=document.getElementById('t3-search');if(s)s.value='';
   var m=document.getElementById('t3-min');if(m)m.value='2';
+  t3InitFilters();   // 用新状态重填勾选框（renderT3 会从 DOM 回读）
   renderT3();
 }
 function exportT3(){
