@@ -164,6 +164,10 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .t3-note b{color:#BF360C}
 .t3-note .tn-tag{background:#fff;border:1px solid #FFCC80;border-radius:10px;padding:1px 8px;font-size:11px;color:#E65100}
 .t3-rowbad{background:#fff5f5!important}
+.t3-rowbad td.sticky-col{background:#fff5f5!important}
+/* 近3日筛选行尾统计小字：移出筛选栏，单独占一行、内容分两排显示，保证筛选控件+按钮同一行不换行 */
+.t3-count-line{padding:2px 16px 6px;background:#fff;border-bottom:1px solid #d6e4f0;color:#4F6E87;font-size:12px;line-height:1.5;white-space:normal}
+.t3-count-line .t3c-row{display:block}
 .t3-d3{color:#c62828;font-weight:700}
 .t3-d2{color:#e65100;font-weight:700}
 .t3-d1{color:#f9a825}
@@ -270,7 +274,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797163641853"></script>
+<script src="data.js?t=1797163941875"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -446,9 +450,9 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
         <button class="btn btn-secondary" onclick="clearT3Filter()">清除</button>
         <button class="btn btn-export" onclick="exportT3()">⬇ 导出Excel</button>
         <button class="btn btn-export" onclick="captureScreenshot('day3')">📷 一键截图</button>
-        <span id="t3-count" style="color:#4F6E87;font-size:12px;white-space:nowrap;"></span>
       </span>
     </div>
+    <div id="t3-count" class="t3-count-line"></div>
     <div class="tail-grid">
       <div class="tail-block">
         <h4>命中项数分布 <small>≥2天不达标即命中</small></h4>
@@ -3380,7 +3384,7 @@ var TAIL_TH_CFG={
   site:{label:'站点名称',type:'ms',ms:'tl-site'},
   rider:{label:'骑手名称',type:'list',key:'rider'},
   rid:{label:'骑手ID',type:'list',key:'rid'},
-  qty:{label:'当日单量',type:'num',key:'qty'},
+  qty:{label:'昨日单量',type:'num',key:'qty'},
   h:{label:'戴盔系带率',type:'num',key:'q',rate:'h'},
   s:{label:'路口超速率',type:'num',key:'q',rate:'s'},
   r:{label:'闯红灯率',type:'num',key:'q',rate:'r'},
@@ -3940,7 +3944,7 @@ function renderTail(){
       '<th style="min-width:180px;cursor:default;">站点名称'+thBtn('site')+'</th>'+
       '<th style="min-width:84px;cursor:default;">骑手ID'+thBtn('rid')+'</th>'+
       '<th style="min-width:70px;cursor:default;">骑手名称'+thBtn('rider')+'</th>'+
-      '<th style="min-width:66px;" title="当日配送完成量（仅作活跃度参考，与累计率无关）" onclick="tailSortBy(\'qty\')">当日单量'+sortAr('qty')+thBtn('qty')+'</th>'+
+      '<th style="min-width:66px;" title="昨日配送完成量（仅作活跃度参考，与累计率无关）" onclick="tailSortBy(\'qty\')">昨日单量'+sortAr('qty')+thBtn('qty')+'</th>'+
       TAIL_KEYS.map(function(k){
         return '<th style="min-width:82px;" title="'+TAIL_META[k].name+'（目标'+TAIL_META[k].target+'%）" onclick="tailSortBy(\''+k+'\')">'+TAIL_META[k].name+sortAr(k)+thBtn(k)+'</th>';
       }).join('')+
@@ -4023,7 +4027,7 @@ var T3_TH_CFG={
   site:{label:'站点名称',type:'list',key:'site'},
   rider:{label:'骑手名称',type:'list',key:'rider'},
   rid:{label:'骑手ID',type:'list',key:'rid'},
-  qty:{label:'当日单量',type:'num',key:'qty'},
+  qty:{label:'昨日单量',type:'num',key:'qty'},
   n:{label:'命中项数',type:'num',key:'n'},
   nr:{label:'红档项',type:'num',key:'nr'}
 };
@@ -4236,6 +4240,17 @@ function t3StatusSummary(x){
 function t3StatusPlain(x){
   return TAIL_KEYS.map(function(k){return TAIL_META[k].short+' '+t3StatusLabel(x,k).txt;}).join(' / ');
 }
+// 近3日表固定列（排名→昨日单量，共8列）：横向滚动时保留身份与单量，与骑手明细主面板同策略
+var T3_FIX_W=[44,74,74,66,180,84,70,66];
+var T3_FIX_LEFT=(function(){var a=[],s=0;for(var i=0;i<T3_FIX_W.length;i++){a.push(s);s+=T3_FIX_W[i];}return a;})();
+function t3FixTh(i,inner,extra){
+  var last=i===T3_FIX_W.length-1;
+  return '<th style="position:sticky;left:'+T3_FIX_LEFT[i]+'px;z-index:6;min-width:'+T3_FIX_W[i]+'px;'+(extra||'')+'" class="sticky-col'+(last?' sticky-last':'')+'">'+inner+'</th>';
+}
+function t3FixTd(i,inner,extra){
+  var last=i===T3_FIX_W.length-1;
+  return '<td style="position:sticky;left:'+T3_FIX_LEFT[i]+'px;z-index:4;'+(extra||'')+'" class="sticky-col'+(last?' sticky-last':'')+'">'+inner+'</td>';
+}
 function renderT3(){
   if(!T3_ROWS)t3Init();
   if(!T3_INITED){ t3InitFilters(); T3_INITED=true; }  // 首次先把默认城市写进勾选框，再回读
@@ -4335,14 +4350,14 @@ function renderT3(){
   var thead=document.getElementById('t3-thead');
   if(thead){
     thead.innerHTML='<tr>'+
-      '<th style="min-width:44px;">排名</th>'+
-      '<th style="min-width:74px;cursor:default;">大区'+thBtn('region')+'</th>'+
-      '<th style="min-width:74px;cursor:default;">区域'+thBtn('subregion')+'</th>'+
-      '<th style="min-width:66px;cursor:default;">城市'+thBtn('city')+'</th>'+
-      '<th style="min-width:180px;cursor:default;">站点名称'+thBtn('site')+'</th>'+
-      '<th style="min-width:84px;cursor:default;">骑手ID'+thBtn('rid')+'</th>'+
-      '<th style="min-width:70px;cursor:default;">骑手名称'+thBtn('rider')+'</th>'+
-      '<th style="min-width:66px;cursor:default;" title="当日配送完成量，仅作活跃度参考">当日单量'+thBtn('qty')+'</th>'+
+      t3FixTh(0,'排名','text-align:center;')+
+      t3FixTh(1,'大区'+thBtn('region'),'cursor:default;')+
+      t3FixTh(2,'区域'+thBtn('subregion'),'cursor:default;')+
+      t3FixTh(3,'城市'+thBtn('city'),'cursor:default;')+
+      t3FixTh(4,'站点名称'+thBtn('site'),'cursor:default;')+
+      t3FixTh(5,'骑手ID'+thBtn('rid'),'cursor:default;')+
+      t3FixTh(6,'骑手名称'+thBtn('rider'),'cursor:default;')+
+      t3FixTh(7,'<span title="昨日配送完成量，仅作活跃度参考">昨日单量</span>'+thBtn('qty'),'cursor:default;')+
       TAIL_KEYS.map(function(k){
         var m=TAIL_META[k];
         return T3_DAYS.map(function(d){return '<th style="min-width:74px;background:'+m.color+';" title="'+m.name+' '+d+'">'+m.short+'<br>'+d+'</th>';}).join('');
@@ -4363,10 +4378,14 @@ function renderT3(){
         var m=TAIL_META[k];return m.short+'（'+x.days[k].map(function(v){return v===null?'-':v.toFixed(1);}).join('/')+'）';
       }).join('；');
       return '<tr'+(x.n>=3?' class="t3-rowbad"':'')+'>'+
-        '<td class="rk">'+rank+'</td><td>'+x.region+'</td><td>'+x.subr+'</td><td>'+x.city+'</td>'+
-        '<td style="text-align:left;">'+x.site+'</td><td style="font-size:11px;">'+x.rid+'</td>'+
-        '<td style="text-align:left;font-weight:600;">'+x.rider+'</td>'+
-        '<td class="num">'+((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty).toLocaleString())+'</td>'+
+        t3FixTd(0,'<span style="color:#90a4ae;font-size:11px;">'+rank+'</span>','text-align:center;')+
+        t3FixTd(1,x.region||'-','')+
+        t3FixTd(2,x.subr||'-','')+
+        t3FixTd(3,x.city||'-','')+
+        t3FixTd(4,x.site||'-','text-align:left;')+
+        t3FixTd(5,x.rid||'-','font-size:11px;')+
+        t3FixTd(6,x.rider||'-','text-align:left;font-weight:600;')+
+        t3FixTd(7,((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty).toLocaleString()),'font-weight:600;font-variant-numeric:tabular-nums;')+
         TAIL_KEYS.map(function(k){return x.days[k].map(function(v,j){return t3Cell(k,v,j);}).join('');}).join('')+
         '<td><span class="badge-multi" style="background:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':'#f9a825')+';">'+x.n+' 项</span></td>'+
         '<td class="num" style="color:#c62828;font-weight:700;">'+x.nr+'</td>'+
@@ -4387,7 +4406,8 @@ function renderT3(){
     }
   }
   var cntEl=document.getElementById('t3-count');
-  if(cntEl)cntEl.textContent='尾部 '+total+' 名 · 在册 '+nBase+' 名 · 近3日 '+(T3_DAYS[0]||'-')+'~'+(T3_DAYS[2]||'-');
+  if(cntEl)cntEl.innerHTML='<span class="t3c-row">尾部 '+total+' 名 · 在册 '+nBase+' 名</span>'+
+    '<span class="t3c-row">近3日 '+(T3_DAYS[0]||'-')+'~'+(T3_DAYS[2]||'-')+'</span>';
 }
 function t3Go(p){t3Page=p;renderT3();}
 function onT3Change(){t3Page=1;renderT3();}
@@ -4405,7 +4425,7 @@ function clearT3Filter(){
 }
 function exportT3(){
   var list=t3SortRows(t3Filtered());
-  var head='<tr>'+['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','当日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
+  var head='<tr>'+['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
     TAIL_KEYS.map(function(k){return T3_DAYS.map(function(d){return '<th>'+TAIL_META[k].short+' '+d+'</th>';}).join('');}).join('')+
     '<th>命中项数</th><th>红档项</th><th>命中项3日值</th><th>四项达成情况</th></tr>';
   var body=list.map(function(x,i){
@@ -4460,7 +4480,7 @@ function clearTailFilter(){
 function exportTail(){
   var list=tailSortRows(tailFiltered());
   var head='<tr>'+
-    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','当日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
+    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
     TAIL_KEYS.map(function(k){return '<th>'+TAIL_META[k].name+'</th>';}).join('')+
     '<th>越线项</th><th>风险分</th><th>分层</th><th>主导问题</th></tr>';
   var body=list.map(function(x,i){
