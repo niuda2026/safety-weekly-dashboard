@@ -196,7 +196,9 @@ def gen_meeting(dry):
         n = int(num(r.get("审核不通过数量")) or 1)
         typ = str(r.get("早会类型") or "")
         item = str(r.get("审核不通过项目") or "")
-        if "报备" in typ:
+        # 2026-12-13 修：恶劣天气报备早会源类型=「一般恶劣天气早会」（无“报备”二字），
+        # 按规则弹窗「恶劣天气报备早会情景举证不通过=500元/站/天」计入报备罚款。
+        if "报备" in typ or "恶劣天气" in typ:
             fine = MEETING_BAOBEI_FINE * n
         else:
             fine = next((v for k, v in MEETING_FINE.items() if k in item),
