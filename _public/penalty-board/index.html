@@ -503,6 +503,7 @@ table.dt td.cb-audit-col{min-width:96px}
     <button class="lv-btn active" id="lv-btn-site" onclick="toggleViewBtn('site')">站点行</button>
     <span class="sub-tab-sep"></span>
     <button class="lv-btn-reset" id="lv-btn-reset" onclick="resetViewBtns()">全部显示</button>
+    <button class="btn-rules" onclick="openSelfCheckRulesModal()">自检提交规则</button>
   </div>
   <div class="filter-bar" id="filter-bar-safety" style="margin-bottom:8px;">
     <label>大区</label><div class="ms-wrap" id="ms-region-safety"><div class="ms-btn" onclick="toggleMs('region-safety')"><span class="ms-label">全部</span><span class="ms-arrow">▼</span></div><div class="ms-drop"></div></div>
@@ -1093,7 +1094,7 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="/equity-board/data.js?t=1797237141829"></script>
+<script src="/equity-board/data.js?t=1797237441789"></script>
 <script src="/penalty-board/data.js?v=1797233479"></script>
 <script src="/penalty-board/training_projects_config.js?v=1797233479"></script>
 <script src="/penalty-board/chargebp_data.js?v=1797233479"></script>
@@ -7003,6 +7004,12 @@ function openCheckRulesModal() {
 function closeCheckRulesModal() {
   document.getElementById('checkRulesModal').classList.remove('show');
 }
+function openSelfCheckRulesModal() {
+  document.getElementById('selfCheckRulesModal').classList.add('show');
+}
+function closeSelfCheckRulesModal() {
+  document.getElementById('selfCheckRulesModal').classList.remove('show');
+}
 </script>
 
 <!-- ─── 早会审核规则弹窗 ─── -->
@@ -7570,6 +7577,57 @@ function closeCheckRulesModal() {
 <li>涉及金额 (0,1000]元：<span class="highlight">10000元/次</span>；(1000,2000]元：<span class="highlight">20000元/次</span>；(2000,5000]元：<span class="highlight">50000元/次</span>；(5000,+∞)元：<span class="highlight">80000元/次</span>。</li>
 </ul>
 <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #e0e0e0;"><b>说明：</b>内容来自《合作商标准化检查管理办法-2025年1月》（2025年1月1日生效）；新开站点保护期7天（首单日期起，保护期内检核数据剔除，不含装备数据）；站点被检核2次及以上按累计求和方式计算违约金；具体执行以最新合作商管理办法为准。</div>
+</div>
+</div>
+</div>
+<!-- ─── 自检提交规则弹窗（来源：合作商标准化检查管理办法 · 1.3 自检机制违约说明 + 特别说明（自检任务与建站报备）） ─── -->
+<div class="modal-overlay" id="selfCheckRulesModal" onclick="if(event.target===this)closeSelfCheckRulesModal()">
+<div class="modal-content">
+<div class="modal-header">
+<span class="modal-title">自检提交规则（合作商标准化检查）</span>
+<button class="modal-close" onclick="closeSelfCheckRulesModal()">&times;</button>
+</div>
+<div class="modal-body" style="max-height:70vh;overflow-y:auto;">
+<div style="font-weight:700;color:#0B4F8A;margin:6px 0 4px;">一、站点自检任务（站长）</div>
+<ul style="margin:0 0 8px;padding-left:20px;">
+<li><b>频次：</b>每周提交 <span class="highlight">1 次</span>；<b>华北每周一、华东每周二、华南每周三、中南每周四</b>提交。</li>
+<li><b>当月新建站（首单日期当月）：</b>按<span class="highlight">每日</span>任务提交，次月按大区任务自查。</li>
+<li><b>合并站点的副站</b>（合并绑定关系以标准站系统-标准站信息为依据）：自检只需提交 <span class="highlight">1—2 项</span>。</li>
+<li><b>提交时间：</b>均在<span class="highlight">当日 20:00 之前</span>完成；签到时间不得早于当日 7:00，最后提交不得晚于 20:00，<span class="highlight">20:00 之后的数据不予以记录</span>。</li>
+</ul>
+<div style="font-weight:700;color:#0B4F8A;margin:6px 0 4px;">二、其他自检任务</div>
+<ul style="margin:0 0 8px;padding-left:20px;">
+<li><b>站外宿舍：</b>合作商管理人员需在<span class="highlight">每月最后一个自然日前</span>对本商全部站外宿舍线下检查并提交巡检平台。合并办公站点由标准站<span class="highlight">主站提交主副站全部站外宿舍</span>；主副站共用宿舍由主站提交即可，宿舍分开则分别提交；<b>主副站宿舍违约责任全部由主站承担</b>。</li>
+<li><b>安全主管：</b>每个站点巡检次数 <span class="highlight">≥1 次/月</span>；城市经理按需巡检，无固定提交任务。</li>
+</ul>
+<div style="font-weight:700;color:#0B4F8A;margin:6px 0 4px;">三、当月新建站 / 退出站检查要求</div>
+<ul style="margin:0 0 8px;padding-left:20px;">
+<li><b>新建站（站长）：</b>按「每日」检查任务提交；新站有 <span class="highlight">7 天保护期</span>，保护期内被质检驳回的予以剔除。</li>
+<li><b>新建站（安全主管）：</b>当月 <span class="highlight">15 日（不含）之前</span>首单需完成 1 次检核；15 日（含）之后加入的站点无当日检任务。</li>
+<li><b>退出站（站长）：</b>按当月检查任务类型提交星火检查表，以系统<span class="highlight">最后一天有单日期</span>结束。</li>
+<li><b>退出站（安全主管）：</b>当月 15 日（不含）之前退出剔除违约责任；15 日（含）之后退出的按当月检查要求完成。</li>
+</ul>
+<div style="font-weight:700;color:#0B4F8A;margin:6px 0 4px;">四、违约与处罚</div>
+<ul style="margin:0 0 8px;padding-left:20px;">
+<li><b>日常提交（站点）未有效提交：</b><span class="highlight">500 元/次</span>（基础检核：未按执行要求有效提交即 1 次提交不合规）。</li>
+<li><b>日常提交（站外宿舍）未有效提交：</b><span class="highlight">1500 元/次</span>。</li>
+<li><b>提交内容检核（质量检核）：</b>审核人员对提交内容质检，存在 1 项错误即 1 次不合规，<span class="highlight">100 元/项/次</span>；自行扣分不属于提交内容错误，此处主要指自检提交结果<b>未做审核得分</b>的情况（含站长、安全主管提交）。</li>
+<li><b>自查路径：</b>烽火台-数据中心-质控分析-标准化管理-子项检核明细，查看「检核结果」与「最终检核结果」不一致的子项计数。</li>
+</ul>
+<div style="font-weight:700;color:#0B4F8A;margin:6px 0 4px;">五、异常报备（无法自检时）</div>
+<ul style="margin:0 0 8px;padding-left:20px;">
+<li><b>报备入口：</b>美团星火-履约检查-<b>异常报备</b>，及时报备。</li>
+<li>报备期间可不进行自检；<span class="highlight">一旦自检，视为自检日期到报备结束日期间的报备自动无效</span>（不算虚假报备）。</li>
+<li>报备审批<span class="highlight">驳回视为无效报备</span>，需正常自检。</li>
+</ul>
+<div style="font-weight:700;color:#0B4F8A;margin:6px 0 4px;">六、延迟建站报备</div>
+<ul style="margin:0 0 8px;padding-left:20px;">
+<li><b>报备时限：</b>需在建站时间（首单日期 +7 天）内报备，逾期不予受理；审批流程至<b>督导大区负责人</b>。</li>
+<li><b>邮件主题：</b>【延迟建站报备申请】【城市】【区域】；主送督导大区负责人及 zhangzhonghao03@meituan.com，抄送 odg.ddyy@meituan.com。</li>
+<li><b>正文要素：</b>区域 / 站点ID / 站点名称 / 标准站点建设承诺完成时间 / 无法按时建站原因 / 附件（如蒸汽邮件截图）。</li>
+<li>国庆、春节等 <span class="highlight">&gt;3 天法定节假日</span>建站时效自动顺延，无需单独报备。</li>
+</ul>
+<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #e0e0e0;"><b>说明：</b>内容摘自《合作商标准化检查管理办法》（MTPS-ZS-LY-V66-20250395，2026年10月下发，作为 11月续期考核依据）1.3 自检机制违约说明及「特别说明（自检任务与建站报备）」；具体执行以最新合作商管理办法为准。</div>
 </div>
 </div>
 </div>
