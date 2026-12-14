@@ -274,7 +274,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1797207741406"></script>
+<script src="data.js?t=1797208041382"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -4409,19 +4409,80 @@ function clearT3Filter(){
   t3InitFilters();   // 用新状态重填勾选框（renderT3 会从 DOM 回读）
   renderT3();
 }
+/* ══════ 导出 Excel：与看板单元格样式严格一致（颜色/字重/▲/徽章/行底） ══════
+   HTML→xls 通道里 span/class 的底色在 WPS 不可靠 → 一律内联 style；
+   badge 用 td 背景模拟，值格只用字体色，避免压掉 n>=3 的整行浅红底 */
+var XLS_B='border:.5pt solid #C9D8E8;font-size:10pt;padding:2px 5px;white-space:nowrap;';
+var XLS_TH=XLS_B+'background:#0B4F8A;color:#fff;font-weight:700;text-align:center;';
+var XLS_TD=XLS_B+'text-align:center;';
+var XLS_STC={'t3-st-3':'#b71c1c','t3-st-2':'#e65100','t3-st-1':'#f9a825','t3-st-ok':'#2e7d32','t3-st-miss':'#78909c'};
+function xlsColor(cls){return cls==='rg'?'#2e7d32':cls==='ry'?'#e65100':cls==='rr'?'#c62828':'#37474f';}
+function xlsBg(cls){return cls==='rg'?'#e8f5e9':cls==='ry'?'#fff3e0':cls==='rr'?'#ffebee':'';}
+/* 近3日值格：与 t3Cell 同判定（红档▲深红 / 越线橙 / 缺值灰 -） */
+function t3XlsCell(k,v,bg){
+  if(v===null||v===undefined)return '<td style="'+XLS_TD+bg+'color:#90a4ae;">-</td>';
+  var m=TAIL_META[k],red=m.goodHigh?v<m.red:v>m.red,br=m.goodHigh?v<m.target:v>m.target;
+  var col=red?'#c62828':br?'#e65100':'#37474f';
+  return '<td style="'+XLS_TD+bg+'color:'+col+';'+((red||br)?'font-weight:700;':'')+'">'+(red?'▲ ':'')+v.toFixed(2)+'%</td>';
+}
+/* 近7日走势：Excel 无 svg，用块字符还原看板折线的高度趋势 + 末值 */
+function xlsSpark(rid,keys){
+  var d=(typeof RIDER_DAILY!=='undefined'&&RIDER_DAILY)?RIDER_DAILY[String(rid)]:null;
+  if(!d)return {txt:'-',col:'#90a4ae'};
+  var key=null,best=-1;
+  (keys&&keys.length?keys:TAIL_KEYS).forEach(function(k){
+    var arr=d[k];if(!arr)return;
+    var last=null;for(var i=arr.length-1;i>=0;i--){if(arr[i]!==null&&arr[i]!==undefined){last=arr[i];break;}}
+    if(last===null)return;
+    var m=TAIL_META[k];
+    var bad=Math.abs(last-m.target)/(m.goodHigh?(100-m.target):m.target);
+    if(bad>best){best=bad;key=k;}
+  });
+  if(!key)key=TAIL_KEYS[0];
+  var m2=TAIL_META[key];
+  var vals=(d[key]||[]).map(function(v){return (v===null||v===undefined||isNaN(v))?null:v;}).slice(-7);
+  var real=vals.filter(function(v){return v!==null;});
+  if(!real.length)return {txt:'-',col:'#90a4ae'};
+  var mn=Math.min.apply(null,real),mx=Math.max.apply(null,real),span=(mx-mn)||1;
+  var blk='▁▂▃▄▅▆▇█';
+  var bars=vals.map(function(v){return v===null?'·':blk[Math.min(7,Math.max(0,Math.round((v-mn)/span*7)))];}).join('');
+  var lastV=real[real.length-1];
+  var col=m2.goodHigh?(lastV>=m2.target?'#2e7d32':'#c62828'):(lastV<=m2.target?'#2e7d32':'#c62828');
+  return {txt:bars+' '+m2.short+' '+lastV.toFixed(1)+'%',col:col};
+}
 function exportT3(){
   var list=t3SortRows(t3Filtered());
-  var head='<tr>'+['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
-    TAIL_KEYS.map(function(k){return T3_DAYS.map(function(d){return '<th>'+TAIL_META[k].short+' '+d+'</th>';}).join('');}).join('')+
-    '<th>命中项数</th><th>红档项</th><th>命中项3日值</th><th>四项达成情况</th></tr>';
+  var head='<tr>'+
+    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th style="'+XLS_TH+'">'+t+'</th>';}).join('')+
+    TAIL_KEYS.map(function(k){return T3_DAYS.map(function(d){
+      return '<th style="'+XLS_TH+'background:'+TAIL_META[k].color+';">'+TAIL_META[k].short+'<br>'+d+'</th>';}).join('');}).join('')+
+    '<th style="'+XLS_TH+'">命中项数</th><th style="'+XLS_TH+'">红档项</th>'+
+    '<th style="'+XLS_TH+'">命中项3日值</th><th style="'+XLS_TH+'">四项达成情况</th></tr>';
   var body=list.map(function(x,i){
-    return '<tr><td>'+(i+1)+'</td><td>'+x.region+'</td><td>'+x.subr+'</td><td>'+x.city+'</td><td>'+x.site+'</td>'+
-      '<td>'+x.rid+'</td><td>'+x.rider+'</td><td>'+((x.qty===null||x.qty===undefined)?'':Math.round(x.qty))+'</td>'+
-      TAIL_KEYS.map(function(k){return x.days[k].map(function(v){return '<td>'+(v===null?'':v.toFixed(2)+'%')+'</td>';}).join('');}).join('')+
-      '<td>'+x.n+'</td><td>'+x.nr+'</td><td>'+x.items.map(function(k){return TAIL_META[k].short;}).join('/')+'</td><td>'+t3StatusPlain(x)+'</td></tr>';
+    var bg=x.n>=3?'background:#fff5f5;':'';
+    var detail=x.items.map(function(k){
+      return TAIL_META[k].short+'（'+x.days[k].map(function(v){return v===null?'-':v.toFixed(1);}).join('/')+'）';
+    }).join('；');
+    var st=TAIL_KEYS.map(function(k){
+      var s=t3StatusLabel(x,k);
+      return '<span style="color:'+XLS_STC[s.cls]+';'+((s.cls==='t3-st-3'||s.cls==='t3-st-2')?'font-weight:700;':'')+'">'+TAIL_META[k].short+' '+s.txt+'</span>';
+    }).join('<span style="color:#cfd8dc;">｜</span>');
+    return '<tr>'+
+      '<td style="'+XLS_TD+bg+'color:#90a4ae;font-size:9pt;">'+(i+1)+'</td>'+
+      '<td style="'+XLS_TD+bg+'">'+(x.region||'-')+'</td>'+
+      '<td style="'+XLS_TD+bg+'">'+(x.subr||'-')+'</td>'+
+      '<td style="'+XLS_TD+bg+'">'+(x.city||'-')+'</td>'+
+      '<td style="'+XLS_TD+bg+'text-align:left;">'+(x.site||'-')+'</td>'+
+      '<td style="'+XLS_TD+bg+'font-size:9pt;">'+(x.rid||'-')+'</td>'+
+      '<td style="'+XLS_TD+bg+'text-align:left;font-weight:700;">'+(x.rider||'-')+'</td>'+
+      '<td style="'+XLS_TD+bg+'text-align:right;font-weight:700;mso-number-format:\'#,##0\';">'+((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty))+'</td>'+
+      TAIL_KEYS.map(function(k){return x.days[k].map(function(v){return t3XlsCell(k,v,bg);}).join('');}).join('')+
+      '<td style="'+XLS_TD+'background:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':'#f9a825')+';color:#fff;font-weight:700;">'+x.n+' 项</td>'+
+      '<td style="'+XLS_TD+bg+'color:#c62828;font-weight:700;">'+x.nr+'</td>'+
+      '<td style="'+XLS_TD+bg+'text-align:left;font-size:9pt;white-space:normal;">'+detail+'</td>'+
+      '<td style="'+XLS_TD+bg+'text-align:left;font-size:9pt;white-space:normal;">'+st+'</td></tr>';
   }).join('');
-  var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}th,td{border:.5pt solid #C9D8E8;padding:2px 5px;font-size:10pt;white-space:nowrap;}'+
-    'th{background:#0B4F8A;color:#fff;font-weight:600;text-align:center;}td{text-align:center;}</style>';
+  var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}</style>';
   var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8">'+css+'</head><body><table>'+head+body+'</table></body></html>';
   var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
@@ -4466,25 +4527,35 @@ function clearTailFilter(){
 function exportTail(){
   var list=tailSortRows(tailFiltered());
   var head='<tr>'+
-    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th>'+t+'</th>';}).join('')+
-    TAIL_KEYS.map(function(k){return '<th>'+TAIL_META[k].name+'</th>';}).join('')+
-    '<th>越线项</th><th>风险分</th><th>分层</th><th>主导问题</th></tr>';
+    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th style="'+XLS_TH+'">'+t+'</th>';}).join('')+
+    TAIL_KEYS.map(function(k){return '<th style="'+XLS_TH+'">'+TAIL_META[k].name+'</th>';}).join('')+
+    '<th style="'+XLS_TH+'">越线项</th><th style="'+XLS_TH+'">风险分</th><th style="'+XLS_TH+'">分层</th>'+
+    '<th style="'+XLS_TH+'">近7日走势</th></tr>';
   var body=list.map(function(x,i){
     var b=tailBandOf(x.R);
     var worst=TAIL_KEYS.slice().sort(function(a,c){return x.sv[TAIL_KEYS.indexOf(c)]-x.sv[TAIL_KEYS.indexOf(a)];})[0];
-    return '<tr><td>'+(i+1)+'</td><td>'+x.region+'</td><td>'+x.subr+'</td><td>'+x.city+'</td><td>'+x.site+'</td>'+
-      '<td>'+x.rid+'</td><td>'+x.rider+'</td><td>'+((x.qty===null||x.qty===undefined)?'':Math.round(x.qty))+'</td>'+
-      TAIL_KEYS.map(function(k){
-        var v=x.rates[k];
-        var cls=tailRateCls(k,v);
-        return '<td class="'+cls+'">'+tailPct(v,'')+'</td>';
-      }).join('')+
-      '<td>'+x.items.length+'</td><td>'+x.R.toFixed(1)+'</td><td>'+b.k+'</td><td>'+TAIL_META[worst].short+'</td></tr>';
+    var rates=TAIL_KEYS.map(function(k,j){
+      var v=x.rates[k],cls=tailRateCls(k,v);
+      return '<td style="'+XLS_TD+(cls==='rn'?'color:#90a4ae;':'background:'+xlsBg(cls)+';color:'+xlsColor(cls)+';font-weight:700;')+'">'+
+        (x.sv[j]>0?'▲ ':'')+tailPct(v)+'</td>';
+    }).join('');
+    var sp=xlsSpark(x.rid,x.items.length?[worst]:null);
+    return '<tr>'+
+      '<td style="'+XLS_TD+'color:#90a4ae;font-size:9pt;">'+(i+1)+'</td>'+
+      '<td style="'+XLS_TD+'">'+(x.region||'-')+'</td>'+
+      '<td style="'+XLS_TD+'">'+(x.subr||'-')+'</td>'+
+      '<td style="'+XLS_TD+'">'+(x.city||'-')+'</td>'+
+      '<td style="'+XLS_TD+'text-align:left;">'+(x.site||'-')+'</td>'+
+      '<td style="'+XLS_TD+'font-size:9pt;">'+(x.rid||'-')+'</td>'+
+      '<td style="'+XLS_TD+'text-align:left;font-weight:700;">'+(x.rider||'-')+'</td>'+
+      '<td style="'+XLS_TD+'text-align:right;font-weight:700;mso-number-format:\'#,##0\';">'+((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty))+'</td>'+
+      rates+
+      '<td style="'+XLS_TD+'background:'+(x.items.length>=3?'#b71c1c':x.items.length===2?'#e65100':'#f9a825')+';color:#fff;font-weight:700;">'+x.items.length+' 项</td>'+
+      '<td style="'+XLS_TD+'text-align:right;font-weight:700;color:'+(x.R>=80?'#b71c1c':x.R>=70?'#e65100':'#0B4F8A')+';">'+x.R.toFixed(1)+'</td>'+
+      '<td style="'+XLS_TD+'background:'+b.color+';color:#fff;font-weight:700;">'+b.k+'</td>'+
+      '<td style="'+XLS_TD+'text-align:left;letter-spacing:1px;color:'+sp.col+';">'+sp.txt+'</td></tr>';
   }).join('');
-  var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}th,td{border:.5pt solid #C9D8E8;padding:2px 5px;font-size:10pt;white-space:nowrap;}'+
-    'th{background:#0B4F8A;color:#fff;font-weight:600;text-align:center;}td{text-align:center;}'+
-    '.rg{background:#e8f5e9;color:#2e7d32;font-weight:600;}.ry{background:#fff3e0;color:#e65100;font-weight:600;}'+
-    '.rr{background:#ffebee;color:#c62828;font-weight:600;}.rn{color:#90a4ae;}</style>';
+  var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}</style>';
   var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8">'+css+'</head><body><table>'+head+body+'</table></body></html>';
   var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
   var a=document.createElement('a');
