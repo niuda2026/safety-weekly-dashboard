@@ -536,6 +536,25 @@ table.dt td.cb-audit-col{min-width:96px}
 
   <div class="summary-row" id="summary-cards-safety"></div>
 
+  <!-- 自检提交进度（2026-12-14 新增：华北周一 / 华东周二(北京周一) / 中南周四，当日 20:00 截止） -->
+  <div id="insp-selfcheck-block" style="margin-top:14px;display:none;">
+    <div class="insp-h" style="justify-content:space-between;">
+      <span>自检提交进度<span class="insp-h-sub" id="insp-selfcheck-sub"></span></span>
+      <span style="display:flex;gap:6px;">
+        <button class="lv-btn active" id="sc-filter-all" onclick="inspSelfCheckFilter('all')">全部</button>
+        <button class="lv-btn" id="sc-filter-miss" onclick="inspSelfCheckFilter('miss')">仅看未提交</button>
+      </span>
+    </div>
+    <div id="insp-selfcheck-stats" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;"></div>
+    <div id="insp-selfcheck-regions" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;"></div>
+    <div class="table-wrap" style="max-height:300px;border:1px solid #e3eaf3;border-radius:6px;">
+      <table class="dt" id="tbl-insp-selfcheck">
+        <thead id="thead-insp-selfcheck"></thead>
+        <tbody id="tbody-insp-selfcheck"></tbody>
+      </table>
+    </div>
+  </div>
+
   <!-- ① 巡检单据明细（当日提交检查：全量单据，含合规单，不再只有扣分） -->
   <div id="insp-tickets-block" style="margin-top:16px;">
     <div class="insp-h">巡检单据明细（当日提交检查）<span class="insp-h-sub" id="insp-tickets-sub"></span></div>
@@ -1094,25 +1113,27 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1797239841970"></script>
-<script src="data.js?v=1797233479"></script>
-<script src="training_projects_config.js?v=1797233479"></script>
-<script src="chargebp_data.js?v=1797233479"></script>
+<script src="../equity-board/data.js?t=1797240141936"></script>
+<script src="data.js?v=1797240104"></script>
+<script src="training_projects_config.js?v=1797240104"></script>
+<script src="chargebp_data.js?v=1797240104"></script>
 <!-- 血压审核/异常跟进 6 列（2026-10-25）：独立数据文件，重建 充换电血压_data.js 不会覆盖 -->
-<script src="bp_audit_extra.js?v=1797233479"></script>
-<script src="knife_rider_data.js?v=1797233479"></script>
-<script src="box_rider_data.js?v=1797233479"></script>
+<script src="bp_audit_extra.js?v=1797240104"></script>
+<script src="knife_rider_data.js?v=1797240104"></script>
+<script src="box_rider_data.js?v=1797240104"></script>
 <!-- 健康证骑手级源（骑手维度执行 tab 发证/到期/剩余天数） -->
 <script src="D:/兴达数据库/在职骑手详情/health_cert_data.js"></script>
 <script src="D:/兴达数据库/在职骑手详情/hc_profile_data.js"></script>
-<script src="inspection_data.js?v=1797233479"></script>
+<script src="inspection_data.js?v=1797240104"></script>
 <!-- 巡检平台 · 日维度实时数据（烽火巡检平台抓取聚合，inspection/build_inspection_v2.py 生成） -->
-<script src="inspection_daily_data.js?v=1797233479"></script>
-<script src="penalty_weekly.js?v=1797233479"></script>
-<script src="penalty_monthly.js?v=1797233479"></script>
-<script src="morning_review_data.js?v=1797233479"></script>
-<script src="morning_rej_m.js?v=1797233479"></script>
-<script src="morning_penalty_m.js?v=1797233479"></script>
+<script src="inspection_daily_data.js?v=1797240104"></script>
+<!-- 自检提交进度（2026-12-14 新增，inspection/selfcheck_build.py 生成） -->
+<script src="selfcheck_data.js?v=1797240104"></script>
+<script src="penalty_weekly.js?v=1797240104"></script>
+<script src="penalty_monthly.js?v=1797240104"></script>
+<script src="morning_review_data.js?v=1797240104"></script>
+<script src="morning_rej_m.js?v=1797240104"></script>
+<script src="morning_penalty_m.js?v=1797240104"></script>
 <!-- 截图库 -->
 <script src="../_libs/echarts-5.5.0.min.js"></script>
 <script src="../_libs/html2canvas-1.4.1.min.js"></script>
@@ -2630,6 +2651,7 @@ function renderInspectionSub() {
   inspRenderMiss(days);
   inspRenderAlerts(days);
   inspRenderTickets(days);
+  inspRenderSelfCheck();
   inspFixZeroRate(days);
 }
 // 兜底：INSP2 数据文件缺失时，退回旧的 BI 归档表
@@ -2666,6 +2688,77 @@ function inspFixZeroRate(days) {
     var td = tds[off + idx.fix_rate];
     if (td) { td.textContent = '-'; td.className = 'rn'; }
   });
+}
+
+// ── 自检提交进度（2026-12-14）────────────────────────────────────────────
+var SC_FILTER = 'all';
+function inspSelfCheckFilter(f) {
+  SC_FILTER = f;
+  var a = document.getElementById('sc-filter-all'), m = document.getElementById('sc-filter-miss');
+  if (a) a.classList.toggle('active', f === 'all');
+  if (m) m.classList.toggle('active', f === 'miss');
+  inspRenderSelfCheck();
+}
+function inspRenderSelfCheck() {
+  var blk = document.getElementById('insp-selfcheck-block'); if (!blk) return;
+  if (typeof SC_TODAY === 'undefined' || !SC_TODAY) { blk.style.display = 'none'; return; }
+  var T = SC_TODAY;
+  blk.style.display = '';
+  var sub = document.getElementById('insp-selfcheck-sub');
+  var subTxt = T.date + ' ' + (T.weekdayLabel || '');
+  if (T.total > 0) subTxt += ' · 应提交：' + (T.regions || []).join('、') + ' · 当日 20:00 截止';
+  else subTxt += ' · 今日无大区应提交' + (T.next ? '（下一提交日：' + T.next.date + ' ' + T.next.weekdayLabel + ' ' + (T.next.regions || []).join('、') + ' ' + T.next.total + '站）' : '');
+  if (sub) sub.textContent = subTxt;
+
+  var stats = document.getElementById('insp-selfcheck-stats');
+  var box = function (label, val, sub2, color) {
+    return '<div style="min-width:120px;flex:0 0 auto;background:#f7fafd;border:1px solid #e3eaf3;border-radius:6px;padding:8px 12px;">'
+      + '<div style="font-size:12px;color:#7d90a5;">' + label + '</div>'
+      + '<div style="font-size:20px;font-weight:700;color:' + (color || '#1f3a5f') + ';">' + val + '</div>'
+      + (sub2 ? '<div style="font-size:11px;color:#8aa2b8;">' + sub2 + '</div>' : '') + '</div>';
+  };
+  if (T.total > 0) {
+    var rate = T.rate == null ? '-' : T.rate.toFixed(1) + '%';
+    var missOnly = (T.miss || 0) - (T.late || 0);
+    stats.innerHTML = box('应提交', fr(T.total), (T.regions || []).join(' / '), null)
+      + box('已提交', fr(T.done), '覆盖率 ' + rate, T.rate >= 95 ? '#2e9e5b' : (T.rate >= 80 ? '#d99b16' : '#e64545'))
+      + box('未提交', fr(missOnly), '截至 20:00 未交', missOnly > 0 ? '#e64545' : '#2e9e5b')
+      + box('20点后提交', fr(T.late || 0), '不计达标', (T.late || 0) > 0 ? '#e6892e' : '#2e9e5b')
+      + (T.early ? box('提前签（7点前）', fr(T.early), '仍计达标', '#d99b16') : '');
+  } else stats.innerHTML = '';
+
+  var regs = document.getElementById('insp-selfcheck-regions');
+  if (T.total > 0 && (T.byRegion || []).length) {
+    regs.innerHTML = T.byRegion.map(function (b) {
+      var pct = b.total ? Math.round(b.done * 100 / b.total) : 0;
+      return '<div style="flex:1 1 220px;max-width:340px;border:1px solid #e3eaf3;border-radius:6px;padding:6px 10px;background:#fff;">'
+        + '<div style="display:flex;justify-content:space-between;font-size:12px;color:#33485c;"><span>' + escHtml(b.region) + '</span><span>' + b.done + '/' + b.total + '（' + pct + '%）</span></div>'
+        + '<div style="height:6px;background:#eef3f8;border-radius:3px;margin-top:4px;overflow:hidden;"><div style="height:6px;width:' + pct + '%;background:' + (pct >= 95 ? '#2e9e5b' : (pct >= 80 ? '#d99b16' : '#e64545')) + ';"></div></div>'
+        + '</div>';
+    }).join('');
+  } else regs.innerHTML = '';
+
+  var thead = document.getElementById('thead-insp-selfcheck'), tbody = document.getElementById('tbody-insp-selfcheck');
+  if (!thead || !tbody) return;
+  if (!T.total) { thead.innerHTML = ''; tbody.innerHTML = ''; return; }
+  thead.innerHTML = '<tr><th style="width:120px;">状态</th><th>城市</th><th>站点</th><th>区域</th><th>大区</th><th style="width:90px;">提交时间</th></tr>';
+  var rows = (T.rows || []).slice();
+  var rank = { miss: 0, late: 1, ok: 2, early: 2 };
+  var rk = function (st) { return (st in rank) ? rank[st] : 3; };
+  rows.sort(function (a, b) {
+    var d = rk(a.status) - rk(b.status);
+    return d || String(a.city).localeCompare(String(b.city)) || String(a.site).localeCompare(String(b.site));
+  });
+  if (SC_FILTER === 'miss') rows = rows.filter(function (r) { return r.status === 'miss' || r.status === 'late'; });
+  var badge = function (s) {
+    if (s === 'ok') return '<span style="color:#2e9e5b;">已提交</span>';
+    if (s === 'early') return '<span style="color:#d99b16;">已提交（早签）</span>';
+    if (s === 'late') return '<span style="color:#e6892e;font-weight:700;">20点后提交</span>';
+    return '<span style="color:#e64545;font-weight:700;">未提交</span>';
+  };
+  tbody.innerHTML = rows.map(function (r) {
+    return '<tr><td>' + badge(r.status) + '</td><td>' + escHtml(r.city) + '</td><td>' + escHtml(r.site) + '</td><td>' + escHtml(r.subregion) + '</td><td>' + escHtml(r.region) + '</td><td>' + escHtml(r.time || '-') + '</td></tr>';
+  }).join('');
 }
 
 // ── KPI 卡片 ────────────────────────────────────────────────────────────
