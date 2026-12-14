@@ -1113,7 +1113,7 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1797241041992"></script>
+<script src="../equity-board/data.js?t=1797241341959"></script>
 <script src="data.js?v=1797240748"></script>
 <script src="training_projects_config.js?v=1797240748"></script>
 <script src="chargebp_data.js?v=1797240748"></script>
@@ -2704,10 +2704,45 @@ function inspRenderSelfCheck() {
   if (typeof SC_TODAY === 'undefined' || !SC_TODAY) { blk.style.display = 'none'; return; }
   var T = SC_TODAY;
   blk.style.display = '';
+  // 2026-12-14：与页面筛选栏联动（大区/区域/城市/站点）
+  var fReg = (typeof sfState !== 'undefined' && sfState['region-safety']) || [];
+  var fSub = (typeof sfState !== 'undefined' && sfState['subregion-safety']) || [];
+  var fCity = (typeof sfState !== 'undefined' && sfState['city-safety']) || [];
+  var fSite = (typeof sfState !== 'undefined' && sfState['site-safety']) || [];
+  var hasF = !!(fReg.length || fSub.length || fCity.length || fSite.length);
+  var fltParts = [];
+  if (fReg.length) fltParts.push('大区：' + fReg.join('、'));
+  if (fSub.length) fltParts.push('区域：' + fSub.join('、'));
+  if (fCity.length) fltParts.push('城市：' + fCity.join('、'));
+  if (fSite.length) fltParts.push('站点：' + fSite.join('、'));
+  var fltTxt = fltParts.join('；');
+  var allRows = (T.rows || []).slice();
+  var rows = hasF ? allRows.filter(function (r) {
+    if (fReg.length && fReg.indexOf(r.region) < 0) return false;
+    if (fSub.length && fSub.indexOf(r.subregion) < 0) return false;
+    if (fCity.length && fCity.indexOf(r.city) < 0) return false;
+    if (fSite.length && fSite.indexOf(r.site) < 0) return false;
+    return true;
+  }) : allRows;
+  // 筛选后重算统计
+  var nTotal = rows.length, nDone = 0, nMiss = 0, nLate = 0, nEarly = 0;
+  rows.forEach(function (r) {
+    if (r.status === 'ok') nDone++;
+    else if (r.status === 'early') { nDone++; nEarly++; }
+    else if (r.status === 'late') nLate++;
+    else nMiss++;
+  });
+  var nRate = nTotal ? nDone * 100 / nTotal : null;
+
   var sub = document.getElementById('insp-selfcheck-sub');
   var subTxt = T.date + ' ' + (T.weekdayLabel || '');
-  if (T.total > 0) subTxt += ' · 应提交：' + (T.regions || []).join('、') + ' · 当日 20:00 截止';
-  else subTxt += ' · 今日无大区应提交' + (T.next ? '（下一提交日：' + T.next.date + ' ' + T.next.weekdayLabel + ' ' + (T.next.regions || []).join('、') + ' ' + T.next.total + '站）' : '');
+  if (T.total > 0) {
+    subTxt += hasF ? ' · 已筛选：' + fltTxt + '（' + nTotal + '/' + T.total + ' 站）'
+                   : ' · 应提交：' + (T.regions || []).join('、');
+    subTxt += ' · 当日 20:00 截止';
+  } else {
+    subTxt += ' · 今日无大区应提交' + (T.next ? '（下一提交日：' + T.next.date + ' ' + T.next.weekdayLabel + ' ' + (T.next.regions || []).join('、') + ' ' + T.next.total + '站）' : '');
+  }
   if (sub) sub.textContent = subTxt;
 
   var stats = document.getElementById('insp-selfcheck-stats');
@@ -2718,18 +2753,36 @@ function inspRenderSelfCheck() {
       + (sub2 ? '<div style="font-size:11px;color:#8aa2b8;">' + sub2 + '</div>' : '') + '</div>';
   };
   if (T.total > 0) {
-    var rate = T.rate == null ? '-' : T.rate.toFixed(1) + '%';
-    var missOnly = (T.miss || 0) - (T.late || 0);
-    stats.innerHTML = box('应提交', fr(T.total), (T.regions || []).join(' / '), null)
-      + box('已提交', fr(T.done), '覆盖率 ' + rate, T.rate >= 95 ? '#2e9e5b' : (T.rate >= 80 ? '#d99b16' : '#e64545'))
-      + box('未提交', fr(missOnly), '截至 20:00 未交', missOnly > 0 ? '#e64545' : '#2e9e5b')
-      + box('20点后提交', fr(T.late || 0), '不计达标', (T.late || 0) > 0 ? '#e6892e' : '#2e9e5b')
-      + (T.early ? box('提前签（7点前）', fr(T.early), '仍计达标', '#d99b16') : '');
+    if (nTotal === 0) {
+      stats.innerHTML = box('应提交', '0', '所选筛选范围今日无应提交站点', null)
+        + box('已提交', '0', '', '#7d90a5') + box('未提交', '0', '', '#7d90a5') + box('20点后提交', '0', '', '#7d90a5');
+    } else {
+      var rate = nRate == null ? '-' : nRate.toFixed(1) + '%';
+      stats.innerHTML = box('应提交', fr(nTotal), hasF ? '筛选范围内' : (T.regions || []).join(' / '), null)
+        + box('已提交', fr(nDone), '覆盖率 ' + rate, nRate >= 95 ? '#2e9e5b' : (nRate >= 80 ? '#d99b16' : '#e64545'))
+        + box('未提交', fr(nMiss), '截至 20:00 未交', nMiss > 0 ? '#e64545' : '#2e9e5b')
+        + box('20点后提交', fr(nLate), '不计达标', nLate > 0 ? '#e6892e' : '#2e9e5b')
+        + (nEarly ? box('提前签（7点前）', fr(nEarly), '仍计达标', '#d99b16') : '');
+    }
   } else stats.innerHTML = '';
 
   var regs = document.getElementById('insp-selfcheck-regions');
-  if (T.total > 0 && (T.byRegion || []).length) {
-    regs.innerHTML = T.byRegion.map(function (b) {
+  var byReg = [];
+  if (nTotal > 0) {
+    var bg = {}, order = [];
+    if (!hasF && T.byRegion) {
+      T.byRegion.forEach(function (b) { bg[b.region] = { region: b.region, total: 0, done: 0 }; order.push(b.region); });
+    }
+    rows.forEach(function (r) {
+      var k = r.group || r.region || '';
+      if (!bg[k]) { bg[k] = { region: k, total: 0, done: 0 }; order.push(k); }
+      bg[k].total++;
+      if (r.status === 'ok' || r.status === 'early') bg[k].done++;
+    });
+    order.forEach(function (k) { var b = bg[k]; if (b && b.total > 0) byReg.push(b); });
+  }
+  if (byReg.length) {
+    regs.innerHTML = byReg.map(function (b) {
       var pct = b.total ? Math.round(b.done * 100 / b.total) : 0;
       return '<div style="flex:1 1 220px;max-width:340px;border:1px solid #e3eaf3;border-radius:6px;padding:6px 10px;background:#fff;">'
         + '<div style="display:flex;justify-content:space-between;font-size:12px;color:#33485c;"><span>' + escHtml(b.region) + '</span><span>' + b.done + '/' + b.total + '（' + pct + '%）</span></div>'
@@ -2742,7 +2795,6 @@ function inspRenderSelfCheck() {
   if (!thead || !tbody) return;
   if (!T.total) { thead.innerHTML = ''; tbody.innerHTML = ''; return; }
   thead.innerHTML = '<tr><th style="width:120px;">状态</th><th>城市</th><th>站点</th><th>区域</th><th>大区</th><th style="width:90px;">提交时间</th></tr>';
-  var rows = (T.rows || []).slice();
   var rank = { miss: 0, late: 1, ok: 2, early: 2 };
   var rk = function (st) { return (st in rank) ? rank[st] : 3; };
   rows.sort(function (a, b) {
@@ -2750,6 +2802,11 @@ function inspRenderSelfCheck() {
     return d || String(a.city).localeCompare(String(b.city)) || String(a.site).localeCompare(String(b.site));
   });
   if (SC_FILTER === 'miss') rows = rows.filter(function (r) { return r.status === 'miss' || r.status === 'late'; });
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#8aa2b8;padding:16px;">'
+      + (nTotal === 0 ? '所选筛选范围内今日无应提交站点' : '所选范围内暂无未提交站点') + '</td></tr>';
+    return;
+  }
   var badge = function (s) {
     if (s === 'ok') return '<span style="color:#2e9e5b;">已提交</span>';
     if (s === 'early') return '<span style="color:#d99b16;">已提交（早签）</span>';
