@@ -1113,7 +1113,7 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1797241341959"></script>
+<script src="../equity-board/data.js?t=1797241641942"></script>
 <script src="data.js?v=1797240748"></script>
 <script src="training_projects_config.js?v=1797240748"></script>
 <script src="chargebp_data.js?v=1797240748"></script>
@@ -2709,7 +2709,9 @@ function inspRenderSelfCheck() {
   var fSub = (typeof sfState !== 'undefined' && sfState['subregion-safety']) || [];
   var fCity = (typeof sfState !== 'undefined' && sfState['city-safety']) || [];
   var fSite = (typeof sfState !== 'undefined' && sfState['site-safety']) || [];
-  var hasF = !!(fReg.length || fSub.length || fCity.length || fSite.length);
+  // 额外城市（2026-12-14：群截图场景，如「太原/运城」群的自检区块同时纳入西安，与强@文案一致）
+  var fExtra = (typeof window !== 'undefined' && window.SC_EXTRA_CITIES) || [];
+  var hasF = !!(fReg.length || fSub.length || fCity.length || fSite.length || fExtra.length);
   var fltParts = [];
   if (fReg.length) fltParts.push('大区：' + fReg.join('、'));
   if (fSub.length) fltParts.push('区域：' + fSub.join('、'));
@@ -2720,7 +2722,7 @@ function inspRenderSelfCheck() {
   var rows = hasF ? allRows.filter(function (r) {
     if (fReg.length && fReg.indexOf(r.region) < 0) return false;
     if (fSub.length && fSub.indexOf(r.subregion) < 0) return false;
-    if (fCity.length && fCity.indexOf(r.city) < 0) return false;
+    if (fCity.length && fCity.indexOf(r.city) < 0 && fExtra.indexOf(r.city) < 0) return false;
     if (fSite.length && fSite.indexOf(r.site) < 0) return false;
     return true;
   }) : allRows;
