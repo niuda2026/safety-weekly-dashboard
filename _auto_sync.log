@@ -6987,3 +6987,6 @@ Everything up-to-date
 [2026-12-17 06:58:59] push 失败（重试3次）：fatal: unable to access 'https://github.com/niuda2026/safety-weekly-dashboard.git/': Failed to connect to github.com:443 after 21304 ms: Could not connect to server
 [2026-12-17 07:02:22] 重算 _public 完成 0.3s rc=0 === 完成，耗时 0.2s。下一步：workbuddy_sites_deploy(directory=_public) ===
 [2026-12-17 07:02:22] 镜像到站点根 完成 0.2s rc=0 [2026-12-17 07:02:22] === 结束，耗时 0.1s（未推送） ===
+[2026-12-17 07:03:00] push 失败（重试3次）：fatal: unable to access 'https://github.com/niuda2026/safety-weekly-dashboard.git/': Failed to connect to github.com:443 after 2277 ms: Could not connect to server
+[2026-12-17 07:07:23] 重算 _public 完成 1.8s rc=0 === 完成，耗时 1.7s。下一步：workbuddy_sites_deploy(directory=_public) ===
+[2026-12-17 07:07:24] 镜像到站点根 完成 0.4s rc=0 [2026-12-17 07:07:24] === 结束，耗时 0.2s（未推送） ===
