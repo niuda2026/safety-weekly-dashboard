@@ -1113,27 +1113,27 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1797508341416"></script>
-<script src="data.js?v=1797505087"></script>
-<script src="training_projects_config.js?v=1797505087"></script>
-<script src="chargebp_data.js?v=1797505087"></script>
+<script src="../equity-board/data.js?t=1797508641447"></script>
+<script src="data.js?v=1797508606"></script>
+<script src="training_projects_config.js?v=1797508606"></script>
+<script src="chargebp_data.js?v=1797508606"></script>
 <!-- 血压审核/异常跟进 6 列（2026-10-25）：独立数据文件，重建 充换电血压_data.js 不会覆盖 -->
-<script src="bp_audit_extra.js?v=1797505087"></script>
-<script src="knife_rider_data.js?v=1797505087"></script>
-<script src="box_rider_data.js?v=1797505087"></script>
+<script src="bp_audit_extra.js?v=1797508606"></script>
+<script src="knife_rider_data.js?v=1797508606"></script>
+<script src="box_rider_data.js?v=1797508606"></script>
 <!-- 健康证骑手级源（骑手维度执行 tab 发证/到期/剩余天数） -->
 <script src="D:/兴达数据库/在职骑手详情/health_cert_data.js"></script>
 <script src="D:/兴达数据库/在职骑手详情/hc_profile_data.js"></script>
-<script src="inspection_data.js?v=1797505087"></script>
+<script src="inspection_data.js?v=1797508606"></script>
 <!-- 巡检平台 · 日维度实时数据（烽火巡检平台抓取聚合，inspection/build_inspection_v2.py 生成） -->
-<script src="inspection_daily_data.js?v=1797505087"></script>
+<script src="inspection_daily_data.js?v=1797508606"></script>
 <!-- 自检提交进度（2026-12-14 新增，inspection/selfcheck_build.py 生成） -->
-<script src="selfcheck_data.js?v=1797505087"></script>
-<script src="penalty_weekly.js?v=1797505087"></script>
-<script src="penalty_monthly.js?v=1797505087"></script>
-<script src="morning_review_data.js?v=1797505087"></script>
-<script src="morning_rej_m.js?v=1797505087"></script>
-<script src="morning_penalty_m.js?v=1797505087"></script>
+<script src="selfcheck_data.js?v=1797508606"></script>
+<script src="penalty_weekly.js?v=1797508606"></script>
+<script src="penalty_monthly.js?v=1797508606"></script>
+<script src="morning_review_data.js?v=1797508606"></script>
+<script src="morning_rej_m.js?v=1797508606"></script>
+<script src="morning_penalty_m.js?v=1797508606"></script>
 <!-- 截图库 -->
 <script src="../_libs/echarts-5.5.0.min.js"></script>
 <script src="../_libs/html2canvas-1.4.1.min.js"></script>
@@ -3209,6 +3209,11 @@ var PENALTY_COLS = [
   {key:'装备标准化合规率', label:'装备标准化合规率', pct:true},
   {key:'健康证处罚金额', label:'健康证处罚金额（含虚假和P图）', money:true, hl:true}
 ];
+// 2026-12-17 月度看板：列 key 沿用周度 schema（数据取值用），仅展示时把「上周」前缀换成「本月」
+function penaltyColLabel(kind, key, label) {
+  var t = label || key;
+  return (kind === 'month') ? String(t).replace(/^上周/, '本月') : t;
+}
 
 // ════════════════════════════════════════════════════════════════
 // 2026-11-16 健康证处罚金额列「一键清空」（11-16 调整：总罚款联动扣减）
@@ -3713,7 +3718,7 @@ function penaltyColFilterClick(ev, kind, key) {
   var fm = PENALTY_COL_FILTER[kind] || {};
   var sel = fm[key] || [];
   var col = penaltyColDef(key);
-  var title = col ? col.label : key;
+  var title = col ? penaltyColLabel(kind, key, col.label) : penaltyColLabel(kind, key, key);
   var html = '<div class="pdd-title"><span>筛选 · ' + escHtml(title) + '</span><span class="pdd-close" title="关闭" onclick="closePenaltyColDd()">×</span></div>' +
     '<div class="pdd-search"><span class="pdd-ico">🔍</span><input type="text" placeholder="搜索本列取值..." oninput="penaltyColDdSearch(this.value)"></div>' +
     '<div class="pdd-bar"><span class="pdd-all" onclick="penaltyColDdAll(event,\'' + kind + '\',\'' + key + '\')">全选(不限)</span>' +
@@ -3841,7 +3846,7 @@ function renderPenaltyTab(kind) {
     '<th class="sticky-col" rowspan="2" style="left:80px;min-width:80px">区域</th>' +
     '<th class="sticky-col" rowspan="2" style="left:160px;min-width:70px">城市</th>' +
     '<th class="sticky-col sticky-last" rowspan="2" style="left:230px;min-width:150px">站点名称</th>' +
-    '<th rowspan="2" style="background:#8FB8DE;color:#333333;font-weight:700;white-space:nowrap">上周预计总罚款' + tri('上周预计总罚款') + '</th>';
+    '<th rowspan="2" style="background:#8FB8DE;color:#333333;font-weight:700;white-space:nowrap">' + penaltyColLabel(kind, '上周预计总罚款', '上周预计总罚款') + tri('上周预计总罚款') + '</th>';
   for (var g=0;g<groups.length;g++) {
     var grpHtml = groups[g].label;
     if (groups[g].dateKey) {
@@ -3859,7 +3864,7 @@ function renderPenaltyTab(kind) {
         + ' onclick="event.stopPropagation();penaltyToggleHcClear(\'' + kind + '\')">'
         + (hcOn ? '↺ 恢复' : '✕ 清空') + '</button>';
     }
-    thead += '<th style="background:' + colColors[c] + ';color:#333333">' + PENALTY_COLS[c].label + tri(PENALTY_COLS[c].key) + hcBtn + '</th>';
+    thead += '<th style="background:' + colColors[c] + ';color:#333333">' + penaltyColLabel(kind, PENALTY_COLS[c].key, PENALTY_COLS[c].label) + tri(PENALTY_COLS[c].key) + hcBtn + '</th>';
   }
   thead += '</tr>';
   document.getElementById(theadId).innerHTML = thead;
@@ -3890,11 +3895,11 @@ function renderPenaltyTab(kind) {
 
   // KPI 卡片：一行放全明细表所有数据列，随筛选联动（取对应层级汇总行源值）
   var comp = penaltySummaryRow(kind);
-  var cards = penaltyCard('上周预计总罚款', comp['上周预计总罚款'], false, true);
+  var cards = penaltyCard(penaltyColLabel(kind, '上周预计总罚款', '上周预计总罚款'), comp['上周预计总罚款'], false, true);
   for (var pc=0;pc<PENALTY_COLS.length;pc++) {
     var col = PENALTY_COLS[pc];
     var cv = (col.key === PENALTY_HC_KEY && penaltyHcCleared(kind)) ? '' : comp[col.key];
-    cards += penaltyCard(col.label, cv, col.pct, col.hl);
+    cards += penaltyCard(penaltyColLabel(kind, col.key, col.label), cv, col.pct, col.hl);
   }
   document.getElementById('summary-cards-penalty-' + kind).innerHTML = cards;
 
