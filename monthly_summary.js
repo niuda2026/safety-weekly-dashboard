@@ -6,7 +6,7 @@ window.MONTHLY_SUMMARY = {
   "2026-11",
   "2026-12"
  ],
- "updated": "2026-12-17 07:12:04",
+ "updated": "2026-12-17 10:02:05",
  "sites": [
   {
    "level": "total",
