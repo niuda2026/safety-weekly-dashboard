@@ -964,6 +964,7 @@ table.dt td.cb-audit-col{min-width:96px}
     <span class="cb-lg ry">占比 &lt; 5%</span>
     <span class="cb-lg rr">占比 ≥ 5%</span>
     <span style="color:#90a4ae">（占比 = 未上传/未通过 ÷ 该组分母，如 在职骑手、已出结果；血压通过率 = 通过数 ÷ 已出结果，审核通过/系统审核通过计通过）</span>
+    <span style="color:#78350f;background:#fde68a;padding:1px 6px;border-radius:6px">充电信息上传：线下禁止上传，已上报须审核通过｜充电审核通过率 = 审核通过 ÷ 充电上报数（目标 100%，未达 100% 标红；未通过/待审核 &gt; 0 标红）</span>
     <span style="color:#90a4ae" id="cbAuditNote">｜「测压视频审核 / 血压异常跟进」6 列为平台审核口径，不随上方「上传日期」筛选变化；暂无数据的站点显示 '-'</span>
   </div>
   <div class="table-wrap table-wrap-station">
@@ -1113,7 +1114,7 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1797558741680"></script>
+<script src="../equity-board/data.js?t=1797559041729"></script>
 <script src="data.js?v=1797551301"></script>
 <script src="training_projects_config.js?v=1797551301"></script>
 <script src="chargebp_data.js?v=1797551301"></script>
@@ -5196,6 +5197,15 @@ function renderChargeBPTab() {
     {key:'vehicle_num',      label:'通过',     isPct:false, isSumRatio:false},
     {key:'vehicle_den',      label:'已出结果', isPct:false, isSumRatio:false},
     {key:'vehicle_not',      label:'未通过',   isPct:false, isSumRatio:false, isBad:true},
+    /* ── 2026-12-18 新增「充电信息上传」5 列 ──
+       业务口径：充电线下不允许上传；一旦有骑手上报就必须审核通过。
+       源 window.CB_REC 类型 C；分母=充电上报数（在职且窗口内有 C 记录的去重人数），
+       审核通过率 = 审核通过 ÷ 充电上报数（目标 100%，不做「未上传」考核列）。 */
+    {key:'chg_up_num',       label:'充电上报数',   isPct:false, isSumRatio:false},
+    {key:'chg_pass_num',     label:'审核通过',     isPct:false, isSumRatio:false},
+    {key:'chg_fail_num',     label:'审核未通过',   isPct:false, isSumRatio:false, isSafetyHl:true},
+    {key:'chg_wait_num',     label:'待审核',       isPct:false, isSumRatio:false, isSafetyHl:true},
+    {key:'chg_pass_rate',    label:'审核通过率',   isPct:true, isSumRatio:true, passThreshold:100},
     {key:'charge_up_rate',   label:'提交率',   isPct:true, isSumRatio:true},
     {key:'charge_up_num',    label:'已上传',   isPct:false, isSumRatio:false},
     {key:'charge_up_den',    label:'在职骑手', isPct:false, isSumRatio:false},
@@ -5211,6 +5221,7 @@ function renderChargeBPTab() {
     {label:'测压视频审核',          colspan:3, bgColor:'#fdba74', textColor:'#7c2d12', colClass:'cb-audit-col'},
     {label:'血压异常跟进',          colspan:3, bgColor:'#fecaca', textColor:'#991b1b', colClass:'cb-audit-col'},
     {label:'载具审核通过率', colspan:4, bgColor:'#e5e7eb', textColor:'#374151'},
+    {label:'充电信息上传',   colspan:5, bgColor:'#fde68a', textColor:'#78350f'},
     {label:'换电上传提交率',      colspan:4, bgColor:'#93c5fd', textColor:'#10324F'},
     {label:'换电审核通过率',      colspan:4, bgColor:'#6ee7b7', textColor:'#064e3b'}
   ];
@@ -5243,6 +5254,7 @@ function cbSiteCards(){
     var n = cbNormSite(k); if(!(n in firstKey)) firstKey[n] = k;
   });
   var bpN=0,bpD=0,upN=0,upD=0,ckN=0,ckD=0,vN=0,vD=0,sites=0,totalSites=0;
+  var cUpN=0,cPassN=0,cFailN=0,cWaitN=0;
   Object.keys(firstKey).forEach(function(n){
     totalSites++;
     if (typeof isFiltered === 'function' && isFiltered(firstKey[n], 'chargebp')) return;
@@ -5250,6 +5262,8 @@ function cbSiteCards(){
     bpN += num(d.bp_num); bpD += num(d.bp_den);
     upN += num(d.charge_up_num); upD += num(d.charge_up_den);
     ckN += num(d.charge_check_num); ckD += num(d.charge_check_den);
+    cUpN += num(d.chg_up_num); cPassN += num(d.chg_pass_num);
+    cFailN += num(d.chg_fail_num); cWaitN += num(d.chg_wait_num);
     vN += num(d.vehicle_num); vD += num(d.vehicle_den);
     if(num(d.charge_up_den) > 0) sites++;
   });
@@ -5259,7 +5273,9 @@ function cbSiteCards(){
       cbCard('在职骑手（分母）', bpD.toLocaleString(), '当天排班在册', '')
     + cbCard('有排班站点', sites.toLocaleString(), '共 '+totalSites+' 站', '')
     + cbCard('血压覆盖率', pct(bpN,bpD), '血压已上传 '+bpN.toLocaleString()+' 人 / 未上传 '+(bpD-bpN).toLocaleString()+' 人', cls(bpN,bpD))
-    + cbCard('换电上传提交率', pct(upN,upD), '已上传 '+upN.toLocaleString()+' 人（充电∪换电去重）', cls(upN,upD))
+    + cbCard('充电上报数', cUpN.toLocaleString(), '线下禁止上传，已上报须审核通过（通过 '+cPassN.toLocaleString()+' / 未通过 '+cFailN.toLocaleString()+' / 待审核 '+cWaitN.toLocaleString()+'）', cFailN>0?'red':(cUpN>0?'green':''))
+    + cbCard('充电审核通过率', cUpN ? pct(cPassN,cUpN) : '-', '审核通过 ÷ 充电上报数（目标 100%）', cUpN ? (cPassN===cUpN?'green':'red') : '')
+    + cbCard('换电上传提交率', pct(upN,upD), '已上传 '+upN.toLocaleString()+' 人（仅换电，去重）', cls(upN,upD))
     + cbCard('换电审核通过率', pct(ckN,ckD), '通过 '+ckN.toLocaleString()+' / 已出结果 '+ckD.toLocaleString()+' / 未通过 '+(ckD-ckN).toLocaleString()+' 人', cls(ckN,ckD))
     + cbCard('载具审核通过率', pct(vN,vD), '通过 '+vN.toLocaleString()+' / 已出结果 '+vD.toLocaleString()+' / 未通过 '+(vD-vN).toLocaleString()+' 人', cls(vN,vD));
   var tmp = document.createElement('div');
@@ -5645,7 +5661,7 @@ function cbRebuildIndex(){
 function cbApplyBoard(){
   if(typeof CHARGEBP_DATA !== 'object' || !cbRoster.length) return;
   var agg = {};
-  function slot(s){ if(!agg[s]) agg[s] = {bpN:0,bpD:0,bpPassN:0,bpPassD:0,bpFailN:0,upN:0,upD:0,ckN:0,ckD:0}; return agg[s]; }
+  function slot(s){ if(!agg[s]) agg[s] = {bpN:0,bpD:0,bpPassN:0,bpPassD:0,bpFailN:0,upN:0,upD:0,ckN:0,ckD:0,cUpN:0,cPassN:0,cFailN:0,cWaitN:0}; return agg[s]; }
   for (var i=0;i<cbRoster.length;i++){ var a = slot(cbNormSite(cbRoster[i][3])); a.bpD++; a.upD++; }
   var rid2site = {};
   for (var i=0;i<cbRoster.length;i++) rid2site[cbRoster[i][4]] = cbNormSite(cbRoster[i][3]);
@@ -5658,12 +5674,22 @@ function cbApplyBoard(){
       if(bs === '审核通过' || bs === '系统审核通过'){ a.bpPassN++; a.bpPassD++; }
       else if(bs === '审核不通过' || bs === '系统审核不通过'){ a.bpFailN++; a.bpPassD++; }
     }
-    if(o.C || o.S) a.upN++;
-    ['C','S'].forEach(function(k){
-      var x = o[k]; if(!x) return;
-      var s = x[3];
-      if(s && s !== '已提交'){ a.ckD++; if(s === '审核通过') a.ckN++; }
-    });
+    // 2026-12-18 拆分口径：换电(S)、充电(C) 各自独立统计，不再取并集
+    // 换电：上传提交率 = 有 S 记录人数 ÷ 在职；审核通过率 = 通过 ÷ 已出结果（已提交/待审核不算结果）
+    if(o.S){
+      a.upN++;
+      var ss = o.S[3];
+      if(ss === '审核通过' || ss === '系统审核通过'){ a.ckN++; a.ckD++; }
+      else if(ss && ss !== '已提交' && ss !== '待审核'){ a.ckD++; }
+    }
+    // 充电：线下禁止上传；一旦上报必须通过。审核通过率 = 审核通过 ÷ 充电上报数（目标 100%）
+    if(o.C){
+      a.cUpN++;
+      var cs = o.C[3];
+      if(cs === '审核通过' || cs === '系统审核通过'){ a.cPassN++; }
+      else if(cs === '审核不通过' || cs === '系统审核不通过'){ a.cFailN++; }
+      else { a.cWaitN++; }
+    }
   });
   var rate = function(n,d){ return d ? Math.round(n/d*10000)/100 : 0; };
   // 防御：若归一化后出现真正同名 key 只填第一个，避免汇总双计。
@@ -5677,7 +5703,9 @@ function cbApplyBoard(){
     var row = CHARGEBP_DATA[k];
     var a = (firstKey[cbNormSite(k)] === k) ? agg[cbNormSite(k)] : null;
     var bpN=0,bpD=0,bpPassN=0,bpPassD=0,bpFailN=0,upN=0,upD=0,ckN=0,ckD=0;
-    if(a){ bpN=a.bpN; bpD=a.bpD; bpPassN=a.bpPassN; bpPassD=a.bpPassD; bpFailN=a.bpFailN; upN=a.upN; upD=a.upD; ckN=a.ckN; ckD=a.ckD; }
+    var cUpN=0,cPassN=0,cFailN=0,cWaitN=0;
+    if(a){ bpN=a.bpN; bpD=a.bpD; bpPassN=a.bpPassN; bpPassD=a.bpPassD; bpFailN=a.bpFailN; upN=a.upN; upD=a.upD; ckN=a.ckN; ckD=a.ckD;
+      cUpN=a.cUpN; cPassN=a.cPassN; cFailN=a.cFailN; cWaitN=a.cWaitN; }
     row.bp_num=bpN; row.bp_den=bpD; row.bp_rate=rate(bpN,bpD); row.bp_not=bpD-bpN;
     row.bp_rate_num=bpN; row.bp_rate_den=bpD;      // 渲染器 isSumRatio 取 key+'_num'/key+'_den'
     row.bp_pass_num=bpPassN; row.bp_pass_den=bpPassD;
@@ -5689,6 +5717,10 @@ function cbApplyBoard(){
     row.charge_check_num=ckN; row.charge_check_den=ckD; row.charge_check_rate=rate(ckN,ckD);
     row.charge_check_rate_num=ckN; row.charge_check_rate_den=ckD;
     row.charge_check_not = ckD - ckN;
+    // 2026-12-18 充电信息上传 5 列（C 类型独立统计）
+    row.chg_up_num = cUpN; row.chg_pass_num = cPassN; row.chg_fail_num = cFailN; row.chg_wait_num = cWaitN;
+    row.chg_pass_rate = cUpN > 0 ? rate(cPassN, cUpN) : null;
+    row.chg_pass_rate_num = cPassN; row.chg_pass_rate_den = cUpN;
     // 载具审核是昨日单日时点快照，不随日期范围变化；保留 data.js 写入的真实值，不再覆盖成 0
     row.vehicle_not = (Number(row.vehicle_den)||0) - (Number(row.vehicle_num)||0);
   });
