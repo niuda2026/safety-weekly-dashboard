@@ -1113,7 +1113,7 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1797556041661"></script>
+<script src="../equity-board/data.js?t=1797556341949"></script>
 <script src="data.js?v=1797551301"></script>
 <script src="training_projects_config.js?v=1797551301"></script>
 <script src="chargebp_data.js?v=1797551301"></script>
@@ -5211,8 +5211,8 @@ function renderChargeBPTab() {
     {label:'测压视频审核',          colspan:3, bgColor:'#fdba74', textColor:'#7c2d12', colClass:'cb-audit-col'},
     {label:'血压异常跟进',          colspan:3, bgColor:'#fecaca', textColor:'#991b1b', colClass:'cb-audit-col'},
     {label:'载具审核通过率', colspan:4, bgColor:'#e5e7eb', textColor:'#374151'},
-    {label:'充换电上传提交率',      colspan:4, bgColor:'#93c5fd', textColor:'#10324F'},
-    {label:'充换电审核通过率',      colspan:4, bgColor:'#6ee7b7', textColor:'#064e3b'}
+    {label:'换电上传提交率',      colspan:4, bgColor:'#93c5fd', textColor:'#10324F'},
+    {label:'换电审核通过率',      colspan:4, bgColor:'#6ee7b7', textColor:'#064e3b'}
   ];
   renderStandardTab('chargebp', 'CHARGEBP_DATA', columns, null, headerGroups);
   cbSiteCards();
@@ -5259,8 +5259,8 @@ function cbSiteCards(){
       cbCard('在职骑手（分母）', bpD.toLocaleString(), '当天排班在册', '')
     + cbCard('有排班站点', sites.toLocaleString(), '共 '+totalSites+' 站', '')
     + cbCard('血压覆盖率', pct(bpN,bpD), '血压已上传 '+bpN.toLocaleString()+' 人 / 未上传 '+(bpD-bpN).toLocaleString()+' 人', cls(bpN,bpD))
-    + cbCard('充换电上传提交率', pct(upN,upD), '已上传 '+upN.toLocaleString()+' 人（充电∪换电去重）', cls(upN,upD))
-    + cbCard('充换电审核通过率', pct(ckN,ckD), '通过 '+ckN.toLocaleString()+' / 已出结果 '+ckD.toLocaleString()+' / 未通过 '+(ckD-ckN).toLocaleString()+' 人', cls(ckN,ckD))
+    + cbCard('换电上传提交率', pct(upN,upD), '已上传 '+upN.toLocaleString()+' 人（充电∪换电去重）', cls(upN,upD))
+    + cbCard('换电审核通过率', pct(ckN,ckD), '通过 '+ckN.toLocaleString()+' / 已出结果 '+ckD.toLocaleString()+' / 未通过 '+(ckD-ckN).toLocaleString()+' 人', cls(ckN,ckD))
     + cbCard('载具审核通过率', pct(vN,vD), '通过 '+vN.toLocaleString()+' / 已出结果 '+vD.toLocaleString()+' / 未通过 '+(vD-vN).toLocaleString()+' 人', cls(vN,vD));
   var tmp = document.createElement('div');
   tmp.style.display = 'contents';
@@ -6438,7 +6438,7 @@ var RIDER_COLS = [
   {h:'血压覆盖率', get:function(r,info,en){ return en.bp; }, kind:'state'},
   {h:'测压视频审核合规率', get:function(r,info,en){ return en.bpAudit; }},
   {h:'载具审核通过率', get:function(r,info,en){ return en.vehicle; }, kind:'state'},
-  {h:'充换电上传提交率', get:function(r,info,en){ return en.charge; }, kind:'state'},
+  {h:'换电上传提交率', get:function(r,info,en){ return en.charge; }, kind:'state'},
   {h:'头盔合规', get:function(r,info,en){ return en.helmet; }, kind:'state'},
   // 考培项目：标题与 data.js TRAINING_PROJECTS 同步（取项目名，去掉"加盟"前缀）
   {h:'华北新骑手安全专项培训', get:function(r,info,en){ return en.train['4284']||''; }, kind:'state'},
