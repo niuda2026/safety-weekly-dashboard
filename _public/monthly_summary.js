@@ -6,7 +6,7 @@ window.MONTHLY_SUMMARY = {
   "2026-11",
   "2026-12"
  ],
- "updated": "2026-12-18 07:14:49",
+ "updated": "2026-12-19 06:32:09",
  "sites": [
   {
    "level": "total",
@@ -168,35 +168,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 166948,
-     "den": 169020,
-     "rate": 98.77
+     "num": 177299,
+     "den": 179482,
+     "rate": 98.78
     },
     "speed": {
-     "num": 695976,
-     "den": 28270624,
-     "rate": 2.46
+     "num": 747015,
+     "den": 30054028,
+     "rate": 2.49
     },
     "redlight": {
-     "num": 896327,
-     "den": 5224917,
-     "rate": 17.15
+     "num": 951223,
+     "den": 5551542,
+     "rate": 17.13
     },
     "reverse": {
-     "num": 202196024,
-     "den": 7618096998,
+     "num": 214971899,
+     "den": 8101604425,
      "rate": 2.65
     },
     "clothing": {
      "cloth": {
-      "num": 119272,
-      "den": 123172,
-      "rate": 96.83
+      "num": 124667,
+      "den": 128758,
+      "rate": 96.82
      },
      "vis": {
-      "num": 4214566.163798266,
-      "den": 4454451,
-      "rate": 94.61
+      "num": 4428413.709416628,
+      "den": 4676902,
+      "rate": 94.69
      }
     },
     "high_speed": {
@@ -365,23 +365,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 14486,
-     "den": 14596,
-     "rate": 99.25
+     "num": 15365,
+     "den": 15483,
+     "rate": 99.24
     },
     "speed": {
-     "num": 114044,
-     "den": 3961974,
-     "rate": 2.88
+     "num": 121560,
+     "den": 4202932,
+     "rate": 2.89
     },
     "redlight": {
-     "num": 65322,
-     "den": 432794,
-     "rate": 15.09
+     "num": 69332,
+     "den": 459281,
+     "rate": 15.1
     },
     "reverse": {
-     "num": 17061186,
-     "den": 610370034,
+     "num": 18141572,
+     "den": 647474679,
      "rate": 2.8
     },
     "clothing": {
@@ -562,23 +562,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 14486,
-     "den": 14596,
-     "rate": 99.25
+     "num": 15365,
+     "den": 15483,
+     "rate": 99.24
     },
     "speed": {
-     "num": 114044,
-     "den": 3961974,
-     "rate": 2.88
+     "num": 121560,
+     "den": 4202932,
+     "rate": 2.89
     },
     "redlight": {
-     "num": 65322,
-     "den": 432794,
-     "rate": 15.09
+     "num": 69332,
+     "den": 459281,
+     "rate": 15.1
     },
     "reverse": {
-     "num": 17061186,
-     "den": 610370034,
+     "num": 18141572,
+     "den": 647474679,
      "rate": 2.8
     },
     "clothing": {
@@ -759,23 +759,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 898,
-     "den": 899,
-     "rate": 99.89
+     "num": 954,
+     "den": 955,
+     "rate": 99.9
     },
     "speed": {
-     "num": 6528,
-     "den": 208151,
-     "rate": 3.14
+     "num": 6876,
+     "den": 219852,
+     "rate": 3.13
     },
     "redlight": {
-     "num": 5816,
-     "den": 46071,
-     "rate": 12.62
+     "num": 6093,
+     "den": 48762,
+     "rate": 12.5
     },
     "reverse": {
-     "num": 870378,
-     "den": 42190024,
+     "num": 918202,
+     "den": 44601685,
      "rate": 2.06
     },
     "clothing": {
@@ -956,24 +956,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 181,
-     "den": 181,
+     "num": 191,
+     "den": 191,
      "rate": 100.0
     },
     "speed": {
-     "num": 1175,
-     "den": 37732,
-     "rate": 3.11
+     "num": 1235,
+     "den": 39987,
+     "rate": 3.09
     },
     "redlight": {
-     "num": 531,
-     "den": 6145,
-     "rate": 8.64
+     "num": 557,
+     "den": 6551,
+     "rate": 8.5
     },
     "reverse": {
-     "num": 226973,
-     "den": 7059958,
-     "rate": 3.21
+     "num": 239651,
+     "den": 7507638,
+     "rate": 3.19
     },
     "clothing": {
      "cloth": {
@@ -1153,23 +1153,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2186,
-     "den": 2200,
-     "rate": 99.36
+     "num": 2313,
+     "den": 2329,
+     "rate": 99.31
     },
     "speed": {
-     "num": 15979,
-     "den": 608564,
-     "rate": 2.63
+     "num": 17048,
+     "den": 644956,
+     "rate": 2.64
     },
     "redlight": {
-     "num": 934,
-     "den": 4206,
-     "rate": 22.21
+     "num": 1011,
+     "den": 4474,
+     "rate": 22.6
     },
     "reverse": {
-     "num": 2573542,
-     "den": 58107345,
+     "num": 2724403,
+     "den": 61563858,
      "rate": 4.43
     },
     "clothing": {
@@ -1350,24 +1350,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 852,
-     "den": 858,
-     "rate": 99.3
+     "num": 904,
+     "den": 910,
+     "rate": 99.34
     },
     "speed": {
-     "num": 8286,
-     "den": 219611,
-     "rate": 3.77
+     "num": 8874,
+     "den": 232851,
+     "rate": 3.81
     },
     "redlight": {
-     "num": 1717,
-     "den": 7895,
-     "rate": 21.75
+     "num": 1825,
+     "den": 8375,
+     "rate": 21.79
     },
     "reverse": {
-     "num": 1085477,
-     "den": 27611708,
-     "rate": 3.93
+     "num": 1154769,
+     "den": 29295583,
+     "rate": 3.94
     },
     "clothing": {
      "cloth": {
@@ -1547,24 +1547,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1387,
-     "den": 1399,
-     "rate": 99.14
+     "num": 1472,
+     "den": 1485,
+     "rate": 99.12
     },
     "speed": {
-     "num": 6595,
-     "den": 407298,
+     "num": 7011,
+     "den": 433055,
      "rate": 1.62
     },
     "redlight": {
-     "num": 5290,
-     "den": 38049,
-     "rate": 13.9
+     "num": 5648,
+     "den": 40533,
+     "rate": 13.93
     },
     "reverse": {
-     "num": 1276782,
-     "den": 55584602,
-     "rate": 2.3
+     "num": 1355333,
+     "den": 59106526,
+     "rate": 2.29
     },
     "clothing": {
      "cloth": {
@@ -1744,24 +1744,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1030,
-     "den": 1039,
-     "rate": 99.13
+     "num": 1089,
+     "den": 1098,
+     "rate": 99.18
     },
     "speed": {
-     "num": 16153,
-     "den": 434829,
-     "rate": 3.71
+     "num": 17130,
+     "den": 459770,
+     "rate": 3.73
     },
     "redlight": {
-     "num": 11172,
-     "den": 72762,
-     "rate": 15.35
+     "num": 11807,
+     "den": 76965,
+     "rate": 15.34
     },
     "reverse": {
-     "num": 899635,
-     "den": 26761260,
-     "rate": 3.36
+     "num": 951679,
+     "den": 28248173,
+     "rate": 3.37
     },
     "clothing": {
      "cloth": {
@@ -1941,24 +1941,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 434,
-     "den": 440,
-     "rate": 98.64
+     "num": 460,
+     "den": 466,
+     "rate": 98.71
     },
     "speed": {
-     "num": 3294,
-     "den": 94472,
-     "rate": 3.49
+     "num": 3571,
+     "den": 100267,
+     "rate": 3.56
     },
     "redlight": {
-     "num": 4148,
-     "den": 19430,
-     "rate": 21.35
+     "num": 4378,
+     "den": 20599,
+     "rate": 21.25
     },
     "reverse": {
-     "num": 337776,
-     "den": 15635418,
-     "rate": 2.16
+     "num": 360538,
+     "den": 16583900,
+     "rate": 2.17
     },
     "clothing": {
      "cloth": {
@@ -2138,24 +2138,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1058,
-     "den": 1067,
-     "rate": 99.16
+     "num": 1124,
+     "den": 1134,
+     "rate": 99.12
     },
     "speed": {
-     "num": 5214,
-     "den": 270983,
-     "rate": 1.92
+     "num": 5623,
+     "den": 288249,
+     "rate": 1.95
     },
     "redlight": {
-     "num": 11387,
-     "den": 48729,
-     "rate": 23.37
+     "num": 12106,
+     "den": 51851,
+     "rate": 23.35
     },
     "reverse": {
-     "num": 1577464,
-     "den": 42952976,
-     "rate": 3.67
+     "num": 1678547,
+     "den": 45643263,
+     "rate": 3.68
     },
     "clothing": {
      "cloth": {
@@ -2335,24 +2335,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 424,
-     "den": 430,
-     "rate": 98.6
+     "num": 449,
+     "den": 455,
+     "rate": 98.68
     },
     "speed": {
-     "num": 1181,
-     "den": 101454,
-     "rate": 1.16
+     "num": 1229,
+     "den": 107216,
+     "rate": 1.15
     },
     "redlight": {
-     "num": 1854,
-     "den": 13315,
-     "rate": 13.92
+     "num": 1955,
+     "den": 14113,
+     "rate": 13.85
     },
     "reverse": {
-     "num": 499179,
-     "den": 13923701,
-     "rate": 3.59
+     "num": 525068,
+     "den": 14701759,
+     "rate": 3.57
     },
     "clothing": {
      "cloth": {
@@ -2532,23 +2532,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1515,
-     "den": 1525,
-     "rate": 99.34
+     "num": 1607,
+     "den": 1617,
+     "rate": 99.38
     },
     "speed": {
-     "num": 12055,
-     "den": 456790,
-     "rate": 2.64
+     "num": 12718,
+     "den": 484083,
+     "rate": 2.63
     },
     "redlight": {
-     "num": 9214,
-     "den": 30538,
-     "rate": 30.17
+     "num": 9794,
+     "den": 32281,
+     "rate": 30.34
     },
     "reverse": {
-     "num": 1337363,
-     "den": 74653472,
+     "num": 1419969,
+     "den": 79134846,
      "rate": 1.79
     },
     "clothing": {
@@ -2729,24 +2729,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 922,
-     "den": 927,
-     "rate": 99.46
+     "num": 980,
+     "den": 985,
+     "rate": 99.49
     },
     "speed": {
-     "num": 9771,
-     "den": 238917,
-     "rate": 4.09
+     "num": 10519,
+     "den": 254282,
+     "rate": 4.14
     },
     "redlight": {
-     "num": 5971,
-     "den": 27319,
-     "rate": 21.86
+     "num": 6386,
+     "den": 29151,
+     "rate": 21.91
     },
     "reverse": {
-     "num": 1540048,
-     "den": 50338937,
-     "rate": 3.06
+     "num": 1650969,
+     "den": 53514793,
+     "rate": 3.09
     },
     "clothing": {
      "cloth": {
@@ -2926,24 +2926,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1405,
-     "den": 1413,
-     "rate": 99.43
+     "num": 1488,
+     "den": 1497,
+     "rate": 99.4
     },
     "speed": {
-     "num": 13429,
-     "den": 337452,
-     "rate": 3.98
+     "num": 14294,
+     "den": 357694,
+     "rate": 4.0
     },
     "redlight": {
-     "num": 1969,
-     "den": 94562,
-     "rate": 2.08
+     "num": 2098,
+     "den": 100293,
+     "rate": 2.09
     },
     "reverse": {
-     "num": 1161309,
-     "den": 96930256,
-     "rate": 1.2
+     "num": 1238494,
+     "den": 102700538,
+     "rate": 1.21
     },
     "clothing": {
      "cloth": {
@@ -3123,24 +3123,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1528,
-     "den": 1546,
-     "rate": 98.84
+     "num": 1624,
+     "den": 1645,
+     "rate": 98.72
     },
     "speed": {
-     "num": 11076,
-     "den": 377331,
-     "rate": 2.94
+     "num": 11893,
+     "den": 401722,
+     "rate": 2.96
     },
     "redlight": {
-     "num": 698,
-     "den": 4168,
-     "rate": 16.75
+     "num": 763,
+     "den": 4451,
+     "rate": 17.14
     },
     "reverse": {
-     "num": 2729131,
-     "den": 72082566,
-     "rate": 3.79
+     "num": 2922378,
+     "den": 76716048,
+     "rate": 3.81
     },
     "clothing": {
      "cloth": {
@@ -3320,24 +3320,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 475,
-     "den": 481,
-     "rate": 98.75
+     "num": 505,
+     "den": 511,
+     "rate": 98.83
     },
     "speed": {
-     "num": 2608,
-     "den": 120817,
-     "rate": 2.16
+     "num": 2801,
+     "den": 127858,
+     "rate": 2.19
     },
     "redlight": {
-     "num": 3668,
-     "den": 13117,
-     "rate": 27.96
+     "num": 3875,
+     "den": 13888,
+     "rate": 27.9
     },
     "reverse": {
-     "num": 701284,
-     "den": 18747592,
-     "rate": 3.74
+     "num": 738954,
+     "den": 19819576,
+     "rate": 3.73
     },
     "clothing": {
      "cloth": {
@@ -3517,24 +3517,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16,
-     "den": 16,
+     "num": 17,
+     "den": 17,
      "rate": 100.0
     },
     "speed": {
-     "num": 151,
-     "den": 5849,
-     "rate": 2.58
+     "num": 157,
+     "den": 6295,
+     "rate": 2.49
     },
     "redlight": {
-     "num": 133,
-     "den": 1274,
-     "rate": 10.44
+     "num": 144,
+     "den": 1370,
+     "rate": 10.51
     },
     "reverse": {
-     "num": 29104,
-     "den": 1229045,
-     "rate": 2.37
+     "num": 31533,
+     "den": 1321739,
+     "rate": 2.39
     },
     "clothing": {
      "cloth": {
@@ -3714,24 +3714,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16,
-     "den": 16,
+     "num": 17,
+     "den": 17,
      "rate": 100.0
     },
     "speed": {
-     "num": 13,
-     "den": 3036,
-     "rate": 0.43
+     "num": 14,
+     "den": 3185,
+     "rate": 0.44
     },
     "redlight": {
      "num": 7,
-     "den": 19,
-     "rate": 36.84
+     "den": 20,
+     "rate": 35.0
     },
     "reverse": {
-     "num": 14581,
-     "den": 280769,
-     "rate": 5.19
+     "num": 15279,
+     "den": 296265,
+     "rate": 5.16
     },
     "clothing": {
      "cloth": {
@@ -3911,24 +3911,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16,
-     "den": 16,
+     "num": 17,
+     "den": 17,
      "rate": 100.0
     },
     "speed": {
      "num": 0,
-     "den": 3579,
+     "den": 3839,
      "rate": 0.0
     },
     "redlight": {
-     "num": 47,
-     "den": 234,
-     "rate": 20.09
+     "num": 52,
+     "den": 256,
+     "rate": 20.31
     },
     "reverse": {
-     "num": 25337,
-     "den": 394121,
-     "rate": 6.43
+     "num": 26968,
+     "den": 424743,
+     "rate": 6.35
     },
     "clothing": {
      "cloth": {
@@ -4108,24 +4108,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16,
-     "den": 16,
+     "num": 17,
+     "den": 17,
      "rate": 100.0
     },
     "speed": {
      "num": 0,
-     "den": 3526,
+     "den": 3754,
      "rate": 0.0
     },
     "redlight": {
-     "num": 22,
-     "den": 298,
-     "rate": 7.38
+     "num": 24,
+     "den": 316,
+     "rate": 7.59
     },
     "reverse": {
-     "num": 7775,
-     "den": 410526,
-     "rate": 1.89
+     "num": 8189,
+     "den": 429488,
+     "rate": 1.91
     },
     "clothing": {
      "cloth": {
@@ -4305,24 +4305,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 15,
-     "den": 15,
+     "num": 16,
+     "den": 16,
      "rate": 100.0
     },
     "speed": {
      "num": 10,
-     "den": 3317,
-     "rate": 0.3
+     "den": 3529,
+     "rate": 0.28
     },
     "redlight": {
-     "num": 91,
-     "den": 644,
-     "rate": 14.13
+     "num": 95,
+     "den": 686,
+     "rate": 13.85
     },
     "reverse": {
-     "num": 15937,
-     "den": 512028,
-     "rate": 3.11
+     "num": 16812,
+     "den": 538304,
+     "rate": 3.12
     },
     "clothing": {
      "cloth": {
@@ -4502,24 +4502,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 15,
-     "den": 15,
+     "num": 16,
+     "den": 16,
      "rate": 100.0
     },
     "speed": {
-     "num": 106,
-     "den": 3839,
-     "rate": 2.76
+     "num": 109,
+     "den": 4121,
+     "rate": 2.64
     },
     "redlight": {
-     "num": 65,
-     "den": 258,
-     "rate": 25.19
+     "num": 71,
+     "den": 283,
+     "rate": 25.09
     },
     "reverse": {
-     "num": 7098,
-     "den": 614110,
-     "rate": 1.16
+     "num": 8597,
+     "den": 659609,
+     "rate": 1.3
     },
     "clothing": {
      "cloth": {
@@ -4699,23 +4699,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16,
-     "den": 16,
+     "num": 17,
+     "den": 17,
      "rate": 100.0
     },
     "speed": {
-     "num": 24,
-     "den": 3259,
+     "num": 26,
+     "den": 3501,
      "rate": 0.74
     },
     "redlight": {
      "num": 2,
-     "den": 981,
-     "rate": 0.2
+     "den": 1062,
+     "rate": 0.19
     },
     "reverse": {
-     "num": 12123,
-     "den": 917035,
+     "num": 12921,
+     "den": 982518,
      "rate": 1.32
     },
     "clothing": {
@@ -4896,24 +4896,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 26,
-     "den": 26,
+     "num": 29,
+     "den": 29,
      "rate": 100.0
     },
     "speed": {
-     "num": 253,
-     "den": 7338,
+     "num": 276,
+     "den": 8011,
      "rate": 3.45
     },
     "redlight": {
-     "num": 179,
-     "den": 794,
-     "rate": 22.54
+     "num": 205,
+     "den": 869,
+     "rate": 23.59
     },
     "reverse": {
-     "num": 38301,
-     "den": 1221826,
-     "rate": 3.13
+     "num": 41616,
+     "den": 1325590,
+     "rate": 3.14
     },
     "clothing": {
      "cloth": {
@@ -5093,24 +5093,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 15,
-     "den": 15,
+     "num": 16,
+     "den": 16,
      "rate": 100.0
     },
     "speed": {
-     "num": 92,
-     "den": 3533,
-     "rate": 2.6
+     "num": 94,
+     "den": 3740,
+     "rate": 2.51
     },
     "redlight": {
-     "num": 77,
-     "den": 373,
-     "rate": 20.64
+     "num": 82,
+     "den": 391,
+     "rate": 20.97
     },
     "reverse": {
-     "num": 22982,
-     "den": 691519,
-     "rate": 3.32
+     "num": 25282,
+     "den": 728070,
+     "rate": 3.47
     },
     "clothing": {
      "cloth": {
@@ -5290,35 +5290,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 5252,
-     "den": 5293,
-     "rate": 99.23
+     "num": 5588,
+     "den": 5633,
+     "rate": 99.2
     },
     "speed": {
-     "num": 31332,
-     "den": 1184454,
-     "rate": 2.65
+     "num": 34217,
+     "den": 1265919,
+     "rate": 2.7
     },
     "redlight": {
-     "num": 12590,
-     "den": 69443,
-     "rate": 18.13
+     "num": 13515,
+     "den": 74103,
+     "rate": 18.24
     },
     "reverse": {
-     "num": 7183241,
-     "den": 288059877,
+     "num": 7677245,
+     "den": 308201772,
      "rate": 2.49
     },
     "clothing": {
      "cloth": {
-      "num": 4415,
-      "den": 4521,
-      "rate": 97.66
+      "num": 4770,
+      "den": 4885,
+      "rate": 97.65
      },
      "vis": {
-      "num": 170510.8595489494,
-      "den": 174762,
-      "rate": 97.57
+      "num": 184824.52879357248,
+      "den": 189320,
+      "rate": 97.63
      }
     },
     "high_speed": {
@@ -5487,35 +5487,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 5252,
-     "den": 5293,
-     "rate": 99.23
+     "num": 5588,
+     "den": 5633,
+     "rate": 99.2
     },
     "speed": {
-     "num": 31332,
-     "den": 1184454,
-     "rate": 2.65
+     "num": 34217,
+     "den": 1265919,
+     "rate": 2.7
     },
     "redlight": {
-     "num": 12590,
-     "den": 69443,
-     "rate": 18.13
+     "num": 13515,
+     "den": 74103,
+     "rate": 18.24
     },
     "reverse": {
-     "num": 7183241,
-     "den": 288059877,
+     "num": 7677245,
+     "den": 308201772,
      "rate": 2.49
     },
     "clothing": {
      "cloth": {
-      "num": 4415,
-      "den": 4521,
-      "rate": 97.66
+      "num": 4770,
+      "den": 4885,
+      "rate": 97.65
      },
      "vis": {
-      "num": 170510.8595489494,
-      "den": 174762,
-      "rate": 97.57
+      "num": 184824.52879357248,
+      "den": 189320,
+      "rate": 97.63
      }
     },
     "high_speed": {
@@ -5684,34 +5684,34 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 545,
-     "den": 551,
-     "rate": 98.91
+     "num": 581,
+     "den": 587,
+     "rate": 98.98
     },
     "speed": {
-     "num": 1189,
-     "den": 84610,
-     "rate": 1.41
+     "num": 1344,
+     "den": 90452,
+     "rate": 1.49
     },
     "redlight": {
-     "num": 1459,
-     "den": 16341,
-     "rate": 8.93
+     "num": 1545,
+     "den": 17395,
+     "rate": 8.88
     },
     "reverse": {
-     "num": 120501,
-     "den": 9616780,
-     "rate": 1.25
+     "num": 130017,
+     "den": 10304553,
+     "rate": 1.26
     },
     "clothing": {
      "cloth": {
-      "num": 447,
-      "den": 447,
+      "num": 483,
+      "den": 483,
       "rate": 100.0
      },
      "vis": {
-      "num": 16035.739667271839,
-      "den": 16437,
+      "num": 17250.047496336476,
+      "den": 17682,
       "rate": 97.56
      }
     },
@@ -5881,35 +5881,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1156,
-     "den": 1167,
-     "rate": 99.06
+     "num": 1230,
+     "den": 1243,
+     "rate": 98.95
     },
     "speed": {
-     "num": 6985,
-     "den": 301942,
-     "rate": 2.31
+     "num": 7558,
+     "den": 322605,
+     "rate": 2.34
     },
     "redlight": {
-     "num": 2511,
-     "den": 13226,
-     "rate": 18.99
+     "num": 2674,
+     "den": 14115,
+     "rate": 18.94
     },
     "reverse": {
-     "num": 2312123,
-     "den": 77581552,
+     "num": 2470969,
+     "den": 82980928,
      "rate": 2.98
     },
     "clothing": {
      "cloth": {
-      "num": 951,
-      "den": 995,
-      "rate": 95.58
+      "num": 1029,
+      "den": 1077,
+      "rate": 95.54
      },
      "vis": {
-      "num": 36610.22558996326,
-      "den": 37500,
-      "rate": 97.63
+      "num": 39671.28740578761,
+      "den": 40597,
+      "rate": 97.72
      }
     },
     "high_speed": {
@@ -6040,35 +6040,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1179,
-     "den": 1195,
+     "num": 1252,
+     "den": 1269,
      "rate": 98.66
     },
     "speed": {
-     "num": 7771,
-     "den": 291969,
-     "rate": 2.66
+     "num": 8504,
+     "den": 312253,
+     "rate": 2.72
     },
     "redlight": {
-     "num": 2202,
-     "den": 12229,
-     "rate": 18.01
+     "num": 2393,
+     "den": 13136,
+     "rate": 18.22
     },
     "reverse": {
-     "num": 2446598,
-     "den": 82675978,
+     "num": 2627114,
+     "den": 88612358,
      "rate": 2.96
     },
     "clothing": {
      "cloth": {
-      "num": 1030,
-      "den": 1061,
-      "rate": 97.08
+      "num": 1111,
+      "den": 1145,
+      "rate": 97.03
      },
      "vis": {
-      "num": 37577.035258342665,
-      "den": 38432,
-      "rate": 97.78
+      "num": 40581.73245309236,
+      "den": 41468,
+      "rate": 97.86
      }
     },
     "high_speed": {
@@ -6237,35 +6237,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 167,
-     "den": 167,
+     "num": 177,
+     "den": 177,
      "rate": 100.0
     },
     "speed": {
-     "num": 232,
-     "den": 21238,
-     "rate": 1.09
+     "num": 248,
+     "den": 22613,
+     "rate": 1.1
     },
     "redlight": {
-     "num": 376,
-     "den": 1672,
-     "rate": 22.49
+     "num": 406,
+     "den": 1778,
+     "rate": 22.83
     },
     "reverse": {
-     "num": 159260,
-     "den": 6140011,
-     "rate": 2.59
+     "num": 170632,
+     "den": 6535800,
+     "rate": 2.61
     },
     "clothing": {
      "cloth": {
-      "num": 142,
-      "den": 142,
+      "num": 153,
+      "den": 153,
       "rate": 100.0
      },
      "vis": {
-      "num": 4801.164806570989,
-      "den": 4831,
-      "rate": 99.38
+      "num": 5209.753695459877,
+      "den": 5244,
+      "rate": 99.35
      }
     },
     "high_speed": {
@@ -6396,35 +6396,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2189,
-     "den": 2197,
-     "rate": 99.64
+     "num": 2331,
+     "den": 2340,
+     "rate": 99.62
     },
     "speed": {
-     "num": 15151,
-     "den": 482515,
-     "rate": 3.14
+     "num": 16559,
+     "den": 515636,
+     "rate": 3.21
     },
     "redlight": {
-     "num": 5975,
-     "den": 25814,
-     "rate": 23.15
+     "num": 6423,
+     "den": 27501,
+     "rate": 23.36
     },
     "reverse": {
-     "num": 2129738,
-     "den": 111658331,
-     "rate": 1.91
+     "num": 2262728,
+     "den": 119348010,
+     "rate": 1.9
     },
     "clothing": {
      "cloth": {
-      "num": 1832,
-      "den": 1863,
-      "rate": 98.34
+      "num": 1980,
+      "den": 2013,
+      "rate": 98.36
      },
      "vis": {
-      "num": 75173.69422680062,
-      "den": 77249,
-      "rate": 97.31
+      "num": 81768.70774289597,
+      "den": 83986,
+      "rate": 97.36
      }
     },
     "high_speed": {
@@ -6555,34 +6555,34 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16,
-     "den": 16,
+     "num": 17,
+     "den": 17,
      "rate": 100.0
     },
     "speed": {
      "num": 4,
-     "den": 2180,
-     "rate": 0.18
+     "den": 2360,
+     "rate": 0.17
     },
     "redlight": {
-     "num": 67,
-     "den": 161,
-     "rate": 41.61
+     "num": 74,
+     "den": 178,
+     "rate": 41.57
     },
     "reverse": {
-     "num": 15021,
-     "den": 387225,
-     "rate": 3.88
+     "num": 15785,
+     "den": 420123,
+     "rate": 3.76
     },
     "clothing": {
      "cloth": {
-      "num": 13,
-      "den": 13,
+      "num": 14,
+      "den": 14,
       "rate": 100.0
      },
      "vis": {
-      "num": 313,
-      "den": 313,
+      "num": 343,
+      "den": 343,
       "rate": 100.0
      }
     },
@@ -6752,24 +6752,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3461,
-     "den": 3508,
-     "rate": 98.66
+     "num": 3678,
+     "den": 3727,
+     "rate": 98.69
     },
     "speed": {
-     "num": 9052,
-     "den": 435724,
+     "num": 9655,
+     "den": 464020,
      "rate": 2.08
     },
     "redlight": {
-     "num": 22118,
-     "den": 97151,
-     "rate": 22.77
+     "num": 23559,
+     "den": 103725,
+     "rate": 22.71
     },
     "reverse": {
-     "num": 3545503,
-     "den": 155250895,
-     "rate": 2.28
+     "num": 3779092,
+     "den": 165308735,
+     "rate": 2.29
     },
     "clothing": {
      "cloth": {
@@ -6949,24 +6949,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3461,
-     "den": 3508,
-     "rate": 98.66
+     "num": 3678,
+     "den": 3727,
+     "rate": 98.69
     },
     "speed": {
-     "num": 9052,
-     "den": 435724,
+     "num": 9655,
+     "den": 464020,
      "rate": 2.08
     },
     "redlight": {
-     "num": 22118,
-     "den": 97151,
-     "rate": 22.77
+     "num": 23559,
+     "den": 103725,
+     "rate": 22.71
     },
     "reverse": {
-     "num": 3545503,
-     "den": 155250895,
-     "rate": 2.28
+     "num": 3779092,
+     "den": 165308735,
+     "rate": 2.29
     },
     "clothing": {
      "cloth": {
@@ -7146,24 +7146,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 865,
-     "den": 880,
-     "rate": 98.3
+     "num": 920,
+     "den": 935,
+     "rate": 98.4
     },
     "speed": {
-     "num": 1697,
-     "den": 79965,
-     "rate": 2.12
+     "num": 1787,
+     "den": 85191,
+     "rate": 2.1
     },
     "redlight": {
-     "num": 6014,
-     "den": 23402,
-     "rate": 25.7
+     "num": 6410,
+     "den": 24989,
+     "rate": 25.65
     },
     "reverse": {
-     "num": 841635,
-     "den": 40942559,
-     "rate": 2.06
+     "num": 903644,
+     "den": 43596187,
+     "rate": 2.07
     },
     "clothing": {
      "cloth": {
@@ -7343,23 +7343,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1023,
-     "den": 1034,
-     "rate": 98.94
+     "num": 1084,
+     "den": 1096,
+     "rate": 98.91
     },
     "speed": {
-     "num": 4464,
-     "den": 233052,
+     "num": 4764,
+     "den": 248138,
      "rate": 1.92
     },
     "redlight": {
-     "num": 8332,
-     "den": 36918,
-     "rate": 22.57
+     "num": 8857,
+     "den": 39416,
+     "rate": 22.47
     },
     "reverse": {
-     "num": 1280151,
-     "den": 52418965,
+     "num": 1361930,
+     "den": 55894849,
      "rate": 2.44
     },
     "clothing": {
@@ -7540,23 +7540,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 964,
-     "den": 977,
-     "rate": 98.67
+     "num": 1027,
+     "den": 1041,
+     "rate": 98.66
     },
     "speed": {
-     "num": 1579,
-     "den": 51487,
-     "rate": 3.07
+     "num": 1700,
+     "den": 54943,
+     "rate": 3.09
     },
     "redlight": {
-     "num": 4742,
-     "den": 24272,
-     "rate": 19.54
+     "num": 5028,
+     "den": 25912,
+     "rate": 19.4
     },
     "reverse": {
-     "num": 598618,
-     "den": 37851795,
+     "num": 638154,
+     "den": 40320907,
      "rate": 1.58
     },
     "clothing": {
@@ -7737,23 +7737,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 609,
-     "den": 617,
-     "rate": 98.7
+     "num": 647,
+     "den": 655,
+     "rate": 98.78
     },
     "speed": {
-     "num": 1312,
-     "den": 71220,
-     "rate": 1.84
+     "num": 1404,
+     "den": 75748,
+     "rate": 1.85
     },
     "redlight": {
-     "num": 3030,
-     "den": 12559,
-     "rate": 24.13
+     "num": 3264,
+     "den": 13408,
+     "rate": 24.34
     },
     "reverse": {
-     "num": 825099,
-     "den": 24037576,
+     "num": 875364,
+     "den": 25496792,
      "rate": 3.43
     },
     "clothing": {
@@ -7934,34 +7934,34 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 26410,
-     "den": 26738,
-     "rate": 98.77
+     "num": 28056,
+     "den": 28402,
+     "rate": 98.78
     },
     "speed": {
-     "num": 74648,
-     "den": 4123073,
-     "rate": 1.81
+     "num": 81046,
+     "den": 4393305,
+     "rate": 1.84
     },
     "redlight": {
-     "num": 111264,
-     "den": 908672,
-     "rate": 12.24
+     "num": 118985,
+     "den": 967211,
+     "rate": 12.3
     },
     "reverse": {
-     "num": 29253747,
-     "den": 1110171583,
+     "num": 31178642,
+     "den": 1183034888,
      "rate": 2.64
     },
     "clothing": {
      "cloth": {
-      "num": 15427,
-      "den": 15784,
+      "num": 15523,
+      "den": 15882,
       "rate": 97.74
      },
      "vis": {
-      "num": 470467.5643178741,
-      "den": 490502,
+      "num": 474087.68313697237,
+      "den": 494251,
       "rate": 95.92
      }
     },
@@ -8131,35 +8131,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1590,
-     "den": 1601,
-     "rate": 99.31
+     "num": 1686,
+     "den": 1697,
+     "rate": 99.35
     },
     "speed": {
-     "num": 2431,
-     "den": 195364,
+     "num": 2562,
+     "den": 207328,
      "rate": 1.24
     },
     "redlight": {
-     "num": 6488,
-     "den": 49391,
-     "rate": 13.14
+     "num": 6830,
+     "den": 52385,
+     "rate": 13.04
     },
     "reverse": {
-     "num": 1837694,
-     "den": 82193624,
-     "rate": 2.24
+     "num": 1944950,
+     "den": 87214968,
+     "rate": 2.23
     },
     "clothing": {
      "cloth": {
-      "num": 1434,
-      "den": 1453,
-      "rate": 98.69
+      "num": 1530,
+      "den": 1551,
+      "rate": 98.65
      },
      "vis": {
-      "num": 50283.68436456865,
-      "den": 51552,
-      "rate": 97.54
+      "num": 53903.80318366693,
+      "den": 55301,
+      "rate": 97.47
      }
     },
     "high_speed": {
@@ -8328,35 +8328,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1590,
-     "den": 1601,
-     "rate": 99.31
+     "num": 1686,
+     "den": 1697,
+     "rate": 99.35
     },
     "speed": {
-     "num": 2431,
-     "den": 195364,
+     "num": 2562,
+     "den": 207328,
      "rate": 1.24
     },
     "redlight": {
-     "num": 6488,
-     "den": 49391,
-     "rate": 13.14
+     "num": 6830,
+     "den": 52385,
+     "rate": 13.04
     },
     "reverse": {
-     "num": 1837694,
-     "den": 82193624,
-     "rate": 2.24
+     "num": 1944950,
+     "den": 87214968,
+     "rate": 2.23
     },
     "clothing": {
      "cloth": {
-      "num": 1434,
-      "den": 1453,
-      "rate": 98.69
+      "num": 1530,
+      "den": 1551,
+      "rate": 98.65
      },
      "vis": {
-      "num": 50283.68436456865,
-      "den": 51552,
-      "rate": 97.54
+      "num": 53903.80318366693,
+      "den": 55301,
+      "rate": 97.47
      }
     },
     "high_speed": {
@@ -8525,23 +8525,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 24271,
-     "den": 24580,
-     "rate": 98.74
+     "num": 25786,
+     "den": 26113,
+     "rate": 98.75
     },
     "speed": {
-     "num": 71221,
-     "den": 3881137,
-     "rate": 1.84
+     "num": 77424,
+     "den": 4136384,
+     "rate": 1.87
     },
     "redlight": {
-     "num": 103838,
-     "den": 853249,
-     "rate": 12.17
+     "num": 111127,
+     "den": 908354,
+     "rate": 12.23
     },
     "reverse": {
-     "num": 26722995,
-     "den": 1000908009,
+     "num": 28496226,
+     "den": 1067002894,
      "rate": 2.67
     },
     "clothing": {
@@ -8722,23 +8722,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2069,
-     "den": 2091,
-     "rate": 98.95
+     "num": 2194,
+     "den": 2216,
+     "rate": 99.01
     },
     "speed": {
-     "num": 5725,
-     "den": 304465,
-     "rate": 1.88
+     "num": 6207,
+     "den": 324105,
+     "rate": 1.92
     },
     "redlight": {
-     "num": 8162,
-     "den": 56187,
-     "rate": 14.53
+     "num": 8754,
+     "den": 59789,
+     "rate": 14.64
     },
     "reverse": {
-     "num": 2530368,
-     "den": 96707471,
+     "num": 2699896,
+     "den": 102902535,
      "rate": 2.62
     },
     "clothing": {
@@ -8919,24 +8919,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1428,
-     "den": 1441,
-     "rate": 99.1
+     "num": 1518,
+     "den": 1532,
+     "rate": 99.09
     },
     "speed": {
-     "num": 3842,
-     "den": 194676,
-     "rate": 1.97
+     "num": 4201,
+     "den": 207663,
+     "rate": 2.02
     },
     "redlight": {
-     "num": 4651,
-     "den": 38473,
-     "rate": 12.09
+     "num": 4996,
+     "den": 41028,
+     "rate": 12.18
     },
     "reverse": {
-     "num": 1333464,
-     "den": 58392027,
-     "rate": 2.28
+     "num": 1429702,
+     "den": 62392995,
+     "rate": 2.29
     },
     "clothing": {
      "cloth": {
@@ -9116,24 +9116,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1292,
-     "den": 1303,
-     "rate": 99.16
+     "num": 1371,
+     "den": 1383,
+     "rate": 99.13
     },
     "speed": {
-     "num": 3905,
-     "den": 194557,
-     "rate": 2.01
+     "num": 4351,
+     "den": 206565,
+     "rate": 2.11
     },
     "redlight": {
-     "num": 4663,
-     "den": 35833,
-     "rate": 13.01
+     "num": 4962,
+     "den": 38034,
+     "rate": 13.05
     },
     "reverse": {
-     "num": 1239626,
-     "den": 47101833,
-     "rate": 2.63
+     "num": 1325224,
+     "den": 49999807,
+     "rate": 2.65
     },
     "clothing": {
      "cloth": {
@@ -9313,23 +9313,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2027,
-     "den": 2059,
-     "rate": 98.45
+     "num": 2148,
+     "den": 2183,
+     "rate": 98.4
     },
     "speed": {
-     "num": 6052,
-     "den": 304361,
-     "rate": 1.99
+     "num": 6527,
+     "den": 324790,
+     "rate": 2.01
     },
     "redlight": {
-     "num": 10440,
-     "den": 67427,
-     "rate": 15.48
+     "num": 11220,
+     "den": 72066,
+     "rate": 15.57
     },
     "reverse": {
-     "num": 1840806,
-     "den": 72962321,
+     "num": 1959852,
+     "den": 77910416,
      "rate": 2.52
     },
     "clothing": {
@@ -9510,23 +9510,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1315,
-     "den": 1343,
-     "rate": 97.92
+     "num": 1399,
+     "den": 1429,
+     "rate": 97.9
     },
     "speed": {
-     "num": 5392,
-     "den": 246035,
+     "num": 5732,
+     "den": 261778,
      "rate": 2.19
     },
     "redlight": {
-     "num": 5962,
-     "den": 59337,
-     "rate": 10.05
+     "num": 6355,
+     "den": 62895,
+     "rate": 10.1
     },
     "reverse": {
-     "num": 1622041,
-     "den": 60470919,
+     "num": 1723604,
+     "den": 64339126,
      "rate": 2.68
     },
     "clothing": {
@@ -9707,23 +9707,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2920,
-     "den": 2957,
-     "rate": 98.75
+     "num": 3108,
+     "den": 3147,
+     "rate": 98.76
     },
     "speed": {
-     "num": 7681,
-     "den": 419136,
-     "rate": 1.83
+     "num": 8492,
+     "den": 448467,
+     "rate": 1.89
     },
     "redlight": {
-     "num": 9569,
-     "den": 97728,
-     "rate": 9.79
+     "num": 10416,
+     "den": 104389,
+     "rate": 9.98
     },
     "reverse": {
-     "num": 3263972,
-     "den": 121399214,
+     "num": 3497840,
+     "den": 129896046,
      "rate": 2.69
     },
     "clothing": {
@@ -9904,24 +9904,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1759,
-     "den": 1784,
-     "rate": 98.6
+     "num": 1868,
+     "den": 1895,
+     "rate": 98.58
     },
     "speed": {
-     "num": 6324,
-     "den": 347218,
-     "rate": 1.82
+     "num": 6840,
+     "den": 368718,
+     "rate": 1.86
     },
     "redlight": {
-     "num": 10709,
-     "den": 92961,
+     "num": 11319,
+     "den": 98262,
      "rate": 11.52
     },
     "reverse": {
-     "num": 1805396,
-     "den": 73605129,
-     "rate": 2.45
+     "num": 1926540,
+     "den": 78128695,
+     "rate": 2.47
     },
     "clothing": {
      "cloth": {
@@ -10101,24 +10101,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1083,
-     "den": 1107,
-     "rate": 97.83
+     "num": 1150,
+     "den": 1175,
+     "rate": 97.87
     },
     "speed": {
-     "num": 3721,
-     "den": 187979,
-     "rate": 1.98
+     "num": 4058,
+     "den": 200460,
+     "rate": 2.02
     },
     "redlight": {
-     "num": 3153,
-     "den": 46395,
-     "rate": 6.8
+     "num": 3355,
+     "den": 49429,
+     "rate": 6.79
     },
     "reverse": {
-     "num": 1727339,
-     "den": 59098251,
-     "rate": 2.92
+     "num": 1837531,
+     "den": 63149152,
+     "rate": 2.91
     },
     "clothing": {
      "cloth": {
@@ -10298,24 +10298,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 924,
-     "den": 931,
-     "rate": 99.25
+     "num": 983,
+     "den": 990,
+     "rate": 99.29
     },
     "speed": {
-     "num": 3188,
-     "den": 160956,
-     "rate": 1.98
+     "num": 3492,
+     "den": 171885,
+     "rate": 2.03
     },
     "redlight": {
-     "num": 3142,
-     "den": 32439,
-     "rate": 9.69
+     "num": 3343,
+     "den": 34607,
+     "rate": 9.66
     },
     "reverse": {
-     "num": 1005600,
-     "den": 37511003,
-     "rate": 2.68
+     "num": 1067535,
+     "den": 39954001,
+     "rate": 2.67
     },
     "clothing": {
      "cloth": {
@@ -10692,24 +10692,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 165,
-     "den": 167,
-     "rate": 98.8
+     "num": 175,
+     "den": 177,
+     "rate": 98.87
     },
     "speed": {
-     "num": 279,
-     "den": 28251,
+     "num": 294,
+     "den": 29836,
      "rate": 0.99
     },
     "redlight": {
-     "num": 654,
-     "den": 3920,
-     "rate": 16.68
+     "num": 699,
+     "den": 4119,
+     "rate": 16.97
     },
     "reverse": {
-     "num": 245664,
-     "den": 5921035,
-     "rate": 4.15
+     "num": 259267,
+     "den": 6214657,
+     "rate": 4.17
     },
     "clothing": {
      "cloth": {
@@ -10889,23 +10889,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2644,
-     "den": 2662,
-     "rate": 99.32
+     "num": 2807,
+     "den": 2827,
+     "rate": 99.29
     },
     "speed": {
-     "num": 8087,
-     "den": 442295,
-     "rate": 1.83
+     "num": 8694,
+     "den": 471563,
+     "rate": 1.84
     },
     "redlight": {
-     "num": 12199,
-     "den": 91959,
-     "rate": 13.27
+     "num": 13094,
+     "den": 98301,
+     "rate": 13.32
     },
     "reverse": {
-     "num": 3124978,
-     "den": 118684410,
+     "num": 3329328,
+     "den": 126642396,
      "rate": 2.63
     },
     "clothing": {
@@ -11086,24 +11086,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2876,
-     "den": 2909,
-     "rate": 98.87
+     "num": 3062,
+     "den": 3096,
+     "rate": 98.9
     },
     "speed": {
-     "num": 5266,
-     "den": 403202,
-     "rate": 1.31
+     "num": 5755,
+     "den": 430611,
+     "rate": 1.34
     },
     "redlight": {
-     "num": 11669,
-     "den": 79025,
+     "num": 12428,
+     "den": 84116,
      "rate": 14.77
     },
     "reverse": {
-     "num": 2862767,
-     "den": 95811564,
-     "rate": 2.99
+     "num": 3058795,
+     "den": 102120170,
+     "rate": 3.0
     },
     "clothing": {
      "cloth": {
@@ -11283,24 +11283,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1985,
-     "den": 2002,
-     "rate": 99.15
+     "num": 2116,
+     "den": 2135,
+     "rate": 99.11
     },
     "speed": {
-     "num": 6204,
-     "den": 334272,
-     "rate": 1.86
+     "num": 6767,
+     "den": 357296,
+     "rate": 1.89
     },
     "redlight": {
-     "num": 11343,
-     "den": 75875,
-     "rate": 14.95
+     "num": 12157,
+     "den": 80989,
+     "rate": 15.01
     },
     "reverse": {
-     "num": 2176138,
-     "den": 77922998,
-     "rate": 2.79
+     "num": 2319279,
+     "den": 83366006,
+     "rate": 2.78
     },
     "clothing": {
      "cloth": {
@@ -11480,24 +11480,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1637,
-     "den": 1672,
-     "rate": 97.91
+     "num": 1735,
+     "den": 1771,
+     "rate": 97.97
     },
     "speed": {
-     "num": 5174,
-     "den": 290472,
-     "rate": 1.78
+     "num": 5626,
+     "den": 308725,
+     "rate": 1.82
     },
     "redlight": {
-     "num": 6586,
-     "den": 70338,
-     "rate": 9.36
+     "num": 7025,
+     "den": 74703,
+     "rate": 9.4
     },
     "reverse": {
-     "num": 1747366,
-     "den": 68906909,
-     "rate": 2.54
+     "num": 1857954,
+     "den": 73303745,
+     "rate": 2.53
     },
     "clothing": {
      "cloth": {
@@ -11677,24 +11677,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 147,
-     "den": 151,
-     "rate": 97.35
+     "num": 152,
+     "den": 156,
+     "rate": 97.44
     },
     "speed": {
-     "num": 345,
-     "den": 21484,
-     "rate": 1.61
+     "num": 352,
+     "den": 22144,
+     "rate": 1.59
     },
     "redlight": {
-     "num": 930,
-     "den": 5092,
-     "rate": 18.26
+     "num": 998,
+     "den": 5367,
+     "rate": 18.6
     },
     "reverse": {
-     "num": 191258,
-     "den": 5879362,
-     "rate": 3.25
+     "num": 197667,
+     "den": 6149584,
+     "rate": 3.21
     },
     "clothing": {
      "cloth": {
@@ -11874,23 +11874,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 549,
-     "den": 557,
-     "rate": 98.56
+     "num": 584,
+     "den": 592,
+     "rate": 98.65
     },
     "speed": {
-     "num": 996,
-     "den": 46572,
+     "num": 1060,
+     "den": 49593,
      "rate": 2.14
     },
     "redlight": {
-     "num": 938,
-     "den": 6032,
-     "rate": 15.55
+     "num": 1028,
+     "den": 6472,
+     "rate": 15.88
     },
     "reverse": {
-     "num": 693058,
-     "den": 27069950,
+     "num": 737466,
+     "den": 28817026,
      "rate": 2.56
     },
     "clothing": {
@@ -12071,23 +12071,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 549,
-     "den": 557,
-     "rate": 98.56
+     "num": 584,
+     "den": 592,
+     "rate": 98.65
     },
     "speed": {
-     "num": 996,
-     "den": 46572,
+     "num": 1060,
+     "den": 49593,
      "rate": 2.14
     },
     "redlight": {
-     "num": 938,
-     "den": 6032,
-     "rate": 15.55
+     "num": 1028,
+     "den": 6472,
+     "rate": 15.88
     },
     "reverse": {
-     "num": 693058,
-     "den": 27069950,
+     "num": 737466,
+     "den": 28817026,
      "rate": 2.56
     },
     "clothing": {
@@ -12268,24 +12268,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 23365,
-     "den": 23731,
-     "rate": 98.46
+     "num": 24795,
+     "den": 25177,
+     "rate": 98.48
     },
     "speed": {
-     "num": 89848,
-     "den": 3853550,
-     "rate": 2.33
+     "num": 96430,
+     "den": 4088163,
+     "rate": 2.36
     },
     "redlight": {
-     "num": 104574,
-     "den": 568963,
-     "rate": 18.38
+     "num": 110878,
+     "den": 602887,
+     "rate": 18.39
     },
     "reverse": {
-     "num": 28530617,
-     "den": 1006873217,
-     "rate": 2.83
+     "num": 30373205,
+     "den": 1068778338,
+     "rate": 2.84
     },
     "clothing": {
      "cloth": {
@@ -12465,24 +12465,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 7858,
-     "den": 7996,
-     "rate": 98.27
+     "num": 8329,
+     "den": 8472,
+     "rate": 98.31
     },
     "speed": {
-     "num": 36619,
-     "den": 1459237,
-     "rate": 2.51
+     "num": 39613,
+     "den": 1548772,
+     "rate": 2.56
     },
     "redlight": {
-     "num": 26132,
-     "den": 137773,
-     "rate": 18.97
+     "num": 27767,
+     "den": 146122,
+     "rate": 19.0
     },
     "reverse": {
-     "num": 11141254,
-     "den": 366043776,
-     "rate": 3.04
+     "num": 11859978,
+     "den": 388693989,
+     "rate": 3.05
     },
     "clothing": {
      "cloth": {
@@ -12662,24 +12662,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1389,
-     "den": 1407,
-     "rate": 98.72
+     "num": 1469,
+     "den": 1487,
+     "rate": 98.79
     },
     "speed": {
-     "num": 5927,
-     "den": 272617,
-     "rate": 2.17
+     "num": 6377,
+     "den": 288521,
+     "rate": 2.21
     },
     "redlight": {
-     "num": 6752,
-     "den": 33309,
-     "rate": 20.27
+     "num": 7110,
+     "den": 35233,
+     "rate": 20.18
     },
     "reverse": {
-     "num": 1715214,
-     "den": 59190645,
-     "rate": 2.9
+     "num": 1808277,
+     "den": 62663670,
+     "rate": 2.89
     },
     "clothing": {
      "cloth": {
@@ -12859,24 +12859,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 665,
-     "den": 678,
-     "rate": 98.08
+     "num": 702,
+     "den": 715,
+     "rate": 98.18
     },
     "speed": {
-     "num": 4146,
-     "den": 140711,
-     "rate": 2.95
+     "num": 4409,
+     "den": 148749,
+     "rate": 2.96
     },
     "redlight": {
-     "num": 2184,
-     "den": 10583,
-     "rate": 20.64
+     "num": 2329,
+     "den": 11188,
+     "rate": 20.82
     },
     "reverse": {
-     "num": 723085,
-     "den": 29614582,
-     "rate": 2.44
+     "num": 770200,
+     "den": 31347030,
+     "rate": 2.46
     },
     "clothing": {
      "cloth": {
@@ -13056,24 +13056,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 528,
-     "den": 550,
-     "rate": 96.0
+     "num": 561,
+     "den": 583,
+     "rate": 96.23
     },
     "speed": {
-     "num": 1931,
-     "den": 83614,
-     "rate": 2.31
+     "num": 2085,
+     "den": 88574,
+     "rate": 2.35
     },
     "redlight": {
-     "num": 1021,
-     "den": 6627,
-     "rate": 15.41
+     "num": 1086,
+     "den": 7008,
+     "rate": 15.5
     },
     "reverse": {
-     "num": 881087,
-     "den": 21079718,
-     "rate": 4.18
+     "num": 939064,
+     "den": 22334808,
+     "rate": 4.2
     },
     "clothing": {
      "cloth": {
@@ -13253,24 +13253,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 654,
-     "den": 669,
-     "rate": 97.76
+     "num": 694,
+     "den": 709,
+     "rate": 97.88
     },
     "speed": {
-     "num": 5066,
-     "den": 151617,
-     "rate": 3.34
+     "num": 5542,
+     "den": 160927,
+     "rate": 3.44
     },
     "redlight": {
-     "num": 1690,
-     "den": 10656,
-     "rate": 15.86
+     "num": 1789,
+     "den": 11316,
+     "rate": 15.81
     },
     "reverse": {
-     "num": 946059,
-     "den": 34105378,
-     "rate": 2.77
+     "num": 1006142,
+     "den": 36217952,
+     "rate": 2.78
     },
     "clothing": {
      "cloth": {
@@ -13450,24 +13450,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 884,
-     "den": 896,
-     "rate": 98.66
+     "num": 938,
+     "den": 951,
+     "rate": 98.63
     },
     "speed": {
-     "num": 3143,
-     "den": 135201,
-     "rate": 2.32
+     "num": 3398,
+     "den": 144418,
+     "rate": 2.35
     },
     "redlight": {
-     "num": 1813,
-     "den": 9951,
+     "num": 1926,
+     "den": 10568,
      "rate": 18.22
     },
     "reverse": {
-     "num": 1538710,
-     "den": 43319127,
-     "rate": 3.55
+     "num": 1631038,
+     "den": 46224211,
+     "rate": 3.53
     },
     "clothing": {
      "cloth": {
@@ -13647,24 +13647,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 711,
-     "den": 722,
-     "rate": 98.48
+     "num": 753,
+     "den": 765,
+     "rate": 98.43
     },
     "speed": {
-     "num": 2722,
-     "den": 99446,
-     "rate": 2.74
+     "num": 2971,
+     "den": 105564,
+     "rate": 2.81
     },
     "redlight": {
-     "num": 1445,
-     "den": 6994,
-     "rate": 20.66
+     "num": 1531,
+     "den": 7420,
+     "rate": 20.63
     },
     "reverse": {
-     "num": 1256705,
-     "den": 36167472,
-     "rate": 3.47
+     "num": 1336220,
+     "den": 38434784,
+     "rate": 3.48
     },
     "clothing": {
      "cloth": {
@@ -13844,23 +13844,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1159,
-     "den": 1177,
-     "rate": 98.47
+     "num": 1233,
+     "den": 1251,
+     "rate": 98.56
     },
     "speed": {
-     "num": 4603,
-     "den": 217584,
-     "rate": 2.12
+     "num": 4990,
+     "den": 231245,
+     "rate": 2.16
     },
     "redlight": {
-     "num": 5185,
-     "den": 27929,
-     "rate": 18.56
+     "num": 5535,
+     "den": 29688,
+     "rate": 18.64
     },
     "reverse": {
-     "num": 1270863,
-     "den": 48177353,
+     "num": 1352016,
+     "den": 51184081,
      "rate": 2.64
     },
     "clothing": {
@@ -14041,24 +14041,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 602,
-     "den": 608,
-     "rate": 99.01
+     "num": 638,
+     "den": 644,
+     "rate": 99.07
     },
     "speed": {
-     "num": 1531,
-     "den": 94070,
-     "rate": 1.63
+     "num": 1605,
+     "den": 99513,
+     "rate": 1.61
     },
     "redlight": {
-     "num": 1451,
-     "den": 8088,
-     "rate": 17.94
+     "num": 1539,
+     "den": 8545,
+     "rate": 18.01
     },
     "reverse": {
-     "num": 938734,
-     "den": 28105853,
-     "rate": 3.34
+     "num": 1000263,
+     "den": 29787728,
+     "rate": 3.36
     },
     "clothing": {
      "cloth": {
@@ -14238,24 +14238,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 520,
-     "den": 530,
-     "rate": 98.11
+     "num": 553,
+     "den": 565,
+     "rate": 97.88
     },
     "speed": {
-     "num": 3516,
-     "den": 116229,
-     "rate": 3.03
+     "num": 3930,
+     "den": 124877,
+     "rate": 3.15
     },
     "redlight": {
-     "num": 3010,
-     "den": 13935,
-     "rate": 21.6
+     "num": 3269,
+     "den": 14905,
+     "rate": 21.93
     },
     "reverse": {
-     "num": 865901,
-     "den": 27367196,
-     "rate": 3.16
+     "num": 946481,
+     "den": 29399855,
+     "rate": 3.22
     },
     "clothing": {
      "cloth": {
@@ -14435,24 +14435,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 705,
-     "den": 718,
-     "rate": 98.19
+     "num": 745,
+     "den": 759,
+     "rate": 98.16
     },
     "speed": {
-     "num": 3946,
-     "den": 143998,
-     "rate": 2.74
+     "num": 4215,
+     "den": 152056,
+     "rate": 2.77
     },
     "redlight": {
-     "num": 1561,
-     "den": 9542,
-     "rate": 16.36
+     "num": 1632,
+     "den": 10088,
+     "rate": 16.18
     },
     "reverse": {
-     "num": 954246,
-     "den": 37200733,
-     "rate": 2.57
+     "num": 1015832,
+     "den": 39299118,
+     "rate": 2.58
     },
     "clothing": {
      "cloth": {
@@ -14632,24 +14632,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 41,
-     "den": 41,
+     "num": 43,
+     "den": 43,
      "rate": 100.0
     },
     "speed": {
-     "num": 88,
-     "den": 4150,
-     "rate": 2.12
+     "num": 91,
+     "den": 4328,
+     "rate": 2.1
     },
     "redlight": {
-     "num": 20,
-     "den": 159,
-     "rate": 12.58
+     "num": 21,
+     "den": 163,
+     "rate": 12.88
     },
     "reverse": {
-     "num": 50650,
-     "den": 1715719,
-     "rate": 2.95
+     "num": 54445,
+     "den": 1800752,
+     "rate": 3.02
     },
     "clothing": {
      "cloth": {
@@ -14829,24 +14829,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1857,
-     "den": 1885,
-     "rate": 98.51
+     "num": 1971,
+     "den": 2002,
+     "rate": 98.45
     },
     "speed": {
-     "num": 10080,
-     "den": 307017,
-     "rate": 3.28
+     "num": 10773,
+     "den": 325059,
+     "rate": 3.31
     },
     "redlight": {
-     "num": 13070,
-     "den": 69698,
-     "rate": 18.75
+     "num": 13781,
+     "den": 73613,
+     "rate": 18.72
     },
     "reverse": {
-     "num": 2134273,
-     "den": 87341350,
-     "rate": 2.44
+     "num": 2279053,
+     "den": 92513252,
+     "rate": 2.46
     },
     "clothing": {
      "cloth": {
@@ -15026,24 +15026,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1857,
-     "den": 1885,
-     "rate": 98.51
+     "num": 1971,
+     "den": 2002,
+     "rate": 98.45
     },
     "speed": {
-     "num": 10080,
-     "den": 307017,
-     "rate": 3.28
+     "num": 10773,
+     "den": 325059,
+     "rate": 3.31
     },
     "redlight": {
-     "num": 13070,
-     "den": 69698,
-     "rate": 18.75
+     "num": 13781,
+     "den": 73613,
+     "rate": 18.72
     },
     "reverse": {
-     "num": 2134273,
-     "den": 87341350,
-     "rate": 2.44
+     "num": 2279053,
+     "den": 92513252,
+     "rate": 2.46
     },
     "clothing": {
      "cloth": {
@@ -15223,24 +15223,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2558,
-     "den": 2598,
-     "rate": 98.46
+     "num": 2711,
+     "den": 2752,
+     "rate": 98.51
     },
     "speed": {
-     "num": 12030,
-     "den": 481224,
-     "rate": 2.5
+     "num": 12935,
+     "den": 509601,
+     "rate": 2.54
     },
     "redlight": {
-     "num": 13187,
-     "den": 95402,
-     "rate": 13.82
+     "num": 13974,
+     "den": 101018,
+     "rate": 13.83
     },
     "reverse": {
-     "num": 2806810,
-     "den": 88898620,
-     "rate": 3.16
+     "num": 2988400,
+     "den": 94155374,
+     "rate": 3.17
     },
     "clothing": {
      "cloth": {
@@ -15420,24 +15420,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1585,
-     "den": 1608,
-     "rate": 98.57
+     "num": 1681,
+     "den": 1705,
+     "rate": 98.59
     },
     "speed": {
-     "num": 7199,
-     "den": 292211,
-     "rate": 2.46
+     "num": 7781,
+     "den": 309639,
+     "rate": 2.51
     },
     "redlight": {
-     "num": 8228,
-     "den": 63809,
-     "rate": 12.89
+     "num": 8731,
+     "den": 67554,
+     "rate": 12.92
     },
     "reverse": {
-     "num": 1690927,
-     "den": 58913005,
-     "rate": 2.87
+     "num": 1802293,
+     "den": 62415044,
+     "rate": 2.89
     },
     "clothing": {
      "cloth": {
@@ -15617,23 +15617,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 287,
-     "den": 291,
-     "rate": 98.63
+     "num": 303,
+     "den": 307,
+     "rate": 98.7
     },
     "speed": {
-     "num": 1213,
-     "den": 47098,
-     "rate": 2.58
+     "num": 1309,
+     "den": 49809,
+     "rate": 2.63
     },
     "redlight": {
-     "num": 812,
-     "den": 6958,
-     "rate": 11.67
+     "num": 860,
+     "den": 7389,
+     "rate": 11.64
     },
     "reverse": {
-     "num": 308242,
-     "den": 10999186,
+     "num": 325338,
+     "den": 11638571,
      "rate": 2.8
     },
     "clothing": {
@@ -15814,24 +15814,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 686,
-     "den": 699,
-     "rate": 98.14
+     "num": 727,
+     "den": 740,
+     "rate": 98.24
     },
     "speed": {
-     "num": 3618,
-     "den": 141915,
-     "rate": 2.55
+     "num": 3845,
+     "den": 150153,
+     "rate": 2.56
     },
     "redlight": {
-     "num": 4147,
-     "den": 24635,
-     "rate": 16.83
+     "num": 4383,
+     "den": 26075,
+     "rate": 16.81
     },
     "reverse": {
-     "num": 807641,
-     "den": 18986429,
-     "rate": 4.25
+     "num": 860769,
+     "den": 20101759,
+     "rate": 4.28
     },
     "clothing": {
      "cloth": {
@@ -16011,23 +16011,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2165,
-     "den": 2202,
-     "rate": 98.32
+     "num": 2299,
+     "den": 2337,
+     "rate": 98.37
     },
     "speed": {
-     "num": 6774,
-     "den": 301673,
-     "rate": 2.25
+     "num": 7045,
+     "den": 319409,
+     "rate": 2.21
     },
     "redlight": {
-     "num": 12710,
-     "den": 55860,
-     "rate": 22.75
+     "num": 13534,
+     "den": 59168,
+     "rate": 22.87
     },
     "reverse": {
-     "num": 2625595,
-     "den": 103947975,
+     "num": 2784578,
+     "den": 110140460,
      "rate": 2.53
     },
     "clothing": {
@@ -16208,23 +16208,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1223,
-     "den": 1241,
-     "rate": 98.55
+     "num": 1299,
+     "den": 1318,
+     "rate": 98.56
     },
     "speed": {
-     "num": 3695,
-     "den": 172033,
-     "rate": 2.15
+     "num": 3854,
+     "den": 182073,
+     "rate": 2.12
     },
     "redlight": {
-     "num": 7439,
-     "den": 30479,
-     "rate": 24.41
+     "num": 7900,
+     "den": 32182,
+     "rate": 24.55
     },
     "reverse": {
-     "num": 1348054,
-     "den": 55881112,
+     "num": 1428526,
+     "den": 59191214,
      "rate": 2.41
     },
     "clothing": {
@@ -16405,23 +16405,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 942,
-     "den": 961,
-     "rate": 98.02
+     "num": 1000,
+     "den": 1019,
+     "rate": 98.14
     },
     "speed": {
-     "num": 3079,
-     "den": 129640,
-     "rate": 2.38
+     "num": 3191,
+     "den": 137336,
+     "rate": 2.32
     },
     "redlight": {
-     "num": 5271,
-     "den": 25381,
-     "rate": 20.77
+     "num": 5634,
+     "den": 26986,
+     "rate": 20.88
     },
     "reverse": {
-     "num": 1277541,
-     "den": 48066863,
+     "num": 1356052,
+     "den": 50949246,
      "rate": 2.66
     },
     "clothing": {
@@ -16602,23 +16602,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4994,
-     "den": 5043,
-     "rate": 99.03
+     "num": 5309,
+     "den": 5360,
+     "rate": 99.05
     },
     "speed": {
-     "num": 14578,
-     "den": 748535,
-     "rate": 1.95
+     "num": 15749,
+     "den": 794843,
+     "rate": 1.98
     },
     "redlight": {
-     "num": 21500,
-     "den": 100731,
-     "rate": 21.34
+     "num": 22753,
+     "den": 106784,
+     "rate": 21.31
     },
     "reverse": {
-     "num": 6542970,
-     "den": 231039660,
+     "num": 6953840,
+     "den": 245579211,
      "rate": 2.83
     },
     "clothing": {
@@ -16799,24 +16799,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1167,
-     "den": 1182,
+     "num": 1243,
+     "den": 1259,
      "rate": 98.73
     },
     "speed": {
-     "num": 2631,
-     "den": 176277,
-     "rate": 1.49
+     "num": 2870,
+     "den": 187741,
+     "rate": 1.53
     },
     "redlight": {
-     "num": 3952,
-     "den": 19228,
-     "rate": 20.55
+     "num": 4164,
+     "den": 20392,
+     "rate": 20.42
     },
     "reverse": {
-     "num": 1335907,
-     "den": 55990840,
-     "rate": 2.39
+     "num": 1433224,
+     "den": 59630373,
+     "rate": 2.4
     },
     "clothing": {
      "cloth": {
@@ -16996,24 +16996,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 309,
-     "den": 312,
-     "rate": 99.04
+     "num": 329,
+     "den": 332,
+     "rate": 99.1
     },
     "speed": {
-     "num": 390,
-     "den": 46431,
-     "rate": 0.84
+     "num": 443,
+     "den": 49221,
+     "rate": 0.9
     },
     "redlight": {
-     "num": 1718,
-     "den": 8017,
-     "rate": 21.43
+     "num": 1811,
+     "den": 8521,
+     "rate": 21.25
     },
     "reverse": {
-     "num": 481044,
-     "den": 15458424,
-     "rate": 3.11
+     "num": 509135,
+     "den": 16425132,
+     "rate": 3.1
     },
     "clothing": {
      "cloth": {
@@ -17193,24 +17193,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1540,
-     "den": 1562,
-     "rate": 98.59
+     "num": 1639,
+     "den": 1661,
+     "rate": 98.68
     },
     "speed": {
-     "num": 5293,
-     "den": 230204,
-     "rate": 2.3
+     "num": 5692,
+     "den": 244726,
+     "rate": 2.33
     },
     "redlight": {
-     "num": 7143,
-     "den": 33207,
-     "rate": 21.51
+     "num": 7605,
+     "den": 35267,
+     "rate": 21.56
     },
     "reverse": {
-     "num": 1743053,
-     "den": 60258116,
-     "rate": 2.89
+     "num": 1862850,
+     "den": 64170271,
+     "rate": 2.9
     },
     "clothing": {
      "cloth": {
@@ -17390,24 +17390,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 410,
-     "den": 411,
-     "rate": 99.76
+     "num": 436,
+     "den": 437,
+     "rate": 99.77
     },
     "speed": {
-     "num": 2313,
-     "den": 82177,
-     "rate": 2.81
+     "num": 2447,
+     "den": 86667,
+     "rate": 2.82
     },
     "redlight": {
-     "num": 2260,
-     "den": 10523,
-     "rate": 21.48
+     "num": 2361,
+     "den": 11080,
+     "rate": 21.31
     },
     "reverse": {
-     "num": 499191,
-     "den": 21299696,
-     "rate": 2.34
+     "num": 523853,
+     "den": 22459137,
+     "rate": 2.33
     },
     "clothing": {
      "cloth": {
@@ -17587,24 +17587,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 915,
-     "den": 919,
-     "rate": 99.56
+     "num": 974,
+     "den": 978,
+     "rate": 99.59
     },
     "speed": {
-     "num": 1851,
-     "den": 113630,
-     "rate": 1.63
+     "num": 2026,
+     "den": 120575,
+     "rate": 1.68
     },
     "redlight": {
-     "num": 2832,
-     "den": 13831,
-     "rate": 20.48
+     "num": 3017,
+     "den": 14663,
+     "rate": 20.58
     },
     "reverse": {
-     "num": 1490037,
-     "den": 45845014,
-     "rate": 3.25
+     "num": 1575308,
+     "den": 48717104,
+     "rate": 3.23
     },
     "clothing": {
      "cloth": {
@@ -17784,24 +17784,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 653,
-     "den": 657,
-     "rate": 99.39
+     "num": 688,
+     "den": 693,
+     "rate": 99.28
     },
     "speed": {
-     "num": 2100,
-     "den": 99816,
-     "rate": 2.1
+     "num": 2271,
+     "den": 105913,
+     "rate": 2.14
     },
     "redlight": {
-     "num": 3595,
-     "den": 15925,
-     "rate": 22.57
+     "num": 3795,
+     "den": 16861,
+     "rate": 22.51
     },
     "reverse": {
-     "num": 993738,
-     "den": 32187570,
-     "rate": 3.09
+     "num": 1049470,
+     "den": 34177194,
+     "rate": 3.07
     },
     "clothing": {
      "cloth": {
@@ -17981,24 +17981,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2452,
-     "den": 2507,
-     "rate": 97.81
+     "num": 2604,
+     "den": 2661,
+     "rate": 97.86
     },
     "speed": {
-     "num": 6467,
-     "den": 366268,
-     "rate": 1.77
+     "num": 6809,
+     "den": 389715,
+     "rate": 1.75
     },
     "redlight": {
-     "num": 12265,
-     "den": 68639,
-     "rate": 17.87
+     "num": 13010,
+     "den": 72886,
+     "rate": 17.85
     },
     "reverse": {
-     "num": 2602865,
-     "den": 87536690,
-     "rate": 2.97
+     "num": 2787913,
+     "den": 93090982,
+     "rate": 2.99
     },
     "clothing": {
      "cloth": {
@@ -18178,24 +18178,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 570,
-     "den": 578,
-     "rate": 98.62
+     "num": 604,
+     "den": 612,
+     "rate": 98.69
     },
     "speed": {
-     "num": 1742,
-     "den": 96452,
-     "rate": 1.81
+     "num": 1830,
+     "den": 102629,
+     "rate": 1.78
     },
     "redlight": {
-     "num": 3288,
-     "den": 17747,
-     "rate": 18.53
+     "num": 3483,
+     "den": 18891,
+     "rate": 18.44
     },
     "reverse": {
-     "num": 606268,
-     "den": 20786761,
-     "rate": 2.92
+     "num": 650054,
+     "den": 22092930,
+     "rate": 2.94
     },
     "clothing": {
      "cloth": {
@@ -18375,24 +18375,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 671,
-     "den": 689,
+     "num": 709,
+     "den": 728,
      "rate": 97.39
     },
     "speed": {
-     "num": 1880,
-     "den": 105954,
-     "rate": 1.77
+     "num": 1993,
+     "den": 112276,
+     "rate": 1.78
     },
     "redlight": {
-     "num": 4333,
-     "den": 20751,
-     "rate": 20.88
+     "num": 4571,
+     "den": 21910,
+     "rate": 20.86
     },
     "reverse": {
-     "num": 696452,
-     "den": 26456759,
-     "rate": 2.63
+     "num": 745804,
+     "den": 28026468,
+     "rate": 2.66
     },
     "clothing": {
      "cloth": {
@@ -18572,24 +18572,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 200,
-     "den": 201,
-     "rate": 99.5
+     "num": 213,
+     "den": 214,
+     "rate": 99.53
     },
     "speed": {
-     "num": 195,
-     "den": 26737,
-     "rate": 0.73
+     "num": 197,
+     "den": 28284,
+     "rate": 0.7
     },
     "redlight": {
-     "num": 488,
-     "den": 3752,
-     "rate": 13.01
+     "num": 510,
+     "den": 3961,
+     "rate": 12.88
     },
     "reverse": {
-     "num": 241918,
-     "den": 7389870,
-     "rate": 3.27
+     "num": 257829,
+     "den": 7825501,
+     "rate": 3.29
     },
     "clothing": {
      "cloth": {
@@ -18769,24 +18769,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1011,
-     "den": 1039,
-     "rate": 97.31
+     "num": 1078,
+     "den": 1107,
+     "rate": 97.38
     },
     "speed": {
-     "num": 2650,
-     "den": 137125,
-     "rate": 1.93
+     "num": 2789,
+     "den": 146526,
+     "rate": 1.9
     },
     "redlight": {
-     "num": 4156,
-     "den": 26389,
-     "rate": 15.75
+     "num": 4446,
+     "den": 28124,
+     "rate": 15.81
     },
     "reverse": {
-     "num": 1058227,
-     "den": 32903300,
-     "rate": 3.22
+     "num": 1134226,
+     "den": 35146083,
+     "rate": 3.23
     },
     "clothing": {
      "cloth": {
@@ -18966,23 +18966,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1481,
-     "den": 1500,
-     "rate": 98.73
+     "num": 1572,
+     "den": 1593,
+     "rate": 98.68
     },
     "speed": {
-     "num": 3300,
-     "den": 189596,
-     "rate": 1.74
+     "num": 3506,
+     "den": 200764,
+     "rate": 1.75
     },
     "redlight": {
-     "num": 5710,
-     "den": 40860,
-     "rate": 13.97
+     "num": 6059,
+     "den": 43296,
+     "rate": 13.99
     },
     "reverse": {
-     "num": 676850,
-     "den": 42065146,
+     "num": 719443,
+     "den": 44605070,
      "rate": 1.61
     },
     "clothing": {
@@ -19163,23 +19163,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1481,
-     "den": 1500,
-     "rate": 98.73
+     "num": 1572,
+     "den": 1593,
+     "rate": 98.68
     },
     "speed": {
-     "num": 3300,
-     "den": 189596,
-     "rate": 1.74
+     "num": 3506,
+     "den": 200764,
+     "rate": 1.75
     },
     "redlight": {
-     "num": 5710,
-     "den": 40860,
-     "rate": 13.97
+     "num": 6059,
+     "den": 43296,
+     "rate": 13.99
     },
     "reverse": {
-     "num": 676850,
-     "den": 42065146,
+     "num": 719443,
+     "den": 44605070,
      "rate": 1.61
     },
     "clothing": {
@@ -19360,35 +19360,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 17906,
-     "den": 18165,
-     "rate": 98.57
+     "num": 19027,
+     "den": 19297,
+     "rate": 98.6
     },
     "speed": {
-     "num": 112063,
-     "den": 3315212,
-     "rate": 3.38
+     "num": 119759,
+     "den": 3524549,
+     "rate": 3.4
     },
     "redlight": {
-     "num": 169344,
-     "den": 864071,
-     "rate": 19.6
+     "num": 178898,
+     "den": 917867,
+     "rate": 19.49
     },
     "reverse": {
-     "num": 18340577,
-     "den": 797057565,
+     "num": 19513703,
+     "den": 847968738,
      "rate": 2.3
     },
     "clothing": {
      "cloth": {
-      "num": 12245,
-      "den": 12508,
-      "rate": 97.9
+      "num": 12972,
+      "den": 13246,
+      "rate": 97.93
      },
      "vis": {
-      "num": 409658.18669329706,
-      "den": 436584,
-      "rate": 93.83
+      "num": 436920.0832116378,
+      "den": 464691,
+      "rate": 94.02
      }
     },
     "high_speed": {
@@ -19557,35 +19557,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4173,
-     "den": 4247,
-     "rate": 98.26
+     "num": 4437,
+     "den": 4513,
+     "rate": 98.32
     },
     "speed": {
-     "num": 25865,
-     "den": 892344,
-     "rate": 2.9
+     "num": 27784,
+     "den": 947098,
+     "rate": 2.93
     },
     "redlight": {
-     "num": 39701,
-     "den": 223105,
-     "rate": 17.79
+     "num": 41815,
+     "den": 236686,
+     "rate": 17.67
     },
     "reverse": {
-     "num": 3577358,
-     "den": 157240575,
-     "rate": 2.28
+     "num": 3785860,
+     "den": 167163690,
+     "rate": 2.26
     },
     "clothing": {
      "cloth": {
-      "num": 3254,
-      "den": 3303,
-      "rate": 98.52
+      "num": 3529,
+      "den": 3581,
+      "rate": 98.55
      },
      "vis": {
-      "num": 113003.46858489834,
-      "den": 118929,
-      "rate": 95.02
+      "num": 123459.88062697492,
+      "den": 129687,
+      "rate": 95.2
      }
     },
     "high_speed": {
@@ -19754,35 +19754,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1824,
-     "den": 1850,
-     "rate": 98.59
+     "num": 1942,
+     "den": 1969,
+     "rate": 98.63
     },
     "speed": {
-     "num": 11578,
-     "den": 429515,
-     "rate": 2.7
+     "num": 12455,
+     "den": 455787,
+     "rate": 2.73
     },
     "redlight": {
-     "num": 19015,
-     "den": 105981,
-     "rate": 17.94
+     "num": 20018,
+     "den": 112371,
+     "rate": 17.81
     },
     "reverse": {
-     "num": 1431666,
-     "den": 65076198,
+     "num": 1520444,
+     "den": 69206487,
      "rate": 2.2
     },
     "clothing": {
      "cloth": {
-      "num": 1417,
-      "den": 1445,
-      "rate": 98.06
+      "num": 1537,
+      "den": 1567,
+      "rate": 98.09
      },
      "vis": {
-      "num": 50649.88589887552,
-      "den": 53471,
-      "rate": 94.72
+      "num": 55367.58271227028,
+      "den": 58308,
+      "rate": 94.96
      }
     },
     "high_speed": {
@@ -19951,35 +19951,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1772,
-     "den": 1808,
-     "rate": 98.01
+     "num": 1881,
+     "den": 1918,
+     "rate": 98.07
     },
     "speed": {
-     "num": 10143,
-     "den": 313756,
-     "rate": 3.23
+     "num": 10916,
+     "den": 332977,
+     "rate": 3.28
     },
     "redlight": {
-     "num": 14434,
-     "den": 80181,
-     "rate": 18.0
+     "num": 15246,
+     "den": 85106,
+     "rate": 17.91
     },
     "reverse": {
-     "num": 1375658,
-     "den": 65529125,
-     "rate": 2.1
+     "num": 1453617,
+     "den": 69648671,
+     "rate": 2.09
     },
     "clothing": {
      "cloth": {
-      "num": 1368,
-      "den": 1378,
-      "rate": 99.27
+      "num": 1483,
+      "den": 1493,
+      "rate": 99.33
      },
      "vis": {
-      "num": 47177.89085676401,
-      "den": 49203,
-      "rate": 95.88
+      "num": 51510.397193893055,
+      "den": 53651,
+      "rate": 96.01
      }
     },
     "high_speed": {
@@ -20148,35 +20148,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 577,
-     "den": 589,
-     "rate": 97.96
+     "num": 614,
+     "den": 626,
+     "rate": 98.08
     },
     "speed": {
-     "num": 4144,
-     "den": 149073,
-     "rate": 2.78
+     "num": 4413,
+     "den": 158334,
+     "rate": 2.79
     },
     "redlight": {
-     "num": 6252,
-     "den": 36943,
-     "rate": 16.92
+     "num": 6551,
+     "den": 39209,
+     "rate": 16.71
     },
     "reverse": {
-     "num": 770034,
-     "den": 26635252,
-     "rate": 2.89
+     "num": 811799,
+     "den": 28308532,
+     "rate": 2.87
     },
     "clothing": {
      "cloth": {
-      "num": 469,
-      "den": 480,
-      "rate": 97.71
+      "num": 509,
+      "den": 521,
+      "rate": 97.7
      },
      "vis": {
-      "num": 15175.69182925869,
-      "den": 16255,
-      "rate": 93.36
+      "num": 16581.90072081147,
+      "den": 17728,
+      "rate": 93.54
      }
     },
     "high_speed": {
@@ -20345,23 +20345,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4023,
-     "den": 4073,
-     "rate": 98.77
+     "num": 4269,
+     "den": 4321,
+     "rate": 98.8
     },
     "speed": {
-     "num": 15810,
-     "den": 561719,
-     "rate": 2.81
+     "num": 16692,
+     "den": 595978,
+     "rate": 2.8
     },
     "redlight": {
-     "num": 29107,
-     "den": 142808,
-     "rate": 20.38
+     "num": 30498,
+     "den": 151278,
+     "rate": 20.16
     },
     "reverse": {
-     "num": 4473494,
-     "den": 211336347,
+     "num": 4750765,
+     "den": 224445936,
      "rate": 2.12
     },
     "clothing": {
@@ -20542,24 +20542,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 712,
-     "den": 717,
-     "rate": 99.3
+     "num": 757,
+     "den": 763,
+     "rate": 99.21
     },
     "speed": {
-     "num": 2823,
-     "den": 103777,
-     "rate": 2.72
+     "num": 2997,
+     "den": 110662,
+     "rate": 2.71
     },
     "redlight": {
-     "num": 4643,
-     "den": 27721,
-     "rate": 16.75
+     "num": 4905,
+     "den": 29473,
+     "rate": 16.64
     },
     "reverse": {
-     "num": 721588,
-     "den": 34080357,
-     "rate": 2.12
+     "num": 767964,
+     "den": 36329836,
+     "rate": 2.11
     },
     "clothing": {
      "cloth": {
@@ -20739,23 +20739,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 235,
-     "den": 237,
-     "rate": 99.16
+     "num": 249,
+     "den": 251,
+     "rate": 99.2
     },
     "speed": {
-     "num": 404,
-     "den": 24224,
-     "rate": 1.67
+     "num": 432,
+     "den": 25485,
+     "rate": 1.7
     },
     "redlight": {
-     "num": 850,
-     "den": 7264,
-     "rate": 11.7
+     "num": 883,
+     "den": 7649,
+     "rate": 11.54
     },
     "reverse": {
-     "num": 27683,
-     "den": 9503100,
+     "num": 29585,
+     "den": 10063911,
      "rate": 0.29
     },
     "clothing": {
@@ -20936,24 +20936,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1407,
-     "den": 1418,
-     "rate": 99.22
+     "num": 1489,
+     "den": 1501,
+     "rate": 99.2
     },
     "speed": {
-     "num": 5083,
-     "den": 207562,
-     "rate": 2.45
+     "num": 5354,
+     "den": 219054,
+     "rate": 2.44
     },
     "redlight": {
-     "num": 10061,
-     "den": 51872,
-     "rate": 19.4
+     "num": 10495,
+     "den": 54596,
+     "rate": 19.22
     },
     "reverse": {
-     "num": 1435176,
-     "den": 80037212,
-     "rate": 1.79
+     "num": 1517231,
+     "den": 84500617,
+     "rate": 1.8
     },
     "clothing": {
      "cloth": {
@@ -21133,24 +21133,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1669,
-     "den": 1701,
-     "rate": 98.12
+     "num": 1774,
+     "den": 1806,
+     "rate": 98.23
     },
     "speed": {
-     "num": 7500,
-     "den": 226156,
-     "rate": 3.32
+     "num": 7909,
+     "den": 240777,
+     "rate": 3.28
     },
     "redlight": {
-     "num": 13553,
-     "den": 55951,
-     "rate": 24.22
+     "num": 14215,
+     "den": 59560,
+     "rate": 23.87
     },
     "reverse": {
-     "num": 2289047,
-     "den": 87715678,
-     "rate": 2.61
+     "num": 2435985,
+     "den": 93551572,
+     "rate": 2.6
     },
     "clothing": {
      "cloth": {
@@ -21330,35 +21330,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 9710,
-     "den": 9845,
-     "rate": 98.63
+     "num": 10321,
+     "den": 10463,
+     "rate": 98.64
     },
     "speed": {
-     "num": 70388,
-     "den": 1861149,
-     "rate": 3.78
+     "num": 75283,
+     "den": 1981473,
+     "rate": 3.8
     },
     "redlight": {
-     "num": 100536,
-     "den": 498158,
-     "rate": 20.18
+     "num": 106585,
+     "den": 529903,
+     "rate": 20.11
     },
     "reverse": {
-     "num": 10289725,
-     "den": 428480643,
-     "rate": 2.4
+     "num": 10977078,
+     "den": 456359112,
+     "rate": 2.41
     },
     "clothing": {
      "cloth": {
-      "num": 6145,
-      "den": 6287,
-      "rate": 97.74
+      "num": 6597,
+      "den": 6747,
+      "rate": 97.78
      },
      "vis": {
-      "num": 198041.02141655903,
-      "den": 213998,
-      "rate": 92.54
+      "num": 214846.5058928232,
+      "den": 231347,
+      "rate": 92.87
      }
     },
     "high_speed": {
@@ -21527,35 +21527,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1724,
-     "den": 1757,
-     "rate": 98.12
+     "num": 1836,
+     "den": 1869,
+     "rate": 98.23
     },
     "speed": {
-     "num": 13821,
-     "den": 349563,
-     "rate": 3.95
+     "num": 14907,
+     "den": 372429,
+     "rate": 4.0
     },
     "redlight": {
-     "num": 17903,
-     "den": 80692,
-     "rate": 22.19
+     "num": 19000,
+     "den": 85739,
+     "rate": 22.16
     },
     "reverse": {
-     "num": 2664056,
-     "den": 83189876,
-     "rate": 3.2
+     "num": 2847492,
+     "den": 88628802,
+     "rate": 3.21
     },
     "clothing": {
      "cloth": {
-      "num": 1452,
-      "den": 1483,
-      "rate": 97.91
+      "num": 1565,
+      "den": 1599,
+      "rate": 97.87
      },
      "vis": {
-      "num": 47991.90179658649,
-      "den": 50188,
-      "rate": 95.62
+      "num": 52056.10057667964,
+      "den": 54372,
+      "rate": 95.74
      }
     },
     "high_speed": {
@@ -21724,35 +21724,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 628,
-     "den": 632,
-     "rate": 99.37
+     "num": 665,
+     "den": 669,
+     "rate": 99.4
     },
     "speed": {
-     "num": 4708,
-     "den": 126735,
+     "num": 5003,
+     "den": 134746,
      "rate": 3.71
     },
     "redlight": {
-     "num": 6286,
-     "den": 43906,
-     "rate": 14.32
+     "num": 6634,
+     "den": 46632,
+     "rate": 14.23
     },
     "reverse": {
-     "num": 443686,
-     "den": 38892131,
+     "num": 471366,
+     "den": 41355863,
      "rate": 1.14
     },
     "clothing": {
      "cloth": {
-      "num": 513,
-      "den": 540,
-      "rate": 95.0
+      "num": 552,
+      "den": 580,
+      "rate": 95.17
      },
      "vis": {
-      "num": 16663.181440561264,
-      "den": 17544,
-      "rate": 94.98
+      "num": 18139.749465072015,
+      "den": 19038,
+      "rate": 95.28
      }
     },
     "high_speed": {
@@ -21921,35 +21921,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 919,
-     "den": 925,
-     "rate": 99.35
+     "num": 976,
+     "den": 983,
+     "rate": 99.29
     },
     "speed": {
-     "num": 4673,
-     "den": 162440,
-     "rate": 2.88
+     "num": 5070,
+     "den": 173248,
+     "rate": 2.93
     },
     "redlight": {
-     "num": 11420,
-     "den": 50833,
-     "rate": 22.47
+     "num": 12059,
+     "den": 54168,
+     "rate": 22.26
     },
     "reverse": {
-     "num": 628853,
-     "den": 30084233,
+     "num": 669698,
+     "den": 32038306,
      "rate": 2.09
     },
     "clothing": {
      "cloth": {
-      "num": 770,
-      "den": 782,
-      "rate": 98.47
+      "num": 830,
+      "den": 843,
+      "rate": 98.46
      },
      "vis": {
-      "num": 26230.593875106522,
-      "den": 27164,
-      "rate": 96.56
+      "num": 28429.243149215647,
+      "den": 29487,
+      "rate": 96.41
      }
     },
     "high_speed": {
@@ -22118,34 +22118,34 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 910,
-     "den": 924,
-     "rate": 98.48
+     "num": 966,
+     "den": 980,
+     "rate": 98.57
     },
     "speed": {
-     "num": 6013,
-     "den": 186155,
-     "rate": 3.23
+     "num": 6416,
+     "den": 197872,
+     "rate": 3.24
     },
     "redlight": {
-     "num": 6745,
-     "den": 47745,
+     "num": 7188,
+     "den": 50878,
      "rate": 14.13
     },
     "reverse": {
-     "num": 581355,
-     "den": 31146993,
+     "num": 618913,
+     "den": 33104472,
      "rate": 1.87
     },
     "clothing": {
      "cloth": {
-      "num": 773,
-      "den": 783,
-      "rate": 98.72
+      "num": 831,
+      "den": 842,
+      "rate": 98.69
      },
      "vis": {
-      "num": 25455.483813493458,
-      "den": 25980,
+      "num": 27559.498076390024,
+      "den": 28129,
       "rate": 97.98
      }
     },
@@ -22315,24 +22315,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1017,
-     "den": 1023,
-     "rate": 99.41
+     "num": 1080,
+     "den": 1086,
+     "rate": 99.45
     },
     "speed": {
-     "num": 5946,
-     "den": 144760,
-     "rate": 4.11
+     "num": 6343,
+     "den": 153867,
+     "rate": 4.12
     },
     "redlight": {
-     "num": 9790,
-     "den": 47444,
-     "rate": 20.63
+     "num": 10318,
+     "den": 50349,
+     "rate": 20.49
     },
     "reverse": {
-     "num": 957140,
-     "den": 53211313,
-     "rate": 1.8
+     "num": 1023672,
+     "den": 56673042,
+     "rate": 1.81
     },
     "clothing": {
      "cloth": {
@@ -22512,24 +22512,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 385,
-     "den": 393,
-     "rate": 97.96
+     "num": 409,
+     "den": 417,
+     "rate": 98.08
     },
     "speed": {
-     "num": 1868,
-     "den": 43294,
-     "rate": 4.31
+     "num": 1945,
+     "den": 45578,
+     "rate": 4.27
     },
     "redlight": {
-     "num": 5647,
-     "den": 24755,
-     "rate": 22.81
+     "num": 6008,
+     "den": 26423,
+     "rate": 22.74
     },
     "reverse": {
-     "num": 342928,
-     "den": 21173080,
-     "rate": 1.62
+     "num": 363483,
+     "den": 22592218,
+     "rate": 1.61
     },
     "clothing": {
      "cloth": {
@@ -22709,35 +22709,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 531,
-     "den": 539,
-     "rate": 98.52
+     "num": 564,
+     "den": 572,
+     "rate": 98.6
     },
     "speed": {
-     "num": 3064,
-     "den": 93749,
-     "rate": 3.27
+     "num": 3292,
+     "den": 100279,
+     "rate": 3.28
     },
     "redlight": {
-     "num": 4679,
-     "den": 26072,
-     "rate": 17.95
+     "num": 5007,
+     "den": 27918,
+     "rate": 17.93
     },
     "reverse": {
-     "num": 667646,
-     "den": 22841511,
-     "rate": 2.92
+     "num": 709647,
+     "den": 24344677,
+     "rate": 2.91
     },
     "clothing": {
      "cloth": {
-      "num": 437,
-      "den": 436,
-      "rate": 100.23
+      "num": 472,
+      "den": 470,
+      "rate": 100.43
      },
      "vis": {
-      "num": 15251.452319402624,
-      "den": 15478,
-      "rate": 98.54
+      "num": 16438.12770884077,
+      "den": 16677,
+      "rate": 98.57
      }
     },
     "high_speed": {
@@ -22906,35 +22906,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1116,
-     "den": 1133,
-     "rate": 98.5
+     "num": 1184,
+     "den": 1205,
+     "rate": 98.26
     },
     "speed": {
-     "num": 7752,
-     "den": 171643,
-     "rate": 4.52
+     "num": 8185,
+     "den": 182562,
+     "rate": 4.48
     },
     "redlight": {
-     "num": 7099,
-     "den": 32063,
-     "rate": 22.14
+     "num": 7541,
+     "den": 34171,
+     "rate": 22.07
     },
     "reverse": {
-     "num": 1502783,
-     "den": 41188919,
-     "rate": 3.65
+     "num": 1609292,
+     "den": 43962125,
+     "rate": 3.66
     },
     "clothing": {
      "cloth": {
-      "num": 930,
-      "den": 950,
-      "rate": 97.89
+      "num": 1004,
+      "den": 1025,
+      "rate": 97.95
      },
      "vis": {
-      "num": 30375.981396305895,
-      "den": 32383,
-      "rate": 93.8
+      "num": 33146.05165938188,
+      "den": 35250,
+      "rate": 94.03
      }
     },
     "high_speed": {
@@ -23103,24 +23103,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 911,
-     "den": 922,
-     "rate": 98.81
+     "num": 969,
+     "den": 980,
+     "rate": 98.88
     },
     "speed": {
-     "num": 7178,
-     "den": 163029,
-     "rate": 4.4
+     "num": 7681,
+     "den": 173530,
+     "rate": 4.43
     },
     "redlight": {
-     "num": 11372,
-     "den": 54818,
-     "rate": 20.75
+     "num": 12049,
+     "den": 58275,
+     "rate": 20.68
     },
     "reverse": {
-     "num": 1012952,
-     "den": 49307248,
-     "rate": 2.05
+     "num": 1078783,
+     "den": 52478513,
+     "rate": 2.06
     },
     "clothing": {
      "cloth": {
@@ -23300,23 +23300,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 516,
-     "den": 523,
-     "rate": 98.66
+     "num": 549,
+     "den": 557,
+     "rate": 98.56
     },
     "speed": {
-     "num": 3496,
-     "den": 82602,
-     "rate": 4.23
+     "num": 3799,
+     "den": 88260,
+     "rate": 4.3
     },
     "redlight": {
-     "num": 6893,
-     "den": 28549,
-     "rate": 24.14
+     "num": 7338,
+     "den": 30314,
+     "rate": 24.21
     },
     "reverse": {
-     "num": 515647,
-     "den": 26575143,
+     "num": 550519,
+     "den": 28323356,
      "rate": 1.94
     },
     "clothing": {
@@ -23497,35 +23497,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1053,
-     "den": 1074,
-     "rate": 98.04
+     "num": 1123,
+     "den": 1145,
+     "rate": 98.08
     },
     "speed": {
-     "num": 11869,
-     "den": 337179,
+     "num": 12642,
+     "den": 359102,
      "rate": 3.52
     },
     "redlight": {
-     "num": 12702,
-     "den": 61281,
-     "rate": 20.73
+     "num": 13443,
+     "den": 65036,
+     "rate": 20.67
     },
     "reverse": {
-     "num": 972679,
-     "den": 30870196,
+     "num": 1034213,
+     "den": 32857738,
      "rate": 3.15
     },
     "clothing": {
      "cloth": {
-      "num": 917,
-      "den": 948,
-      "rate": 96.73
+      "num": 990,
+      "den": 1023,
+      "rate": 96.77
      },
      "vis": {
-      "num": 32441.39266532432,
-      "den": 33402,
-      "rate": 97.12
+      "num": 35446.70114746487,
+      "den": 36535,
+      "rate": 97.02
      }
     },
     "high_speed": {
@@ -23694,35 +23694,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 16430,
-     "den": 16635,
-     "rate": 98.77
+     "num": 17438,
+     "den": 17654,
+     "rate": 98.78
     },
     "speed": {
-     "num": 58622,
-     "den": 2996163,
-     "rate": 1.96
+     "num": 63502,
+     "den": 3186464,
+     "rate": 1.99
     },
     "redlight": {
-     "num": 110496,
-     "den": 551564,
-     "rate": 20.03
+     "num": 117203,
+     "den": 586772,
+     "rate": 19.97
     },
     "reverse": {
-     "num": 19287941,
-     "den": 736690581,
-     "rate": 2.62
+     "num": 20484627,
+     "den": 783421739,
+     "rate": 2.61
     },
     "clothing": {
      "cloth": {
-      "num": 9103,
-      "den": 9447,
-      "rate": 96.36
+      "num": 9382,
+      "den": 9739,
+      "rate": 96.33
      },
      "vis": {
-      "num": 288055.9848758146,
-      "den": 302988,
-      "rate": 95.07
+      "num": 298513.0114855384,
+      "den": 313817,
+      "rate": 95.12
      }
     },
     "high_speed": {
@@ -23891,24 +23891,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3139,
-     "den": 3168,
+     "num": 3332,
+     "den": 3363,
      "rate": 99.08
     },
     "speed": {
-     "num": 7878,
-     "den": 400121,
+     "num": 8374,
+     "den": 424408,
      "rate": 1.97
     },
     "redlight": {
-     "num": 6862,
-     "den": 61763,
-     "rate": 11.11
+     "num": 7216,
+     "den": 65452,
+     "rate": 11.02
     },
     "reverse": {
-     "num": 3588807,
-     "den": 166305735,
-     "rate": 2.16
+     "num": 3800360,
+     "den": 176450227,
+     "rate": 2.15
     },
     "clothing": {
      "cloth": {
@@ -24088,24 +24088,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 798,
-     "den": 814,
-     "rate": 98.03
+     "num": 846,
+     "den": 862,
+     "rate": 98.14
     },
     "speed": {
-     "num": 1974,
-     "den": 110615,
-     "rate": 1.78
+     "num": 2075,
+     "den": 117292,
+     "rate": 1.77
     },
     "redlight": {
-     "num": 2093,
-     "den": 22004,
-     "rate": 9.51
+     "num": 2228,
+     "den": 23377,
+     "rate": 9.53
     },
     "reverse": {
-     "num": 762168,
-     "den": 43412387,
-     "rate": 1.76
+     "num": 806172,
+     "den": 45998106,
+     "rate": 1.75
     },
     "clothing": {
      "cloth": {
@@ -24285,23 +24285,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1166,
-     "den": 1168,
-     "rate": 99.83
+     "num": 1238,
+     "den": 1241,
+     "rate": 99.76
     },
     "speed": {
-     "num": 4136,
-     "den": 182123,
-     "rate": 2.27
+     "num": 4427,
+     "den": 193121,
+     "rate": 2.29
     },
     "redlight": {
-     "num": 2656,
-     "den": 20596,
-     "rate": 12.9
+     "num": 2798,
+     "den": 21846,
+     "rate": 12.81
     },
     "reverse": {
-     "num": 1732671,
-     "den": 59694954,
+     "num": 1841789,
+     "den": 63408436,
      "rate": 2.9
     },
     "clothing": {
@@ -24406,24 +24406,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1175,
-     "den": 1186,
-     "rate": 99.07
+     "num": 1248,
+     "den": 1260,
+     "rate": 99.05
     },
     "speed": {
-     "num": 1768,
-     "den": 107383,
-     "rate": 1.65
+     "num": 1872,
+     "den": 113995,
+     "rate": 1.64
     },
     "redlight": {
-     "num": 2113,
-     "den": 19163,
-     "rate": 11.03
+     "num": 2190,
+     "den": 20229,
+     "rate": 10.83
     },
     "reverse": {
-     "num": 1093968,
-     "den": 63198394,
-     "rate": 1.73
+     "num": 1152399,
+     "den": 67043685,
+     "rate": 1.72
     },
     "clothing": {
      "cloth": {
@@ -24603,35 +24603,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1026,
-     "den": 1040,
-     "rate": 98.65
+     "num": 1094,
+     "den": 1108,
+     "rate": 98.74
     },
     "speed": {
-     "num": 3764,
-     "den": 147296,
-     "rate": 2.56
+     "num": 4178,
+     "den": 157028,
+     "rate": 2.66
     },
     "redlight": {
-     "num": 3981,
-     "den": 26180,
-     "rate": 15.21
+     "num": 4241,
+     "den": 27906,
+     "rate": 15.2
     },
     "reverse": {
-     "num": 1471786,
-     "den": 44866972,
-     "rate": 3.28
+     "num": 1561805,
+     "den": 47830332,
+     "rate": 3.27
     },
     "clothing": {
      "cloth": {
-      "num": 575,
-      "den": 593,
-      "rate": 96.96
+      "num": 649,
+      "den": 669,
+      "rate": 97.01
      },
      "vis": {
-      "num": 19171.83212100978,
-      "den": 19842,
-      "rate": 96.62
+      "num": 22018.689071435485,
+      "den": 22759,
+      "rate": 96.75
      }
     },
     "high_speed": {
@@ -24800,35 +24800,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 208,
-     "den": 210,
-     "rate": 99.05
+     "num": 221,
+     "den": 223,
+     "rate": 99.1
     },
     "speed": {
-     "num": 943,
-     "den": 35545,
-     "rate": 2.65
+     "num": 1062,
+     "den": 37752,
+     "rate": 2.81
     },
     "redlight": {
-     "num": 681,
-     "den": 3495,
-     "rate": 19.48
+     "num": 725,
+     "den": 3715,
+     "rate": 19.52
     },
     "reverse": {
-     "num": 261791,
-     "den": 9624017,
-     "rate": 2.72
+     "num": 275489,
+     "den": 10213936,
+     "rate": 2.7
     },
     "clothing": {
      "cloth": {
-      "num": 116,
-      "den": 127,
-      "rate": 91.34
+      "num": 131,
+      "den": 143,
+      "rate": 91.61
      },
      "vis": {
-      "num": 3576.1772595052016,
-      "den": 3726,
-      "rate": 95.98
+      "num": 4108.535520374767,
+      "den": 4278,
+      "rate": 96.04
      }
     },
     "high_speed": {
@@ -24997,35 +24997,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 578,
-     "den": 590,
-     "rate": 97.97
+     "num": 617,
+     "den": 629,
+     "rate": 98.09
     },
     "speed": {
-     "num": 2302,
-     "den": 87322,
-     "rate": 2.64
+     "num": 2554,
+     "den": 93110,
+     "rate": 2.74
     },
     "redlight": {
-     "num": 2461,
-     "den": 18013,
-     "rate": 13.66
+     "num": 2618,
+     "den": 19193,
+     "rate": 13.64
     },
     "reverse": {
-     "num": 909712,
-     "den": 26213996,
-     "rate": 3.47
+     "num": 966801,
+     "den": 27956663,
+     "rate": 3.46
     },
     "clothing": {
      "cloth": {
-      "num": 327,
-      "den": 334,
-      "rate": 97.9
+      "num": 372,
+      "den": 380,
+      "rate": 97.89
      },
      "vis": {
-      "num": 11336.477907793807,
-      "den": 11729,
-      "rate": 96.65
+      "num": 13046.107366580718,
+      "den": 13484,
+      "rate": 96.75
      }
     },
     "high_speed": {
@@ -25194,35 +25194,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 240,
-     "den": 240,
+     "num": 256,
+     "den": 256,
      "rate": 100.0
     },
     "speed": {
-     "num": 519,
-     "den": 24429,
-     "rate": 2.12
+     "num": 562,
+     "den": 26166,
+     "rate": 2.15
     },
     "redlight": {
-     "num": 839,
-     "den": 4672,
-     "rate": 17.96
+     "num": 898,
+     "den": 4998,
+     "rate": 17.97
     },
     "reverse": {
-     "num": 300283,
-     "den": 9028959,
-     "rate": 3.33
+     "num": 319515,
+     "den": 9659733,
+     "rate": 3.31
     },
     "clothing": {
      "cloth": {
-      "num": 132,
-      "den": 132,
+      "num": 146,
+      "den": 146,
       "rate": 100.0
      },
      "vis": {
-      "num": 4259.1769537107775,
-      "den": 4387,
-      "rate": 97.09
+      "num": 4864.046184480008,
+      "den": 4997,
+      "rate": 97.34
      }
     },
     "high_speed": {
@@ -25391,23 +25391,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 9072,
-     "den": 9210,
-     "rate": 98.5
+     "num": 9623,
+     "den": 9767,
+     "rate": 98.53
     },
     "speed": {
-     "num": 32448,
-     "den": 1796840,
-     "rate": 1.81
+     "num": 35157,
+     "den": 1910952,
+     "rate": 1.84
     },
     "redlight": {
-     "num": 87231,
-     "den": 409932,
-     "rate": 21.28
+     "num": 92573,
+     "den": 436300,
+     "rate": 21.22
     },
     "reverse": {
-     "num": 10335385,
-     "den": 405010237,
+     "num": 10984765,
+     "den": 430789327,
      "rate": 2.55
     },
     "clothing": {
@@ -25588,24 +25588,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 762,
-     "den": 770,
-     "rate": 98.96
+     "num": 808,
+     "den": 818,
+     "rate": 98.78
     },
     "speed": {
-     "num": 2773,
-     "den": 147046,
-     "rate": 1.89
+     "num": 2972,
+     "den": 156201,
+     "rate": 1.9
     },
     "redlight": {
-     "num": 6212,
-     "den": 35115,
-     "rate": 17.69
+     "num": 6614,
+     "den": 37236,
+     "rate": 17.76
     },
     "reverse": {
-     "num": 687680,
-     "den": 41250398,
-     "rate": 1.67
+     "num": 739432,
+     "den": 43812853,
+     "rate": 1.69
     },
     "clothing": {
      "cloth": {
@@ -25785,24 +25785,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1116,
-     "den": 1129,
-     "rate": 98.85
+     "num": 1180,
+     "den": 1193,
+     "rate": 98.91
     },
     "speed": {
-     "num": 5592,
-     "den": 213571,
-     "rate": 2.62
+     "num": 6111,
+     "den": 226721,
+     "rate": 2.7
     },
     "redlight": {
-     "num": 8900,
-     "den": 46114,
-     "rate": 19.3
+     "num": 9465,
+     "den": 48918,
+     "rate": 19.35
     },
     "reverse": {
-     "num": 1057904,
-     "den": 35674090,
-     "rate": 2.97
+     "num": 1120158,
+     "den": 37876529,
+     "rate": 2.96
     },
     "clothing": {
      "cloth": {
@@ -25982,24 +25982,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 564,
-     "den": 579,
-     "rate": 97.41
+     "num": 599,
+     "den": 614,
+     "rate": 97.56
     },
     "speed": {
-     "num": 2751,
-     "den": 151368,
-     "rate": 1.82
+     "num": 2994,
+     "den": 161420,
+     "rate": 1.85
     },
     "redlight": {
-     "num": 6420,
-     "den": 37149,
-     "rate": 17.28
+     "num": 6822,
+     "den": 39625,
+     "rate": 17.22
     },
     "reverse": {
-     "num": 696689,
-     "den": 24583624,
-     "rate": 2.83
+     "num": 745021,
+     "den": 26202701,
+     "rate": 2.84
     },
     "clothing": {
      "cloth": {
@@ -26179,24 +26179,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1011,
-     "den": 1017,
-     "rate": 99.41
+     "num": 1072,
+     "den": 1078,
+     "rate": 99.44
     },
     "speed": {
-     "num": 2558,
-     "den": 238139,
-     "rate": 1.07
+     "num": 2773,
+     "den": 253176,
+     "rate": 1.1
     },
     "redlight": {
-     "num": 10911,
-     "den": 51580,
-     "rate": 21.15
+     "num": 11622,
+     "den": 55122,
+     "rate": 21.08
     },
     "reverse": {
-     "num": 1339731,
-     "den": 56043186,
-     "rate": 2.39
+     "num": 1412509,
+     "den": 59581959,
+     "rate": 2.37
     },
     "clothing": {
      "cloth": {
@@ -26376,24 +26376,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 239,
-     "den": 240,
-     "rate": 99.58
+     "num": 255,
+     "den": 256,
+     "rate": 99.61
     },
     "speed": {
-     "num": 280,
-     "den": 44219,
-     "rate": 0.63
+     "num": 320,
+     "den": 47322,
+     "rate": 0.68
     },
     "redlight": {
-     "num": 2097,
-     "den": 10139,
-     "rate": 20.68
+     "num": 2214,
+     "den": 10861,
+     "rate": 20.38
     },
     "reverse": {
-     "num": 381094,
-     "den": 13288411,
-     "rate": 2.87
+     "num": 408018,
+     "den": 14252125,
+     "rate": 2.86
     },
     "clothing": {
      "cloth": {
@@ -26573,24 +26573,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1184,
-     "den": 1218,
-     "rate": 97.21
+     "num": 1257,
+     "den": 1292,
+     "rate": 97.29
     },
     "speed": {
-     "num": 4787,
-     "den": 233678,
-     "rate": 2.05
+     "num": 5149,
+     "den": 248071,
+     "rate": 2.08
     },
     "redlight": {
-     "num": 15444,
-     "den": 61541,
-     "rate": 25.1
+     "num": 16381,
+     "den": 65337,
+     "rate": 25.07
     },
     "reverse": {
-     "num": 1291364,
-     "den": 53845215,
-     "rate": 2.4
+     "num": 1385849,
+     "den": 57165472,
+     "rate": 2.42
     },
     "clothing": {
      "cloth": {
@@ -26770,24 +26770,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1288,
-     "den": 1310,
-     "rate": 98.32
+     "num": 1367,
+     "den": 1390,
+     "rate": 98.35
     },
     "speed": {
-     "num": 3735,
-     "den": 218458,
-     "rate": 1.71
+     "num": 4076,
+     "den": 232377,
+     "rate": 1.75
     },
     "redlight": {
-     "num": 12462,
-     "den": 54519,
-     "rate": 22.86
+     "num": 13170,
+     "den": 58085,
+     "rate": 22.67
     },
     "reverse": {
-     "num": 1572730,
-     "den": 49471779,
-     "rate": 3.18
+     "num": 1664841,
+     "den": 52620592,
+     "rate": 3.16
     },
     "clothing": {
      "cloth": {
@@ -26967,23 +26967,23 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 906,
-     "den": 917,
-     "rate": 98.8
+     "num": 960,
+     "den": 972,
+     "rate": 98.77
     },
     "speed": {
-     "num": 3528,
-     "den": 183935,
-     "rate": 1.92
+     "num": 3840,
+     "den": 195720,
+     "rate": 1.96
     },
     "redlight": {
-     "num": 9543,
-     "den": 41099,
-     "rate": 23.22
+     "num": 10052,
+     "den": 43805,
+     "rate": 22.95
     },
     "reverse": {
-     "num": 1054131,
-     "den": 45059640,
+     "num": 1123258,
+     "den": 47941538,
      "rate": 2.34
     },
     "clothing": {
@@ -27164,24 +27164,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 984,
-     "den": 1000,
+     "num": 1045,
+     "den": 1062,
      "rate": 98.4
     },
     "speed": {
-     "num": 2951,
-     "den": 179410,
-     "rate": 1.64
+     "num": 3184,
+     "den": 191420,
+     "rate": 1.66
     },
     "redlight": {
-     "num": 7700,
-     "den": 37042,
-     "rate": 20.79
+     "num": 8201,
+     "den": 39467,
+     "rate": 20.78
     },
     "reverse": {
-     "num": 1142044,
-     "den": 42989767,
-     "rate": 2.66
+     "num": 1200791,
+     "den": 45855118,
+     "rate": 2.62
     },
     "clothing": {
      "cloth": {
@@ -27361,24 +27361,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 289,
-     "den": 291,
-     "rate": 99.31
+     "num": 307,
+     "den": 309,
+     "rate": 99.35
     },
     "speed": {
-     "num": 1305,
-     "den": 72190,
-     "rate": 1.81
+     "num": 1392,
+     "den": 76437,
+     "rate": 1.82
     },
     "redlight": {
-     "num": 2501,
-     "den": 10138,
-     "rate": 24.67
+     "num": 2660,
+     "den": 10738,
+     "rate": 24.77
     },
     "reverse": {
-     "num": 356981,
-     "den": 10968888,
-     "rate": 3.25
+     "num": 379990,
+     "den": 11626435,
+     "rate": 3.27
     },
     "clothing": {
      "cloth": {
@@ -27558,24 +27558,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 729,
-     "den": 739,
-     "rate": 98.65
+     "num": 773,
+     "den": 783,
+     "rate": 98.72
     },
     "speed": {
-     "num": 2188,
-     "den": 114826,
-     "rate": 1.91
+     "num": 2346,
+     "den": 122087,
+     "rate": 1.92
     },
     "redlight": {
-     "num": 5041,
-     "den": 25496,
-     "rate": 19.77
+     "num": 5372,
+     "den": 27106,
+     "rate": 19.82
     },
     "reverse": {
-     "num": 755037,
-     "den": 31835239,
-     "rate": 2.37
+     "num": 804898,
+     "den": 33854005,
+     "rate": 2.38
     },
     "clothing": {
      "cloth": {
@@ -27755,35 +27755,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3193,
-     "den": 3217,
-     "rate": 99.25
+     "num": 3389,
+     "den": 3416,
+     "rate": 99.21
     },
     "speed": {
-     "num": 14532,
-     "den": 651906,
-     "rate": 2.23
+     "num": 15793,
+     "den": 694076,
+     "rate": 2.28
     },
     "redlight": {
-     "num": 12422,
-     "den": 53689,
-     "rate": 23.14
+     "num": 13173,
+     "den": 57114,
+     "rate": 23.06
     },
     "reverse": {
-     "num": 3891963,
-     "den": 120507637,
-     "rate": 3.23
+     "num": 4137697,
+     "den": 128351853,
+     "rate": 3.22
     },
     "clothing": {
      "cloth": {
-      "num": 1789,
-      "den": 1858,
-      "rate": 96.29
+      "num": 1994,
+      "den": 2074,
+      "rate": 96.14
      },
      "vis": {
-      "num": 59892.494334684714,
-      "den": 62784,
-      "rate": 95.39
+      "num": 67502.66399398292,
+      "den": 70696,
+      "rate": 95.48
      }
     },
     "high_speed": {
@@ -27952,35 +27952,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 102,
-     "den": 105,
-     "rate": 97.14
+     "num": 108,
+     "den": 111,
+     "rate": 97.3
     },
     "speed": {
-     "num": 1010,
-     "den": 26196,
-     "rate": 3.86
+     "num": 1117,
+     "den": 27721,
+     "rate": 4.03
     },
     "redlight": {
-     "num": 496,
-     "den": 1618,
-     "rate": 30.66
+     "num": 521,
+     "den": 1681,
+     "rate": 30.99
     },
     "reverse": {
-     "num": 206152,
-     "den": 4158593,
-     "rate": 4.96
+     "num": 215966,
+     "den": 4403584,
+     "rate": 4.9
     },
     "clothing": {
      "cloth": {
-      "num": 60,
-      "den": 69,
-      "rate": 86.96
+      "num": 67,
+      "den": 77,
+      "rate": 87.01
      },
      "vis": {
-      "num": 2907.7020414673048,
-      "den": 2950,
-      "rate": 98.57
+      "num": 3251.7020414673048,
+      "den": 3294,
+      "rate": 98.72
      }
     },
     "high_speed": {
@@ -28149,35 +28149,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 88,
-     "den": 88,
+     "num": 94,
+     "den": 94,
      "rate": 100.0
     },
     "speed": {
-     "num": 141,
-     "den": 16088,
-     "rate": 0.88
+     "num": 147,
+     "den": 17189,
+     "rate": 0.86
     },
     "redlight": {
-     "num": 165,
-     "den": 689,
-     "rate": 23.95
+     "num": 179,
+     "den": 749,
+     "rate": 23.9
     },
     "reverse": {
-     "num": 112280,
-     "den": 2487395,
-     "rate": 4.51
+     "num": 119228,
+     "den": 2652527,
+     "rate": 4.49
     },
     "clothing": {
      "cloth": {
-      "num": 49,
-      "den": 49,
+      "num": 54,
+      "den": 54,
       "rate": 100.0
      },
      "vis": {
-      "num": 2189.9423171577228,
-      "den": 2448,
-      "rate": 89.46
+      "num": 2436.6998929152983,
+      "den": 2711,
+      "rate": 89.88
      }
     },
     "high_speed": {
@@ -28346,35 +28346,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 138,
-     "den": 138,
+     "num": 147,
+     "den": 147,
      "rate": 100.0
     },
     "speed": {
-     "num": 1046,
-     "den": 40743,
-     "rate": 2.57
+     "num": 1158,
+     "den": 43454,
+     "rate": 2.66
     },
     "redlight": {
-     "num": 1941,
-     "den": 6133,
-     "rate": 31.65
+     "num": 2064,
+     "den": 6486,
+     "rate": 31.82
     },
     "reverse": {
-     "num": 399924,
-     "den": 8173626,
-     "rate": 4.89
+     "num": 434496,
+     "den": 8739277,
+     "rate": 4.97
     },
     "clothing": {
      "cloth": {
-      "num": 76,
-      "den": 76,
+      "num": 85,
+      "den": 85,
       "rate": 100.0
      },
      "vis": {
-      "num": 3784.6879231097428,
-      "den": 4258,
-      "rate": 88.88
+      "num": 4281.710456132275,
+      "den": 4794,
+      "rate": 89.31
      }
     },
     "high_speed": {
@@ -28543,35 +28543,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1076,
-     "den": 1086,
-     "rate": 99.08
+     "num": 1141,
+     "den": 1152,
+     "rate": 99.05
     },
     "speed": {
-     "num": 3867,
-     "den": 199874,
-     "rate": 1.93
+     "num": 4198,
+     "den": 212361,
+     "rate": 1.98
     },
     "redlight": {
-     "num": 2782,
-     "den": 11756,
-     "rate": 23.66
+     "num": 2954,
+     "den": 12520,
+     "rate": 23.59
     },
     "reverse": {
-     "num": 1095098,
-     "den": 34776178,
-     "rate": 3.15
+     "num": 1161447,
+     "den": 36955574,
+     "rate": 3.14
     },
     "clothing": {
      "cloth": {
-      "num": 602,
-      "den": 638,
-      "rate": 94.36
+      "num": 671,
+      "den": 712,
+      "rate": 94.24
      },
      "vis": {
-      "num": 18189.079295720214,
-      "den": 19200,
-      "rate": 94.73
+      "num": 20476.54039685229,
+      "den": 21558,
+      "rate": 94.98
      }
     },
     "high_speed": {
@@ -28740,35 +28740,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1140,
-     "den": 1147,
-     "rate": 99.39
+     "num": 1211,
+     "den": 1219,
+     "rate": 99.34
     },
     "speed": {
-     "num": 3534,
-     "den": 204441,
+     "num": 3767,
+     "den": 217351,
      "rate": 1.73
     },
     "redlight": {
-     "num": 2172,
-     "den": 9488,
-     "rate": 22.89
+     "num": 2298,
+     "den": 10068,
+     "rate": 22.82
     },
     "reverse": {
-     "num": 1042667,
-     "den": 35317260,
-     "rate": 2.95
+     "num": 1110912,
+     "den": 37525319,
+     "rate": 2.96
     },
     "clothing": {
      "cloth": {
-      "num": 640,
-      "den": 651,
-      "rate": 98.31
+      "num": 714,
+      "den": 727,
+      "rate": 98.21
      },
      "vis": {
-      "num": 21153.46001967583,
-      "den": 21822,
-      "rate": 96.94
+      "num": 23884.72033170544,
+      "den": 24654,
+      "rate": 96.88
      }
     },
     "high_speed": {
@@ -28937,35 +28937,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 631,
-     "den": 635,
-     "rate": 99.37
+     "num": 669,
+     "den": 674,
+     "rate": 99.26
     },
     "speed": {
-     "num": 4932,
-     "den": 162328,
-     "rate": 3.04
+     "num": 5404,
+     "den": 173632,
+     "rate": 3.11
     },
     "redlight": {
-     "num": 4847,
-     "den": 23887,
-     "rate": 20.29
+     "num": 5138,
+     "den": 25486,
+     "rate": 20.16
     },
     "reverse": {
-     "num": 1026188,
-     "den": 35175202,
-     "rate": 2.92
+     "num": 1085506,
+     "den": 37629348,
+     "rate": 2.88
     },
     "clothing": {
      "cloth": {
-      "num": 352,
-      "den": 365,
-      "rate": 96.44
+      "num": 392,
+      "den": 408,
+      "rate": 96.08
      },
      "vis": {
-      "num": 11392.026467157591,
-      "den": 11814,
-      "rate": 96.43
+      "num": 12857.694604513992,
+      "den": 13355,
+      "rate": 96.28
      }
     },
     "high_speed": {
@@ -29134,35 +29134,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 18,
-     "den": 18,
+     "num": 19,
+     "den": 19,
      "rate": 100.0
     },
     "speed": {
      "num": 2,
-     "den": 2236,
-     "rate": 0.09
+     "den": 2368,
+     "rate": 0.08
     },
     "redlight": {
      "num": 19,
-     "den": 118,
-     "rate": 16.1
+     "den": 124,
+     "rate": 15.32
     },
     "reverse": {
-     "num": 9654,
-     "den": 419383,
-     "rate": 2.3
+     "num": 10142,
+     "den": 446224,
+     "rate": 2.27
     },
     "clothing": {
      "cloth": {
-      "num": 10,
-      "den": 10,
+      "num": 11,
+      "den": 11,
       "rate": 100.0
      },
      "vis": {
-      "num": 275.59627039627037,
-      "den": 292,
-      "rate": 94.38
+      "num": 313.59627039627037,
+      "den": 330,
+      "rate": 95.03
      }
     },
     "high_speed": {
@@ -29331,35 +29331,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 42310,
-     "den": 42779,
+     "num": 44947,
+     "den": 45448,
      "rate": 98.9
     },
     "speed": {
-     "num": 159701,
-     "den": 5875710,
-     "rate": 2.72
+     "num": 170371,
+     "den": 6242127,
+     "rate": 2.73
     },
     "redlight": {
-     "num": 187348,
-     "den": 998011,
+     "num": 198651,
+     "den": 1058349,
      "rate": 18.77
     },
     "reverse": {
-     "num": 63488486,
-     "den": 1972689214,
+     "num": 67386746,
+     "den": 2095873704,
      "rate": 3.22
     },
     "clothing": {
      "cloth": {
-      "num": 40742,
-      "den": 42404,
-      "rate": 96.08
+      "num": 43562,
+      "den": 45334,
+      "rate": 96.09
      },
      "vis": {
-      "num": 1561033.889806221,
-      "den": 1633033,
-      "rate": 95.59
+      "num": 1675997.7359046445,
+      "den": 1752305,
+      "rate": 95.65
      }
     },
     "high_speed": {
@@ -29528,35 +29528,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 6781,
-     "den": 6884,
-     "rate": 98.5
+     "num": 7207,
+     "den": 7319,
+     "rate": 98.47
     },
     "speed": {
-     "num": 27026,
-     "den": 989008,
-     "rate": 2.73
+     "num": 28969,
+     "den": 1053348,
+     "rate": 2.75
     },
     "redlight": {
-     "num": 31630,
-     "den": 187209,
-     "rate": 16.9
+     "num": 33715,
+     "den": 198736,
+     "rate": 16.96
     },
     "reverse": {
-     "num": 14283346,
-     "den": 322053906,
+     "num": 15204572,
+     "den": 342479579,
      "rate": 4.44
     },
     "clothing": {
      "cloth": {
-      "num": 6636,
-      "den": 6906,
-      "rate": 96.09
+      "num": 7096,
+      "den": 7380,
+      "rate": 96.15
      },
      "vis": {
-      "num": 237985.33849076155,
-      "den": 249290,
-      "rate": 95.47
+      "num": 256090.76034186277,
+      "den": 267943,
+      "rate": 95.58
      }
     },
     "high_speed": {
@@ -29725,35 +29725,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 993,
-     "den": 1011,
-     "rate": 98.22
+     "num": 1056,
+     "den": 1075,
+     "rate": 98.23
     },
     "speed": {
-     "num": 3174,
-     "den": 126875,
-     "rate": 2.5
+     "num": 3423,
+     "den": 135232,
+     "rate": 2.53
     },
     "redlight": {
-     "num": 3502,
-     "den": 19095,
-     "rate": 18.34
+     "num": 3756,
+     "den": 20315,
+     "rate": 18.49
     },
     "reverse": {
-     "num": 1881425,
-     "den": 43245239,
-     "rate": 4.35
+     "num": 2016911,
+     "den": 46042124,
+     "rate": 4.38
     },
     "clothing": {
      "cloth": {
-      "num": 989,
-      "den": 1075,
-      "rate": 92.0
+      "num": 1058,
+      "den": 1149,
+      "rate": 92.08
      },
      "vis": {
-      "num": 32486.388871159237,
-      "den": 34957,
-      "rate": 92.93
+      "num": 35004.69772043017,
+      "den": 37600,
+      "rate": 93.1
      }
     },
     "high_speed": {
@@ -29922,35 +29922,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1503,
-     "den": 1536,
-     "rate": 97.85
+     "num": 1598,
+     "den": 1633,
+     "rate": 97.86
     },
     "speed": {
-     "num": 5519,
-     "den": 179346,
-     "rate": 3.08
+     "num": 5808,
+     "den": 190532,
+     "rate": 3.05
     },
     "redlight": {
-     "num": 7439,
-     "den": 28514,
-     "rate": 26.09
+     "num": 7920,
+     "den": 30335,
+     "rate": 26.11
     },
     "reverse": {
-     "num": 4735454,
-     "den": 75529020,
-     "rate": 6.27
+     "num": 5010953,
+     "den": 80206712,
+     "rate": 6.25
     },
     "clothing": {
      "cloth": {
-      "num": 1485,
-      "den": 1511,
-      "rate": 98.28
+      "num": 1586,
+      "den": 1612,
+      "rate": 98.39
      },
      "vis": {
-      "num": 54895.565286028366,
-      "den": 58092,
-      "rate": 94.5
+      "num": 59031.76978648502,
+      "den": 62404,
+      "rate": 94.6
      }
     },
     "high_speed": {
@@ -30119,35 +30119,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1874,
-     "den": 1895,
-     "rate": 98.89
+     "num": 1995,
+     "den": 2017,
+     "rate": 98.91
     },
     "speed": {
-     "num": 8312,
-     "den": 307627,
+     "num": 8861,
+     "den": 327688,
      "rate": 2.7
     },
     "redlight": {
-     "num": 6911,
-     "den": 36588,
-     "rate": 18.89
+     "num": 7364,
+     "den": 38966,
+     "rate": 18.9
     },
     "reverse": {
-     "num": 3565960,
-     "den": 92471561,
-     "rate": 3.86
+     "num": 3807784,
+     "den": 98468913,
+     "rate": 3.87
     },
     "clothing": {
      "cloth": {
-      "num": 1810,
-      "den": 1854,
+      "num": 1933,
+      "den": 1980,
       "rate": 97.63
      },
      "vis": {
-      "num": 68924.88231675111,
-      "den": 70431,
-      "rate": 97.86
+      "num": 74155.12719923264,
+      "den": 75772,
+      "rate": 97.87
      }
     },
     "high_speed": {
@@ -30316,35 +30316,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1459,
-     "den": 1485,
-     "rate": 98.25
+     "num": 1543,
+     "den": 1574,
+     "rate": 98.03
     },
     "speed": {
-     "num": 6932,
-     "den": 264092,
-     "rate": 2.62
+     "num": 7588,
+     "den": 282205,
+     "rate": 2.69
     },
     "redlight": {
-     "num": 9824,
-     "den": 78819,
-     "rate": 12.46
+     "num": 10465,
+     "den": 83482,
+     "rate": 12.54
     },
     "reverse": {
-     "num": 2314206,
-     "den": 67750989,
-     "rate": 3.42
+     "num": 2480176,
+     "den": 72036385,
+     "rate": 3.44
     },
     "clothing": {
      "cloth": {
-      "num": 1431,
-      "den": 1493,
-      "rate": 95.85
+      "num": 1533,
+      "den": 1599,
+      "rate": 95.87
      },
      "vis": {
-      "num": 47133.06884146636,
-      "den": 49435,
-      "rate": 95.34
+      "num": 50678.53552476312,
+      "den": 53080,
+      "rate": 95.48
      }
     },
     "high_speed": {
@@ -30513,35 +30513,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 224,
-     "den": 225,
-     "rate": 99.56
+     "num": 238,
+     "den": 239,
+     "rate": 99.58
     },
     "speed": {
-     "num": 466,
-     "den": 21620,
-     "rate": 2.16
+     "num": 485,
+     "den": 22837,
+     "rate": 2.12
     },
     "redlight": {
-     "num": 682,
-     "den": 5990,
-     "rate": 11.39
+     "num": 714,
+     "den": 6306,
+     "rate": 11.32
     },
     "reverse": {
-     "num": 167505,
-     "den": 8120070,
-     "rate": 2.06
+     "num": 175354,
+     "den": 8563604,
+     "rate": 2.05
     },
     "clothing": {
      "cloth": {
-      "num": 215,
-      "den": 227,
-      "rate": 94.71
+      "num": 229,
+      "den": 241,
+      "rate": 95.02
      },
      "vis": {
-      "num": 6873.98870227378,
-      "den": 7709,
-      "rate": 89.17
+      "num": 7397.491480051558,
+      "den": 8246,
+      "rate": 89.71
      }
     },
     "high_speed": {
@@ -30710,35 +30710,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 728,
-     "den": 732,
-     "rate": 99.45
+     "num": 777,
+     "den": 781,
+     "rate": 99.49
     },
     "speed": {
-     "num": 2623,
-     "den": 89448,
-     "rate": 2.93
+     "num": 2804,
+     "den": 94854,
+     "rate": 2.96
     },
     "redlight": {
-     "num": 3272,
-     "den": 18203,
-     "rate": 17.98
+     "num": 3496,
+     "den": 19332,
+     "rate": 18.08
     },
     "reverse": {
-     "num": 1618796,
-     "den": 34937027,
-     "rate": 4.63
+     "num": 1713394,
+     "den": 37161841,
+     "rate": 4.61
     },
     "clothing": {
      "cloth": {
-      "num": 706,
-      "den": 746,
-      "rate": 94.64
+      "num": 757,
+      "den": 799,
+      "rate": 94.74
      },
      "vis": {
-      "num": 27671.44447308254,
-      "den": 28666,
-      "rate": 96.53
+      "num": 29823.13863089995,
+      "den": 30841,
+      "rate": 96.7
      }
     },
     "high_speed": {
@@ -30907,35 +30907,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 9690,
-     "den": 9757,
-     "rate": 99.31
+     "num": 10297,
+     "den": 10367,
+     "rate": 99.32
     },
     "speed": {
-     "num": 55244,
-     "den": 1612522,
-     "rate": 3.43
+     "num": 59467,
+     "den": 1718866,
+     "rate": 3.46
     },
     "redlight": {
-     "num": 41800,
-     "den": 242418,
-     "rate": 17.24
+     "num": 44568,
+     "den": 257630,
+     "rate": 17.3
     },
     "reverse": {
-     "num": 13104952,
-     "den": 454426352,
-     "rate": 2.88
+     "num": 14011474,
+     "den": 485051599,
+     "rate": 2.89
     },
     "clothing": {
      "cloth": {
-      "num": 8251,
-      "den": 8438,
-      "rate": 97.78
+      "num": 8907,
+      "den": 9113,
+      "rate": 97.74
      },
      "vis": {
-      "num": 332413.37881071906,
-      "den": 339805,
-      "rate": 97.82
+      "num": 360708.0928141636,
+      "den": 368691,
+      "rate": 97.83
      }
     },
     "high_speed": {
@@ -31104,35 +31104,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1310,
-     "den": 1317,
-     "rate": 99.47
+     "num": 1384,
+     "den": 1392,
+     "rate": 99.43
     },
     "speed": {
-     "num": 837,
-     "den": 28123,
+     "num": 880,
+     "den": 29569,
      "rate": 2.98
     },
     "redlight": {
-     "num": 950,
-     "den": 7107,
-     "rate": 13.37
+     "num": 1005,
+     "den": 7494,
+     "rate": 13.41
     },
     "reverse": {
-     "num": 1311273,
-     "den": 55851882,
-     "rate": 2.35
+     "num": 1403746,
+     "den": 59435052,
+     "rate": 2.36
     },
     "clothing": {
      "cloth": {
-      "num": 1111,
-      "den": 1143,
-      "rate": 97.2
+      "num": 1197,
+      "den": 1235,
+      "rate": 96.92
      },
      "vis": {
-      "num": 41465.9778299479,
-      "den": 42404,
-      "rate": 97.79
+      "num": 44671.93308365214,
+      "den": 45664,
+      "rate": 97.83
      }
     },
     "high_speed": {
@@ -31301,35 +31301,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1091,
-     "den": 1095,
-     "rate": 99.63
+     "num": 1157,
+     "den": 1161,
+     "rate": 99.66
     },
     "speed": {
-     "num": 3382,
-     "den": 112490,
-     "rate": 3.01
+     "num": 3681,
+     "den": 119429,
+     "rate": 3.08
     },
     "redlight": {
-     "num": 8990,
-     "den": 57122,
-     "rate": 15.74
+     "num": 9614,
+     "den": 60809,
+     "rate": 15.81
     },
     "reverse": {
-     "num": 1312493,
-     "den": 67260764,
-     "rate": 1.95
+     "num": 1412049,
+     "den": 71743430,
+     "rate": 1.97
     },
     "clothing": {
      "cloth": {
-      "num": 946,
-      "den": 950,
-      "rate": 99.58
+      "num": 1021,
+      "den": 1026,
+      "rate": 99.51
      },
      "vis": {
-      "num": 35158.93433111274,
-      "den": 35635,
-      "rate": 98.66
+      "num": 38057.96188104818,
+      "den": 38564,
+      "rate": 98.69
      }
     },
     "high_speed": {
@@ -31498,35 +31498,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1528,
-     "den": 1536,
-     "rate": 99.48
+     "num": 1621,
+     "den": 1629,
+     "rate": 99.51
     },
     "speed": {
-     "num": 6967,
-     "den": 319848,
-     "rate": 2.18
+     "num": 7525,
+     "den": 340208,
+     "rate": 2.21
     },
     "redlight": {
-     "num": 10221,
-     "den": 83367,
-     "rate": 12.26
+     "num": 10901,
+     "den": 88433,
+     "rate": 12.33
     },
     "reverse": {
-     "num": 1538199,
-     "den": 69348926,
-     "rate": 2.22
+     "num": 1632146,
+     "den": 73780163,
+     "rate": 2.21
     },
     "clothing": {
      "cloth": {
-      "num": 1321,
-      "den": 1378,
-      "rate": 95.86
+      "num": 1425,
+      "den": 1486,
+      "rate": 95.9
      },
      "vis": {
-      "num": 51292.221378829796,
-      "den": 52470,
-      "rate": 97.76
+      "num": 55631.13040926015,
+      "den": 56895,
+      "rate": 97.78
      }
     },
     "high_speed": {
@@ -31695,35 +31695,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 998,
-     "den": 1005,
-     "rate": 99.3
+     "num": 1060,
+     "den": 1067,
+     "rate": 99.34
     },
     "speed": {
-     "num": 8095,
-     "den": 148893,
-     "rate": 5.44
+     "num": 8677,
+     "den": 158624,
+     "rate": 5.47
     },
     "redlight": {
-     "num": 4081,
-     "den": 17819,
-     "rate": 22.9
+     "num": 4326,
+     "den": 18949,
+     "rate": 22.83
     },
     "reverse": {
-     "num": 2593625,
-     "den": 50629638,
-     "rate": 5.12
+     "num": 2779718,
+     "den": 54011459,
+     "rate": 5.15
     },
     "clothing": {
      "cloth": {
-      "num": 827,
-      "den": 858,
-      "rate": 96.39
+      "num": 893,
+      "den": 927,
+      "rate": 96.33
      },
      "vis": {
-      "num": 32532.381620210843,
-      "den": 33530,
-      "rate": 97.02
+      "num": 35435.76476900649,
+      "den": 36503,
+      "rate": 97.08
      }
     },
     "high_speed": {
@@ -31892,35 +31892,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 570,
-     "den": 577,
-     "rate": 98.79
+     "num": 601,
+     "den": 609,
+     "rate": 98.69
     },
     "speed": {
-     "num": 1699,
-     "den": 34296,
-     "rate": 4.95
+     "num": 1823,
+     "den": 36427,
+     "rate": 5.0
     },
     "redlight": {
-     "num": 899,
-     "den": 6224,
-     "rate": 14.44
+     "num": 948,
+     "den": 6574,
+     "rate": 14.42
     },
     "reverse": {
-     "num": 379422,
-     "den": 12094636,
-     "rate": 3.14
+     "num": 402097,
+     "den": 12852722,
+     "rate": 3.13
     },
     "clothing": {
      "cloth": {
-      "num": 481,
-      "den": 492,
-      "rate": 97.76
+      "num": 517,
+      "den": 529,
+      "rate": 97.73
      },
      "vis": {
-      "num": 17197.57514793737,
-      "den": 18106,
-      "rate": 94.98
+      "num": 18780.796808016417,
+      "den": 19740,
+      "rate": 95.14
      }
     },
     "high_speed": {
@@ -32089,35 +32089,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1477,
-     "den": 1489,
-     "rate": 99.19
+     "num": 1578,
+     "den": 1590,
+     "rate": 99.25
     },
     "speed": {
-     "num": 13617,
-     "den": 331773,
-     "rate": 4.1
+     "num": 14777,
+     "den": 355762,
+     "rate": 4.15
     },
     "redlight": {
-     "num": 4056,
-     "den": 15228,
-     "rate": 26.64
+     "num": 4376,
+     "den": 16332,
+     "rate": 26.79
     },
     "reverse": {
-     "num": 2647519,
-     "den": 76856358,
-     "rate": 3.44
+     "num": 2849327,
+     "den": 82659066,
+     "rate": 3.45
     },
     "clothing": {
      "cloth": {
-      "num": 1265,
-      "den": 1291,
-      "rate": 97.99
+      "num": 1373,
+      "den": 1400,
+      "rate": 98.07
      },
      "vis": {
-      "num": 57172.81126187881,
-      "den": 57906,
-      "rate": 98.73
+      "num": 62421.67077067165,
+      "den": 63281,
+      "rate": 98.64
      }
     },
     "high_speed": {
@@ -32286,35 +32286,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1850,
-     "den": 1865,
-     "rate": 99.2
+     "num": 1974,
+     "den": 1989,
+     "rate": 99.25
     },
     "speed": {
-     "num": 18705,
-     "den": 578296,
-     "rate": 3.23
+     "num": 20008,
+     "den": 616306,
+     "rate": 3.25
     },
     "redlight": {
-     "num": 9997,
-     "den": 41048,
-     "rate": 24.35
+     "num": 10633,
+     "den": 43613,
+     "rate": 24.38
     },
     "reverse": {
-     "num": 2882801,
-     "den": 98887124,
-     "rate": 2.92
+     "num": 3062705,
+     "den": 105544435,
+     "rate": 2.9
     },
     "clothing": {
      "cloth": {
-      "num": 1575,
-      "den": 1600,
-      "rate": 98.44
+      "num": 1702,
+      "den": 1730,
+      "rate": 98.38
      },
      "vis": {
-      "num": 68534.98540783359,
-      "den": 70211,
-      "rate": 97.61
+      "num": 74255.86214650131,
+      "den": 76060,
+      "rate": 97.63
      }
     },
     "high_speed": {
@@ -32445,35 +32445,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 258,
-     "den": 261,
-     "rate": 98.85
+     "num": 275,
+     "den": 278,
+     "rate": 98.92
     },
     "speed": {
-     "num": 974,
-     "den": 31113,
-     "rate": 3.13
+     "num": 1071,
+     "den": 33249,
+     "rate": 3.22
     },
     "redlight": {
-     "num": 1191,
-     "den": 7998,
-     "rate": 14.89
+     "num": 1280,
+     "den": 8563,
+     "rate": 14.95
     },
     "reverse": {
-     "num": 186591,
-     "den": 12016854,
-     "rate": 1.55
+     "num": 202648,
+     "den": 12824678,
+     "rate": 1.58
     },
     "clothing": {
      "cloth": {
-      "num": 219,
-      "den": 218,
-      "rate": 100.46
+      "num": 235,
+      "den": 234,
+      "rate": 100.43
      },
      "vis": {
-      "num": 9752.436743775623,
-      "den": 9806,
-      "rate": 99.45
+      "num": 10556.629051467931,
+      "den": 10612,
+      "rate": 99.48
      }
     },
     "high_speed": {
@@ -32642,35 +32642,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 608,
-     "den": 612,
-     "rate": 99.35
+     "num": 647,
+     "den": 652,
+     "rate": 99.23
     },
     "speed": {
-     "num": 968,
-     "den": 27690,
+     "num": 1025,
+     "den": 29292,
      "rate": 3.5
     },
     "redlight": {
-     "num": 1415,
-     "den": 6505,
-     "rate": 21.75
+     "num": 1485,
+     "den": 6863,
+     "rate": 21.64
     },
     "reverse": {
-     "num": 253029,
-     "den": 11480170,
-     "rate": 2.2
+     "num": 267038,
+     "den": 12200594,
+     "rate": 2.19
     },
     "clothing": {
      "cloth": {
-      "num": 506,
-      "den": 508,
-      "rate": 99.61
+      "num": 544,
+      "den": 546,
+      "rate": 99.63
      },
      "vis": {
-      "num": 19306.055089192243,
-      "den": 19737,
-      "rate": 97.82
+      "num": 20896.343894538943,
+      "den": 21372,
+      "rate": 97.77
      }
     },
     "high_speed": {
@@ -32839,35 +32839,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 8205,
-     "den": 8326,
+     "num": 8728,
+     "den": 8856,
      "rate": 98.55
     },
     "speed": {
-     "num": 19631,
-     "den": 971109,
-     "rate": 2.02
+     "num": 21014,
+     "den": 1034996,
+     "rate": 2.03
     },
     "redlight": {
-     "num": 24973,
-     "den": 103975,
-     "rate": 24.02
+     "num": 26646,
+     "den": 110767,
+     "rate": 24.06
     },
     "reverse": {
-     "num": 8430337,
-     "den": 346304526,
+     "num": 8968036,
+     "den": 369366579,
      "rate": 2.43
     },
     "clothing": {
      "cloth": {
-      "num": 8610,
-      "den": 8992,
-      "rate": 95.75
+      "num": 9159,
+      "den": 9567,
+      "rate": 95.74
      },
      "vis": {
-      "num": 333373.8322789666,
-      "den": 352266,
-      "rate": 94.64
+      "num": 356294.54866696993,
+      "den": 376196,
+      "rate": 94.71
      }
     },
     "high_speed": {
@@ -33036,35 +33036,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1090,
-     "den": 1110,
-     "rate": 98.2
+     "num": 1160,
+     "den": 1181,
+     "rate": 98.22
     },
     "speed": {
-     "num": 1119,
-     "den": 87449,
-     "rate": 1.28
+     "num": 1206,
+     "den": 93369,
+     "rate": 1.29
     },
     "redlight": {
-     "num": 769,
-     "den": 3265,
-     "rate": 23.55
+     "num": 818,
+     "den": 3489,
+     "rate": 23.45
     },
     "reverse": {
-     "num": 988915,
-     "den": 41394269,
-     "rate": 2.39
+     "num": 1049126,
+     "den": 44188513,
+     "rate": 2.37
     },
     "clothing": {
      "cloth": {
-      "num": 1130,
-      "den": 1230,
-      "rate": 91.87
+      "num": 1205,
+      "den": 1310,
+      "rate": 91.98
      },
      "vis": {
-      "num": 37344.9489943814,
-      "den": 40699,
-      "rate": 91.76
+      "num": 39778.276994464504,
+      "den": 43320,
+      "rate": 91.82
      }
     },
     "high_speed": {
@@ -33233,35 +33233,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1506,
-     "den": 1529,
-     "rate": 98.5
+     "num": 1594,
+     "den": 1618,
+     "rate": 98.52
     },
     "speed": {
-     "num": 1682,
-     "den": 161136,
-     "rate": 1.04
+     "num": 1812,
+     "den": 171576,
+     "rate": 1.06
     },
     "redlight": {
-     "num": 3625,
-     "den": 18310,
-     "rate": 19.8
+     "num": 3840,
+     "den": 19369,
+     "rate": 19.83
     },
     "reverse": {
-     "num": 986354,
-     "den": 53909123,
-     "rate": 1.83
+     "num": 1044545,
+     "den": 57522276,
+     "rate": 1.82
     },
     "clothing": {
      "cloth": {
-      "num": 1553,
-      "den": 1608,
-      "rate": 96.58
+      "num": 1650,
+      "den": 1709,
+      "rate": 96.55
      },
      "vis": {
-      "num": 57422.16029174259,
-      "den": 59406,
-      "rate": 96.66
+      "num": 60966.38139778318,
+      "den": 63128,
+      "rate": 96.58
      }
     },
     "high_speed": {
@@ -33430,35 +33430,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 516,
-     "den": 528,
-     "rate": 97.73
+     "num": 551,
+     "den": 563,
+     "rate": 97.87
     },
     "speed": {
-     "num": 1222,
-     "den": 53663,
-     "rate": 2.28
+     "num": 1347,
+     "den": 57685,
+     "rate": 2.34
     },
     "redlight": {
-     "num": 1650,
-     "den": 6948,
-     "rate": 23.75
+     "num": 1768,
+     "den": 7460,
+     "rate": 23.7
     },
     "reverse": {
-     "num": 319874,
-     "den": 18008365,
-     "rate": 1.78
+     "num": 340051,
+     "den": 19229755,
+     "rate": 1.77
     },
     "clothing": {
      "cloth": {
-      "num": 546,
-      "den": 550,
-      "rate": 99.27
+      "num": 582,
+      "den": 586,
+      "rate": 99.32
      },
      "vis": {
-      "num": 19645.636412463155,
-      "den": 20874,
-      "rate": 94.12
+      "num": 21068.010758455595,
+      "den": 22377,
+      "rate": 94.15
      }
     },
     "high_speed": {
@@ -33627,35 +33627,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1008,
-     "den": 1016,
-     "rate": 99.21
+     "num": 1072,
+     "den": 1082,
+     "rate": 99.08
     },
     "speed": {
-     "num": 2652,
-     "den": 141905,
-     "rate": 1.87
+     "num": 2860,
+     "den": 150533,
+     "rate": 1.9
     },
     "redlight": {
-     "num": 2616,
-     "den": 11603,
-     "rate": 22.55
+     "num": 2754,
+     "den": 12305,
+     "rate": 22.38
     },
     "reverse": {
-     "num": 628654,
-     "den": 37553373,
+     "num": 667282,
+     "den": 39955219,
      "rate": 1.67
     },
     "clothing": {
      "cloth": {
-      "num": 1043,
-      "den": 1084,
-      "rate": 96.22
+      "num": 1110,
+      "den": 1153,
+      "rate": 96.27
      },
      "vis": {
-      "num": 39870.80285282716,
-      "den": 41666,
-      "rate": 95.69
+      "num": 42593.94809092241,
+      "den": 44429,
+      "rate": 95.87
      }
     },
     "high_speed": {
@@ -33824,35 +33824,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1834,
-     "den": 1858,
-     "rate": 98.71
+     "num": 1951,
+     "den": 1977,
+     "rate": 98.68
     },
     "speed": {
-     "num": 7423,
-     "den": 251907,
+     "num": 7923,
+     "den": 268161,
      "rate": 2.95
     },
     "redlight": {
-     "num": 7927,
-     "den": 29946,
-     "rate": 26.47
+     "num": 8498,
+     "den": 31914,
+     "rate": 26.63
     },
     "reverse": {
-     "num": 3401757,
-     "den": 100241271,
+     "num": 3622597,
+     "den": 106861330,
      "rate": 3.39
     },
     "clothing": {
      "cloth": {
-      "num": 1912,
-      "den": 2040,
-      "rate": 93.73
+      "num": 2030,
+      "den": 2169,
+      "rate": 93.59
      },
      "vis": {
-      "num": 80206.05943377821,
-      "den": 84552,
-      "rate": 94.86
+      "num": 85813.3320954009,
+      "den": 90350,
+      "rate": 94.98
      }
     },
     "high_speed": {
@@ -34021,35 +34021,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1447,
-     "den": 1464,
-     "rate": 98.84
+     "num": 1542,
+     "den": 1560,
+     "rate": 98.85
     },
     "speed": {
-     "num": 3154,
-     "den": 184437,
+     "num": 3369,
+     "den": 197260,
      "rate": 1.71
     },
     "redlight": {
-     "num": 5099,
-     "den": 22366,
-     "rate": 22.8
+     "num": 5422,
+     "den": 23873,
+     "rate": 22.71
     },
     "reverse": {
-     "num": 1160532,
-     "den": 56764980,
+     "num": 1235698,
+     "den": 60661072,
      "rate": 2.04
     },
     "clothing": {
      "cloth": {
-      "num": 1551,
-      "den": 1584,
-      "rate": 97.92
+      "num": 1652,
+      "den": 1688,
+      "rate": 97.87
      },
      "vis": {
-      "num": 64538.657471108134,
-      "den": 67670,
-      "rate": 95.37
+      "num": 69314.21063005111,
+      "den": 72645,
+      "rate": 95.41
      }
     },
     "high_speed": {
@@ -34218,35 +34218,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 804,
-     "den": 821,
-     "rate": 97.93
+     "num": 858,
+     "den": 875,
+     "rate": 98.06
     },
     "speed": {
-     "num": 2379,
-     "den": 90612,
-     "rate": 2.63
+     "num": 2497,
+     "den": 96412,
+     "rate": 2.59
     },
     "redlight": {
-     "num": 3287,
-     "den": 11537,
-     "rate": 28.49
+     "num": 3546,
+     "den": 12357,
+     "rate": 28.7
     },
     "reverse": {
-     "num": 944251,
-     "den": 38433145,
+     "num": 1008737,
+     "den": 40948414,
      "rate": 2.46
     },
     "clothing": {
      "cloth": {
-      "num": 875,
-      "den": 896,
-      "rate": 97.66
+      "num": 930,
+      "den": 952,
+      "rate": 97.69
      },
      "vis": {
-      "num": 34345.56682266536,
-      "den": 37399,
-      "rate": 91.84
+      "num": 36760.38869989195,
+      "den": 39947,
+      "rate": 92.02
      }
     },
     "high_speed": {
@@ -34415,35 +34415,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 17634,
-     "den": 17812,
-     "rate": 99.0
+     "num": 18715,
+     "den": 18906,
+     "rate": 98.99
     },
     "speed": {
-     "num": 57800,
-     "den": 2303071,
-     "rate": 2.51
+     "num": 60921,
+     "den": 2434917,
+     "rate": 2.5
     },
     "redlight": {
-     "num": 88945,
-     "den": 464409,
-     "rate": 19.15
+     "num": 93722,
+     "den": 491216,
+     "rate": 19.08
     },
     "reverse": {
-     "num": 27669851,
-     "den": 849904430,
-     "rate": 3.26
+     "num": 29202664,
+     "den": 898975947,
+     "rate": 3.25
     },
     "clothing": {
      "cloth": {
-      "num": 17245,
-      "den": 18068,
-      "rate": 95.44
+      "num": 18400,
+      "den": 19274,
+      "rate": 95.47
      },
      "vis": {
-      "num": 657261.3402257739,
-      "den": 691672,
-      "rate": 95.03
+      "num": 702904.3340816465,
+      "den": 739475,
+      "rate": 95.05
      }
     },
     "high_speed": {
@@ -34612,35 +34612,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1353,
-     "den": 1372,
-     "rate": 98.62
+     "num": 1439,
+     "den": 1459,
+     "rate": 98.63
     },
     "speed": {
-     "num": 3403,
-     "den": 187854,
+     "num": 3591,
+     "den": 198432,
      "rate": 1.81
     },
     "redlight": {
-     "num": 6329,
-     "den": 30694,
-     "rate": 20.62
+     "num": 6656,
+     "den": 32474,
+     "rate": 20.5
     },
     "reverse": {
-     "num": 3750873,
-     "den": 83136041,
-     "rate": 4.51
+     "num": 3936692,
+     "den": 87863178,
+     "rate": 4.48
     },
     "clothing": {
      "cloth": {
-      "num": 1326,
-      "den": 1576,
-      "rate": 84.14
+      "num": 1417,
+      "den": 1681,
+      "rate": 84.3
      },
      "vis": {
-      "num": 49558.74907160321,
-      "den": 52980,
-      "rate": 93.54
+      "num": 52994.78975446979,
+      "den": 56637,
+      "rate": 93.57
      }
     },
     "high_speed": {
@@ -34809,35 +34809,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 862,
-     "den": 866,
-     "rate": 99.54
+     "num": 914,
+     "den": 919,
+     "rate": 99.46
     },
     "speed": {
-     "num": 1744,
-     "den": 130616,
-     "rate": 1.34
+     "num": 1859,
+     "den": 138101,
+     "rate": 1.35
     },
     "redlight": {
-     "num": 4534,
-     "den": 24423,
-     "rate": 18.56
+     "num": 4799,
+     "den": 25777,
+     "rate": 18.62
     },
     "reverse": {
-     "num": 1446711,
-     "den": 39448236,
+     "num": 1528711,
+     "den": 41609233,
      "rate": 3.67
     },
     "clothing": {
      "cloth": {
-      "num": 825,
-      "den": 877,
-      "rate": 94.07
+      "num": 879,
+      "den": 934,
+      "rate": 94.11
      },
      "vis": {
-      "num": 33756.523718647295,
-      "den": 35335,
-      "rate": 95.53
+      "num": 36106.070244723225,
+      "den": 37762,
+      "rate": 95.61
      }
     },
     "high_speed": {
@@ -35006,35 +35006,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1012,
-     "den": 1014,
-     "rate": 99.8
+     "num": 1075,
+     "den": 1078,
+     "rate": 99.72
     },
     "speed": {
-     "num": 3189,
-     "den": 142405,
-     "rate": 2.24
+     "num": 3356,
+     "den": 150935,
+     "rate": 2.22
     },
     "redlight": {
-     "num": 5774,
-     "den": 29104,
-     "rate": 19.84
+     "num": 6105,
+     "den": 30792,
+     "rate": 19.83
     },
     "reverse": {
-     "num": 1515725,
-     "den": 44872377,
-     "rate": 3.38
+     "num": 1609901,
+     "den": 47497791,
+     "rate": 3.39
     },
     "clothing": {
      "cloth": {
-      "num": 974,
-      "den": 1007,
-      "rate": 96.72
+      "num": 1040,
+      "den": 1076,
+      "rate": 96.65
      },
      "vis": {
-      "num": 38655.99209015976,
-      "den": 39881,
-      "rate": 96.93
+      "num": 41399.872566350234,
+      "den": 42723,
+      "rate": 96.9
      }
     },
     "high_speed": {
@@ -35203,35 +35203,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1244,
-     "den": 1258,
-     "rate": 98.89
+     "num": 1321,
+     "den": 1335,
+     "rate": 98.95
     },
     "speed": {
-     "num": 3527,
-     "den": 90280,
-     "rate": 3.91
+     "num": 3808,
+     "den": 96010,
+     "rate": 3.97
     },
     "redlight": {
-     "num": 2188,
-     "den": 12616,
-     "rate": 17.34
+     "num": 2323,
+     "den": 13385,
+     "rate": 17.36
     },
     "reverse": {
-     "num": 1798948,
-     "den": 63921246,
-     "rate": 2.81
+     "num": 1912649,
+     "den": 67895927,
+     "rate": 2.82
     },
     "clothing": {
      "cloth": {
-      "num": 1245,
-      "den": 1295,
-      "rate": 96.14
+      "num": 1326,
+      "den": 1380,
+      "rate": 96.09
      },
      "vis": {
-      "num": 39633.82191062298,
-      "den": 42036,
-      "rate": 94.29
+      "num": 42468.86070581471,
+      "den": 44969,
+      "rate": 94.44
      }
     },
     "high_speed": {
@@ -35400,35 +35400,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 732,
-     "den": 734,
-     "rate": 99.73
+     "num": 776,
+     "den": 779,
+     "rate": 99.61
     },
     "speed": {
-     "num": 1777,
-     "den": 56841,
-     "rate": 3.13
+     "num": 1880,
+     "den": 59866,
+     "rate": 3.14
     },
     "redlight": {
-     "num": 1259,
-     "den": 7061,
-     "rate": 17.83
+     "num": 1358,
+     "den": 7504,
+     "rate": 18.1
     },
     "reverse": {
-     "num": 829844,
-     "den": 24746212,
-     "rate": 3.35
+     "num": 871012,
+     "den": 26178935,
+     "rate": 3.33
     },
     "clothing": {
      "cloth": {
-      "num": 694,
-      "den": 725,
-      "rate": 95.72
+      "num": 742,
+      "den": 774,
+      "rate": 95.87
      },
      "vis": {
-      "num": 26330.03170273701,
-      "den": 27575,
-      "rate": 95.49
+      "num": 28164.262802498586,
+      "den": 29538,
+      "rate": 95.35
      }
     },
     "high_speed": {
@@ -35597,35 +35597,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 894,
-     "den": 899,
-     "rate": 99.44
+     "num": 949,
+     "den": 954,
+     "rate": 99.48
     },
     "speed": {
-     "num": 2577,
-     "den": 156478,
-     "rate": 1.65
+     "num": 2675,
+     "den": 165236,
+     "rate": 1.62
     },
     "redlight": {
-     "num": 5728,
-     "den": 26725,
-     "rate": 21.43
+     "num": 6023,
+     "den": 28232,
+     "rate": 21.33
     },
     "reverse": {
-     "num": 1629587,
-     "den": 43469986,
+     "num": 1717306,
+     "den": 45801553,
      "rate": 3.75
     },
     "clothing": {
      "cloth": {
-      "num": 863,
-      "den": 881,
-      "rate": 97.96
+      "num": 922,
+      "den": 941,
+      "rate": 97.98
      },
      "vis": {
-      "num": 32521.18882615069,
-      "den": 34522,
-      "rate": 94.2
+      "num": 34773.66746362162,
+      "den": 36957,
+      "rate": 94.09
      }
     },
     "high_speed": {
@@ -35794,35 +35794,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1295,
-     "den": 1315,
-     "rate": 98.48
+     "num": 1374,
+     "den": 1396,
+     "rate": 98.42
     },
     "speed": {
-     "num": 4298,
-     "den": 177323,
-     "rate": 2.42
+     "num": 4490,
+     "den": 186488,
+     "rate": 2.41
     },
     "redlight": {
-     "num": 8030,
-     "den": 36059,
-     "rate": 22.27
+     "num": 8415,
+     "den": 37863,
+     "rate": 22.22
     },
     "reverse": {
-     "num": 1958265,
-     "den": 55138105,
-     "rate": 3.55
+     "num": 2054625,
+     "den": 57965765,
+     "rate": 3.54
     },
     "clothing": {
      "cloth": {
-      "num": 1261,
-      "den": 1291,
-      "rate": 97.68
+      "num": 1346,
+      "den": 1379,
+      "rate": 97.61
      },
      "vis": {
-      "num": 48153.06332759112,
-      "den": 50684,
-      "rate": 95.01
+      "num": 51566.30448990896,
+      "den": 54260,
+      "rate": 95.04
      }
     },
     "high_speed": {
@@ -35991,35 +35991,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1234,
-     "den": 1253,
-     "rate": 98.48
+     "num": 1309,
+     "den": 1329,
+     "rate": 98.5
     },
     "speed": {
-     "num": 5035,
-     "den": 173532,
-     "rate": 2.9
+     "num": 5371,
+     "den": 183357,
+     "rate": 2.93
     },
     "redlight": {
-     "num": 5764,
-     "den": 24736,
-     "rate": 23.3
+     "num": 6093,
+     "den": 26124,
+     "rate": 23.32
     },
     "reverse": {
-     "num": 2051915,
-     "den": 54516179,
-     "rate": 3.76
+     "num": 2173627,
+     "den": 57678377,
+     "rate": 3.77
     },
     "clothing": {
      "cloth": {
-      "num": 1182,
-      "den": 1195,
-      "rate": 98.91
+      "num": 1258,
+      "den": 1272,
+      "rate": 98.9
      },
      "vis": {
-      "num": 46319.216344156965,
-      "den": 48306,
-      "rate": 95.89
+      "num": 49512.138960510274,
+      "den": 51631,
+      "rate": 95.9
      }
     },
     "high_speed": {
@@ -36188,35 +36188,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1269,
-     "den": 1284,
-     "rate": 98.83
+     "num": 1347,
+     "den": 1362,
+     "rate": 98.9
     },
     "speed": {
-     "num": 6150,
-     "den": 185118,
-     "rate": 3.32
+     "num": 6475,
+     "den": 195499,
+     "rate": 3.31
     },
     "redlight": {
-     "num": 5919,
-     "den": 26382,
-     "rate": 22.44
+     "num": 6258,
+     "den": 27835,
+     "rate": 22.48
     },
     "reverse": {
-     "num": 2286531,
-     "den": 58486265,
-     "rate": 3.91
+     "num": 2436221,
+     "den": 61880200,
+     "rate": 3.94
     },
     "clothing": {
      "cloth": {
-      "num": 1242,
-      "den": 1259,
-      "rate": 98.65
+      "num": 1324,
+      "den": 1343,
+      "rate": 98.59
      },
      "vis": {
-      "num": 50433.525568810786,
-      "den": 54037,
-      "rate": 93.33
+      "num": 54114.530431820574,
+      "den": 57938,
+      "rate": 93.4
      }
     },
     "high_speed": {
@@ -36385,35 +36385,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1463,
-     "den": 1475,
-     "rate": 99.19
+     "num": 1552,
+     "den": 1565,
+     "rate": 99.17
     },
     "speed": {
-     "num": 7589,
-     "den": 256514,
-     "rate": 2.96
+     "num": 8001,
+     "den": 271853,
+     "rate": 2.94
     },
     "redlight": {
-     "num": 9236,
-     "den": 60672,
-     "rate": 15.22
+     "num": 9737,
+     "den": 64337,
+     "rate": 15.13
     },
     "reverse": {
-     "num": 1285352,
-     "den": 70039040,
-     "rate": 1.84
+     "num": 1356329,
+     "den": 74177574,
+     "rate": 1.83
     },
     "clothing": {
      "cloth": {
-      "num": 1413,
-      "den": 1464,
-      "rate": 96.52
+      "num": 1510,
+      "den": 1563,
+      "rate": 96.61
      },
      "vis": {
-      "num": 54872.21403157996,
-      "den": 56546,
-      "rate": 97.04
+      "num": 58679.26813137096,
+      "den": 60452,
+      "rate": 97.07
      }
     },
     "high_speed": {
@@ -36582,35 +36582,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1788,
-     "den": 1805,
-     "rate": 99.06
+     "num": 1896,
+     "den": 1916,
+     "rate": 98.96
     },
     "speed": {
-     "num": 8324,
-     "den": 290351,
-     "rate": 2.87
+     "num": 8760,
+     "den": 307492,
+     "rate": 2.85
     },
     "redlight": {
-     "num": 10752,
-     "den": 71363,
-     "rate": 15.07
+     "num": 11353,
+     "den": 75569,
+     "rate": 15.02
     },
     "reverse": {
-     "num": 1643048,
-     "den": 80741215,
-     "rate": 2.03
+     "num": 1740721,
+     "den": 85481850,
+     "rate": 2.04
     },
     "clothing": {
      "cloth": {
-      "num": 1734,
-      "den": 1792,
-      "rate": 96.76
+      "num": 1849,
+      "den": 1910,
+      "rate": 96.81
      },
      "vis": {
-      "num": 64709.28167784213,
-      "den": 67338,
-      "rate": 96.1
+      "num": 69014.75365588599,
+      "den": 71801,
+      "rate": 96.12
      }
     },
     "high_speed": {
@@ -36779,35 +36779,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1244,
-     "den": 1250,
-     "rate": 99.52
+     "num": 1320,
+     "den": 1326,
+     "rate": 99.55
     },
     "speed": {
-     "num": 2317,
-     "den": 95244,
-     "rate": 2.43
+     "num": 2436,
+     "den": 100779,
+     "rate": 2.42
     },
     "redlight": {
-     "num": 5314,
-     "den": 37375,
-     "rate": 14.22
+     "num": 5644,
+     "den": 39725,
+     "rate": 14.21
     },
     "reverse": {
-     "num": 1491146,
-     "den": 66353566,
+     "num": 1584424,
+     "den": 70431186,
      "rate": 2.25
     },
     "clothing": {
      "cloth": {
-      "num": 1306,
-      "den": 1375,
-      "rate": 94.98
+      "num": 1394,
+      "den": 1467,
+      "rate": 95.02
      },
      "vis": {
-      "num": 53034.60504635291,
-      "den": 55112,
-      "rate": 96.23
+      "num": 56617.130879394994,
+      "den": 58777,
+      "rate": 96.33
      }
     },
     "high_speed": {
@@ -36976,35 +36976,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 386,
-     "den": 389,
-     "rate": 99.23
+     "num": 411,
+     "den": 414,
+     "rate": 99.28
     },
     "speed": {
-     "num": 600,
-     "den": 25085,
+     "num": 643,
+     "den": 26895,
      "rate": 2.39
     },
     "redlight": {
-     "num": 914,
-     "den": 4739,
-     "rate": 19.29
+     "num": 966,
+     "den": 5066,
+     "rate": 19.07
     },
     "reverse": {
-     "num": 178050,
-     "den": 17485141,
+     "num": 189315,
+     "den": 18613539,
      "rate": 1.02
     },
     "clothing": {
      "cloth": {
-      "num": 393,
-      "den": 395,
-      "rate": 99.49
+      "num": 420,
+      "den": 422,
+      "rate": 99.53
      },
      "vis": {
-      "num": 12985.699380745797,
-      "den": 13826,
-      "rate": 93.92
+      "num": 13873.779552766757,
+      "den": 14786,
+      "rate": 93.83
      }
     },
     "high_speed": {
@@ -37173,35 +37173,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1109,
-     "den": 1120,
-     "rate": 99.02
+     "num": 1178,
+     "den": 1190,
+     "rate": 98.99
     },
     "speed": {
-     "num": 3038,
-     "den": 138978,
-     "rate": 2.19
+     "num": 3145,
+     "den": 146296,
+     "rate": 2.15
     },
     "redlight": {
-     "num": 7115,
-     "den": 27532,
-     "rate": 25.84
+     "num": 7385,
+     "den": 28959,
+     "rate": 25.5
     },
     "reverse": {
-     "num": 2609809,
-     "den": 58224903,
-     "rate": 4.48
+     "num": 2727885,
+     "den": 61379966,
+     "rate": 4.44
     },
     "clothing": {
      "cloth": {
-      "num": 1052,
-      "den": 1125,
-      "rate": 93.51
+      "num": 1124,
+      "den": 1201,
+      "rate": 93.59
      },
      "vis": {
-      "num": 40292.34077375459,
-      "den": 43030,
-      "rate": 93.64
+      "num": 43123.42166981885,
+      "den": 46018,
+      "rate": 93.71
      }
     },
     "high_speed": {
@@ -37370,35 +37370,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1091,
-     "den": 1113,
-     "rate": 98.02
+     "num": 1159,
+     "den": 1181,
+     "rate": 98.14
     },
     "speed": {
-     "num": 2949,
-     "den": 140558,
-     "rate": 2.1
+     "num": 3049,
+     "den": 148256,
+     "rate": 2.06
     },
     "redlight": {
-     "num": 7247,
-     "den": 27967,
-     "rate": 25.91
+     "num": 7587,
+     "den": 29485,
+     "rate": 25.73
     },
     "reverse": {
-     "num": 2575459,
-     "den": 58920325,
-     "rate": 4.37
+     "num": 2710168,
+     "den": 62229025,
+     "rate": 4.36
     },
     "clothing": {
      "cloth": {
-      "num": 1059,
-      "den": 1107,
-      "rate": 95.66
+      "num": 1129,
+      "den": 1181,
+      "rate": 95.6
      },
      "vis": {
-      "num": 42026.219602464735,
-      "den": 45443,
-      "rate": 92.48
+      "num": 44925.09811171949,
+      "den": 48539,
+      "rate": 92.55
      }
     },
     "high_speed": {
@@ -37567,35 +37567,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 658,
-     "den": 665,
-     "rate": 98.95
+     "num": 695,
+     "den": 703,
+     "rate": 98.86
     },
     "speed": {
-     "num": 1283,
-     "den": 55894,
-     "rate": 2.3
+     "num": 1382,
+     "den": 59422,
+     "rate": 2.33
     },
     "redlight": {
-     "num": 2842,
-     "den": 16961,
-     "rate": 16.76
+     "num": 3020,
+     "den": 18089,
+     "rate": 16.7
     },
     "reverse": {
-     "num": 618588,
-     "den": 30405593,
-     "rate": 2.03
+     "num": 653078,
+     "den": 32291848,
+     "rate": 2.02
     },
     "clothing": {
      "cloth": {
-      "num": 676,
-      "den": 704,
-      "rate": 96.02
+      "num": 720,
+      "den": 750,
+      "rate": 96.0
      },
      "vis": {
-      "num": 23978.867152552317,
-      "den": 25021,
-      "rate": 95.83
+      "num": 25570.384660969823,
+      "den": 26687,
+      "rate": 95.82
      }
     },
     "high_speed": {
@@ -37764,35 +37764,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 13027,
-     "den": 13227,
-     "rate": 98.49
+     "num": 13834,
+     "den": 14042,
+     "rate": 98.52
     },
     "speed": {
-     "num": 37509,
-     "den": 2144606,
-     "rate": 1.75
+     "num": 40658,
+     "den": 2283168,
+     "rate": 1.78
     },
     "redlight": {
-     "num": 81164,
-     "den": 568069,
+     "num": 86487,
+     "den": 605052,
      "rate": 14.29
     },
     "reverse": {
-     "num": 10180288,
-     "den": 680179974,
-     "rate": 1.5
+     "num": 10808497,
+     "den": 724367870,
+     "rate": 1.49
     },
     "clothing": {
      "cloth": {
-      "num": 11227,
-      "den": 11730,
+      "num": 12060,
+      "den": 12600,
       "rate": 95.71
      },
      "vis": {
-      "num": 403525.04077713704,
-      "den": 451414,
-      "rate": 89.39
+      "num": 435117.8238211818,
+      "den": 485299,
+      "rate": 89.66
      }
     },
     "high_speed": {
@@ -37961,35 +37961,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 9698,
-     "den": 9848,
-     "rate": 98.48
+     "num": 10298,
+     "den": 10454,
+     "rate": 98.51
     },
     "speed": {
-     "num": 27057,
-     "den": 1619273,
-     "rate": 1.67
+     "num": 29404,
+     "den": 1723959,
+     "rate": 1.71
     },
     "redlight": {
-     "num": 62691,
-     "den": 437065,
-     "rate": 14.34
+     "num": 66917,
+     "den": 465690,
+     "rate": 14.37
     },
     "reverse": {
-     "num": 7712038,
-     "den": 492335790,
-     "rate": 1.57
+     "num": 8199241,
+     "den": 524315017,
+     "rate": 1.56
     },
     "clothing": {
      "cloth": {
-      "num": 8168,
-      "den": 8508,
-      "rate": 96.0
+      "num": 8790,
+      "den": 9155,
+      "rate": 96.01
      },
      "vis": {
-      "num": 297675.377685634,
-      "den": 331282,
-      "rate": 89.86
+      "num": 321432.58435394574,
+      "den": 356990,
+      "rate": 90.04
      }
     },
     "high_speed": {
@@ -38158,35 +38158,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1145,
-     "den": 1160,
-     "rate": 98.71
+     "num": 1215,
+     "den": 1231,
+     "rate": 98.7
     },
     "speed": {
-     "num": 3913,
-     "den": 169060,
-     "rate": 2.31
+     "num": 4246,
+     "den": 179887,
+     "rate": 2.36
     },
     "redlight": {
-     "num": 4520,
-     "den": 39639,
-     "rate": 11.4
+     "num": 4868,
+     "den": 42340,
+     "rate": 11.5
     },
     "reverse": {
-     "num": 1026820,
-     "den": 57901775,
+     "num": 1088583,
+     "den": 61610388,
      "rate": 1.77
     },
     "clothing": {
      "cloth": {
-      "num": 953,
-      "den": 986,
-      "rate": 96.65
+      "num": 1027,
+      "den": 1062,
+      "rate": 96.7
      },
      "vis": {
-      "num": 35440.633183642734,
-      "den": 38915,
-      "rate": 91.07
+      "num": 38274.43403865271,
+      "den": 42074,
+      "rate": 90.97
      }
     },
     "high_speed": {
@@ -38355,35 +38355,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 868,
-     "den": 877,
-     "rate": 98.97
+     "num": 924,
+     "den": 933,
+     "rate": 99.04
     },
     "speed": {
-     "num": 1999,
-     "den": 172225,
-     "rate": 1.16
+     "num": 2183,
+     "den": 183719,
+     "rate": 1.19
     },
     "redlight": {
-     "num": 7214,
-     "den": 43712,
-     "rate": 16.5
+     "num": 7680,
+     "den": 46530,
+     "rate": 16.51
     },
     "reverse": {
-     "num": 737209,
-     "den": 41792032,
-     "rate": 1.76
+     "num": 796742,
+     "den": 44543973,
+     "rate": 1.79
     },
     "clothing": {
      "cloth": {
-      "num": 731,
-      "den": 766,
-      "rate": 95.43
+      "num": 787,
+      "den": 825,
+      "rate": 95.39
      },
      "vis": {
-      "num": 26204.284659479148,
-      "den": 29831,
-      "rate": 87.84
+      "num": 28258.027254335273,
+      "den": 32100,
+      "rate": 88.03
      }
     },
     "high_speed": {
@@ -38552,35 +38552,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1317,
-     "den": 1329,
-     "rate": 99.1
+     "num": 1404,
+     "den": 1417,
+     "rate": 99.08
     },
     "speed": {
-     "num": 3122,
-     "den": 178125,
-     "rate": 1.75
+     "num": 3416,
+     "den": 189929,
+     "rate": 1.8
     },
     "redlight": {
-     "num": 4931,
-     "den": 47615,
-     "rate": 10.36
+     "num": 5331,
+     "den": 50936,
+     "rate": 10.47
     },
     "reverse": {
-     "num": 1141032,
-     "den": 66965772,
+     "num": 1216165,
+     "den": 71493068,
      "rate": 1.7
     },
     "clothing": {
      "cloth": {
-      "num": 1134,
-      "den": 1161,
-      "rate": 97.67
+      "num": 1222,
+      "den": 1251,
+      "rate": 97.68
      },
      "vis": {
-      "num": 42935.006310586985,
-      "den": 48359,
-      "rate": 88.78
+      "num": 46527.02586165218,
+      "den": 52147,
+      "rate": 89.22
      }
     },
     "high_speed": {
@@ -38749,35 +38749,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1536,
-     "den": 1568,
-     "rate": 97.96
+     "num": 1637,
+     "den": 1669,
+     "rate": 98.08
     },
     "speed": {
-     "num": 4474,
-     "den": 329901,
-     "rate": 1.36
+     "num": 4923,
+     "den": 352030,
+     "rate": 1.4
     },
     "redlight": {
-     "num": 15504,
-     "den": 86960,
-     "rate": 17.83
+     "num": 16589,
+     "den": 92754,
+     "rate": 17.88
     },
     "reverse": {
-     "num": 1440956,
-     "den": 78641352,
+     "num": 1531182,
+     "den": 83897854,
      "rate": 1.83
     },
     "clothing": {
      "cloth": {
-      "num": 1291,
-      "den": 1375,
-      "rate": 93.89
+      "num": 1392,
+      "den": 1482,
+      "rate": 93.93
      },
      "vis": {
-      "num": 47798.628856016345,
-      "den": 53326,
-      "rate": 89.63
+      "num": 51611.62155213813,
+      "den": 57545,
+      "rate": 89.69
      }
     },
     "high_speed": {
@@ -38946,35 +38946,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 947,
-     "den": 968,
-     "rate": 97.83
+     "num": 1006,
+     "den": 1028,
+     "rate": 97.86
     },
     "speed": {
-     "num": 2918,
-     "den": 139076,
-     "rate": 2.1
+     "num": 3112,
+     "den": 147817,
+     "rate": 2.11
     },
     "redlight": {
-     "num": 3967,
-     "den": 32399,
-     "rate": 12.24
+     "num": 4258,
+     "den": 34627,
+     "rate": 12.3
     },
     "reverse": {
-     "num": 945982,
-     "den": 49208819,
-     "rate": 1.92
+     "num": 1001392,
+     "den": 52301214,
+     "rate": 1.91
     },
     "clothing": {
      "cloth": {
-      "num": 795,
-      "den": 834,
-      "rate": 95.32
+      "num": 854,
+      "den": 896,
+      "rate": 95.31
      },
      "vis": {
-      "num": 30002.998966041738,
-      "den": 32488,
-      "rate": 92.35
+      "num": 32239.262504566555,
+      "den": 34933,
+      "rate": 92.29
      }
     },
     "high_speed": {
@@ -39143,35 +39143,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1604,
-     "den": 1628,
-     "rate": 98.53
+     "num": 1696,
+     "den": 1721,
+     "rate": 98.55
     },
     "speed": {
-     "num": 4770,
-     "den": 287682,
-     "rate": 1.66
+     "num": 5166,
+     "den": 305407,
+     "rate": 1.69
     },
     "redlight": {
-     "num": 13034,
-     "den": 85180,
-     "rate": 15.3
+     "num": 13895,
+     "den": 90506,
+     "rate": 15.35
     },
     "reverse": {
-     "num": 938610,
-     "den": 83602054,
+     "num": 998259,
+     "den": 88744692,
      "rate": 1.12
     },
     "clothing": {
      "cloth": {
-      "num": 1321,
-      "den": 1358,
-      "rate": 97.28
+      "num": 1418,
+      "den": 1458,
+      "rate": 97.26
      },
      "vis": {
-      "num": 49295.71626915925,
-      "den": 55755,
-      "rate": 88.41
+      "num": 53230.15812699021,
+      "den": 59923,
+      "rate": 88.83
      }
     },
     "high_speed": {
@@ -39340,35 +39340,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 889,
-     "den": 903,
-     "rate": 98.45
+     "num": 941,
+     "den": 957,
+     "rate": 98.33
     },
     "speed": {
-     "num": 3062,
-     "den": 102447,
-     "rate": 2.99
+     "num": 3305,
+     "den": 109217,
+     "rate": 3.03
     },
     "redlight": {
-     "num": 2269,
-     "den": 28363,
-     "rate": 8.0
+     "num": 2397,
+     "den": 30199,
+     "rate": 7.94
     },
     "reverse": {
-     "num": 734805,
-     "den": 52424962,
-     "rate": 1.4
+     "num": 770559,
+     "den": 55999335,
+     "rate": 1.38
     },
     "clothing": {
      "cloth": {
-      "num": 749,
-      "den": 795,
-      "rate": 94.21
+      "num": 809,
+      "den": 858,
+      "rate": 94.29
      },
      "vis": {
-      "num": 25750.97626895675,
-      "den": 27025,
-      "rate": 95.29
+      "num": 27867.243381758068,
+      "den": 29208,
+      "rate": 95.41
      }
     },
     "high_speed": {
@@ -39537,35 +39537,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1392,
-     "den": 1415,
-     "rate": 98.37
+     "num": 1475,
+     "den": 1498,
+     "rate": 98.46
     },
     "speed": {
-     "num": 2799,
-     "den": 240757,
-     "rate": 1.16
+     "num": 3053,
+     "den": 255953,
+     "rate": 1.19
     },
     "redlight": {
-     "num": 11252,
-     "den": 73197,
-     "rate": 15.37
+     "num": 11899,
+     "den": 77798,
+     "rate": 15.29
     },
     "reverse": {
-     "num": 746624,
-     "den": 61799024,
+     "num": 796359,
+     "den": 65724493,
      "rate": 1.21
     },
     "clothing": {
      "cloth": {
-      "num": 1194,
-      "den": 1233,
-      "rate": 96.84
+      "num": 1281,
+      "den": 1323,
+      "rate": 96.83
      },
      "vis": {
-      "num": 40247.13317175082,
-      "den": 45583,
-      "rate": 88.29
+      "num": 43424.811633852005,
+      "den": 49060,
+      "rate": 88.51
      }
     },
     "high_speed": {
@@ -39734,35 +39734,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3329,
-     "den": 3379,
-     "rate": 98.52
+     "num": 3536,
+     "den": 3588,
+     "rate": 98.55
     },
     "speed": {
-     "num": 10452,
-     "den": 525333,
-     "rate": 1.99
+     "num": 11254,
+     "den": 559209,
+     "rate": 2.01
     },
     "redlight": {
-     "num": 18473,
-     "den": 131004,
-     "rate": 14.1
+     "num": 19570,
+     "den": 139362,
+     "rate": 14.04
     },
     "reverse": {
-     "num": 2468250,
-     "den": 187844184,
-     "rate": 1.31
+     "num": 2609256,
+     "den": 200052853,
+     "rate": 1.3
     },
     "clothing": {
      "cloth": {
-      "num": 3059,
-      "den": 3222,
-      "rate": 94.94
+      "num": 3270,
+      "den": 3445,
+      "rate": 94.92
      },
      "vis": {
-      "num": 105849.66309150367,
-      "den": 120132,
-      "rate": 88.11
+      "num": 113685.23946723677,
+      "den": 128309,
+      "rate": 88.6
      }
     },
     "high_speed": {
@@ -39931,35 +39931,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1163,
-     "den": 1181,
-     "rate": 98.48
+     "num": 1240,
+     "den": 1258,
+     "rate": 98.57
     },
     "speed": {
-     "num": 1746,
-     "den": 149694,
+     "num": 1867,
+     "den": 159632,
      "rate": 1.17
     },
     "redlight": {
-     "num": 4466,
-     "den": 35418,
-     "rate": 12.61
+     "num": 4719,
+     "den": 37735,
+     "rate": 12.51
     },
     "reverse": {
-     "num": 700369,
-     "den": 58992297,
-     "rate": 1.19
+     "num": 743688,
+     "den": 62951933,
+     "rate": 1.18
     },
     "clothing": {
      "cloth": {
-      "num": 1061,
-      "den": 1080,
-      "rate": 98.24
+      "num": 1137,
+      "den": 1157,
+      "rate": 98.27
      },
      "vis": {
-      "num": 38591.100832606964,
-      "den": 40361,
-      "rate": 95.61
+      "num": 41310.59190586978,
+      "den": 43156,
+      "rate": 95.72
      }
     },
     "high_speed": {
@@ -40128,35 +40128,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1682,
-     "den": 1711,
-     "rate": 98.31
+     "num": 1787,
+     "den": 1818,
+     "rate": 98.29
     },
     "speed": {
-     "num": 7635,
-     "den": 313810,
-     "rate": 2.43
+     "num": 8249,
+     "den": 333902,
+     "rate": 2.47
     },
     "redlight": {
-     "num": 12192,
-     "den": 81813,
+     "num": 12955,
+     "den": 86974,
      "rate": 14.9
     },
     "reverse": {
-     "num": 1271439,
-     "den": 100190370,
-     "rate": 1.27
+     "num": 1343249,
+     "den": 106669593,
+     "rate": 1.26
     },
     "clothing": {
      "cloth": {
-      "num": 1562,
-      "den": 1684,
-      "rate": 92.76
+      "num": 1671,
+      "den": 1801,
+      "rate": 92.78
      },
      "vis": {
-      "num": 51619.00254369555,
-      "den": 62989,
-      "rate": 81.95
+      "num": 55706.85062046043,
+      "den": 67316,
+      "rate": 82.75
      }
     },
     "high_speed": {
@@ -40325,35 +40325,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 424,
-     "den": 427,
-     "rate": 99.3
+     "num": 445,
+     "den": 448,
+     "rate": 99.33
     },
     "speed": {
-     "num": 1025,
-     "den": 53932,
-     "rate": 1.9
+     "num": 1092,
+     "den": 57184,
+     "rate": 1.91
     },
     "redlight": {
-     "num": 1717,
-     "den": 12461,
-     "rate": 13.78
+     "num": 1791,
+     "den": 13222,
+     "rate": 13.55
     },
     "reverse": {
-     "num": 458252,
-     "den": 25236078,
-     "rate": 1.82
+     "num": 481517,
+     "den": 26734875,
+     "rate": 1.8
     },
     "clothing": {
      "cloth": {
-      "num": 383,
-      "den": 405,
-      "rate": 94.57
+      "num": 406,
+      "den": 431,
+      "rate": 94.2
      },
      "vis": {
-      "num": 13549.13591280803,
-      "den": 14547,
-      "rate": 93.14
+      "num": 14449.77313851336,
+      "den": 15466,
+      "rate": 93.43
      }
     },
     "high_speed": {
@@ -40522,35 +40522,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 60,
-     "den": 60,
+     "num": 64,
+     "den": 64,
      "rate": 100.0
     },
     "speed": {
      "num": 46,
-     "den": 7897,
-     "rate": 0.58
+     "den": 8491,
+     "rate": 0.54
     },
     "redlight": {
-     "num": 98,
-     "den": 1312,
-     "rate": 7.47
+     "num": 105,
+     "den": 1431,
+     "rate": 7.34
     },
     "reverse": {
-     "num": 38190,
-     "den": 3425439,
-     "rate": 1.11
+     "num": 40802,
+     "den": 3696452,
+     "rate": 1.1
     },
     "clothing": {
      "cloth": {
-      "num": 53,
-      "den": 53,
+      "num": 56,
+      "den": 56,
       "rate": 100.0
      },
      "vis": {
-      "num": 2090.4238023929975,
-      "den": 2235,
-      "rate": 93.53
+      "num": 2218.0238023929974,
+      "den": 2371,
+      "rate": 93.55
      }
     },
     "high_speed": {
@@ -40719,35 +40719,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4301,
-     "den": 4348,
-     "rate": 98.92
+     "num": 4571,
+     "den": 4619,
+     "rate": 98.96
     },
     "speed": {
-     "num": 9157,
-     "den": 380158,
-     "rate": 2.41
+     "num": 9817,
+     "den": 403381,
+     "rate": 2.43
     },
     "redlight": {
-     "num": 32107,
-     "den": 166179,
-     "rate": 19.32
+     "num": 33715,
+     "den": 176295,
+     "rate": 19.12
     },
     "reverse": {
-     "num": 5324438,
-     "den": 260754058,
-     "rate": 2.04
+     "num": 5628570,
+     "den": 277173962,
+     "rate": 2.03
     },
     "clothing": {
      "cloth": {
-      "num": 4298,
-      "den": 4417,
-      "rate": 97.31
+      "num": 4583,
+      "den": 4711,
+      "rate": 97.28
      },
      "vis": {
-      "num": 181499.8790596947,
-      "den": 189245,
-      "rate": 95.91
+      "num": 193138.0843438172,
+      "den": 201296,
+      "rate": 95.95
      }
     },
     "high_speed": {
@@ -40916,35 +40916,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 575,
-     "den": 582,
-     "rate": 98.8
+     "num": 614,
+     "den": 621,
+     "rate": 98.87
     },
     "speed": {
-     "num": 2763,
-     "den": 146382,
-     "rate": 1.89
+     "num": 2988,
+     "den": 155150,
+     "rate": 1.93
     },
     "redlight": {
-     "num": 6280,
-     "den": 33779,
-     "rate": 18.59
+     "num": 6612,
+     "den": 35632,
+     "rate": 18.56
     },
     "reverse": {
-     "num": 747995,
-     "den": 30505585,
+     "num": 790918,
+     "den": 32344803,
      "rate": 2.45
     },
     "clothing": {
      "cloth": {
-      "num": 654,
-      "den": 653,
-      "rate": 100.15
+      "num": 694,
+      "den": 693,
+      "rate": 100.14
      },
      "vis": {
-      "num": 22545.677194561173,
-      "den": 24437,
-      "rate": 92.26
+      "num": 23897.35243389984,
+      "den": 25857,
+      "rate": 92.42
      }
     },
     "high_speed": {
@@ -41113,35 +41113,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 575,
-     "den": 582,
-     "rate": 98.8
+     "num": 614,
+     "den": 621,
+     "rate": 98.87
     },
     "speed": {
-     "num": 2763,
-     "den": 146382,
-     "rate": 1.89
+     "num": 2988,
+     "den": 155150,
+     "rate": 1.93
     },
     "redlight": {
-     "num": 6280,
-     "den": 33779,
-     "rate": 18.59
+     "num": 6612,
+     "den": 35632,
+     "rate": 18.56
     },
     "reverse": {
-     "num": 747995,
-     "den": 30505585,
+     "num": 790918,
+     "den": 32344803,
      "rate": 2.45
     },
     "clothing": {
      "cloth": {
-      "num": 654,
-      "den": 653,
-      "rate": 100.15
+      "num": 694,
+      "den": 693,
+      "rate": 100.14
      },
      "vis": {
-      "num": 22545.677194561173,
-      "den": 24437,
-      "rate": 92.26
+      "num": 23897.35243389984,
+      "den": 25857,
+      "rate": 92.42
      }
     },
     "high_speed": {
@@ -41310,35 +41310,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3726,
-     "den": 3766,
-     "rate": 98.94
+     "num": 3957,
+     "den": 3998,
+     "rate": 98.97
     },
     "speed": {
-     "num": 6394,
-     "den": 233776,
-     "rate": 2.74
+     "num": 6829,
+     "den": 248231,
+     "rate": 2.75
     },
     "redlight": {
-     "num": 25827,
-     "den": 132400,
-     "rate": 19.51
+     "num": 27103,
+     "den": 140663,
+     "rate": 19.27
     },
     "reverse": {
-     "num": 4576443,
-     "den": 230248473,
-     "rate": 1.99
+     "num": 4837652,
+     "den": 244829159,
+     "rate": 1.98
     },
     "clothing": {
      "cloth": {
-      "num": 3644,
-      "den": 3764,
-      "rate": 96.81
+      "num": 3889,
+      "den": 4018,
+      "rate": 96.79
      },
      "vis": {
-      "num": 158954.20186513357,
-      "den": 164808,
-      "rate": 96.45
+      "num": 169240.73190991738,
+      "den": 175439,
+      "rate": 96.47
      }
     },
     "high_speed": {
@@ -41507,35 +41507,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 866,
-     "den": 880,
-     "rate": 98.41
+     "num": 921,
+     "den": 935,
+     "rate": 98.5
     },
     "speed": {
-     "num": 2122,
-     "den": 88988,
-     "rate": 2.38
+     "num": 2290,
+     "den": 94309,
+     "rate": 2.43
     },
     "redlight": {
-     "num": 7688,
-     "den": 51502,
-     "rate": 14.93
+     "num": 8104,
+     "den": 54743,
+     "rate": 14.8
     },
     "reverse": {
-     "num": 655209,
-     "den": 49326985,
-     "rate": 1.33
+     "num": 691499,
+     "den": 52456386,
+     "rate": 1.32
     },
     "clothing": {
      "cloth": {
-      "num": 848,
-      "den": 915,
-      "rate": 92.68
+      "num": 908,
+      "den": 979,
+      "rate": 92.75
      },
      "vis": {
-      "num": 34700.95603652277,
-      "den": 36279,
-      "rate": 95.65
+      "num": 36979.1873145022,
+      "den": 38637,
+      "rate": 95.71
      }
     },
     "high_speed": {
@@ -41704,35 +41704,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 661,
-     "den": 664,
-     "rate": 99.55
+     "num": 705,
+     "den": 708,
+     "rate": 99.58
     },
     "speed": {
-     "num": 1970,
-     "den": 67604,
-     "rate": 2.91
+     "num": 2066,
+     "den": 71801,
+     "rate": 2.88
     },
     "redlight": {
-     "num": 2865,
-     "den": 11387,
-     "rate": 25.16
+     "num": 2976,
+     "den": 12025,
+     "rate": 24.75
     },
     "reverse": {
-     "num": 1208633,
-     "den": 34555628,
+     "num": 1282526,
+     "den": 36686713,
      "rate": 3.5
     },
     "clothing": {
      "cloth": {
-      "num": 634,
-      "den": 654,
-      "rate": 96.94
+      "num": 679,
+      "den": 701,
+      "rate": 96.86
      },
      "vis": {
-      "num": 28295.274893733626,
-      "den": 28881,
-      "rate": 97.97
+      "num": 30153.809498623355,
+      "den": 30785,
+      "rate": 97.95
      }
     },
     "high_speed": {
@@ -41901,34 +41901,34 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 721,
-     "den": 729,
-     "rate": 98.9
+     "num": 764,
+     "den": 772,
+     "rate": 98.96
     },
     "speed": {
-     "num": 810,
-     "den": 25786,
-     "rate": 3.14
+     "num": 873,
+     "den": 27449,
+     "rate": 3.18
     },
     "redlight": {
-     "num": 5249,
-     "den": 21002,
-     "rate": 24.99
+     "num": 5522,
+     "den": 22350,
+     "rate": 24.71
     },
     "reverse": {
-     "num": 1416485,
-     "den": 57352633,
-     "rate": 2.47
+     "num": 1498245,
+     "den": 61040446,
+     "rate": 2.45
     },
     "clothing": {
      "cloth": {
-      "num": 708,
-      "den": 712,
-      "rate": 99.44
+      "num": 753,
+      "den": 758,
+      "rate": 99.34
      },
      "vis": {
-      "num": 33379.82357558417,
-      "den": 35416,
+      "num": 35504.8722108086,
+      "den": 37669,
       "rate": 94.25
      }
     },
@@ -42098,35 +42098,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 480,
-     "den": 492,
-     "rate": 97.56
+     "num": 508,
+     "den": 521,
+     "rate": 97.5
     },
     "speed": {
-     "num": 745,
-     "den": 20785,
-     "rate": 3.58
+     "num": 800,
+     "den": 22098,
+     "rate": 3.62
     },
     "redlight": {
-     "num": 2052,
-     "den": 9120,
-     "rate": 22.5
+     "num": 2139,
+     "den": 9636,
+     "rate": 22.2
     },
     "reverse": {
-     "num": 352535,
-     "den": 28486720,
+     "num": 373992,
+     "den": 30200414,
      "rate": 1.24
     },
     "clothing": {
      "cloth": {
-      "num": 485,
-      "den": 502,
-      "rate": 96.61
+      "num": 517,
+      "den": 535,
+      "rate": 96.64
      },
      "vis": {
-      "num": 18681.05474284973,
-      "den": 19359,
-      "rate": 96.5
+      "num": 19973.535210617254,
+      "den": 20672,
+      "rate": 96.62
      }
     },
     "high_speed": {
@@ -42295,35 +42295,35 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 998,
-     "den": 1001,
-     "rate": 99.7
+     "num": 1059,
+     "den": 1062,
+     "rate": 99.72
     },
     "speed": {
-     "num": 747,
-     "den": 30613,
-     "rate": 2.44
+     "num": 800,
+     "den": 32574,
+     "rate": 2.46
     },
     "redlight": {
-     "num": 7973,
-     "den": 39389,
-     "rate": 20.24
+     "num": 8362,
+     "den": 41909,
+     "rate": 19.95
     },
     "reverse": {
-     "num": 943581,
-     "den": 60526507,
-     "rate": 1.56
+     "num": 991390,
+     "den": 64445200,
+     "rate": 1.54
     },
     "clothing": {
      "cloth": {
-      "num": 969,
-      "den": 981,
-      "rate": 98.78
+      "num": 1032,
+      "den": 1045,
+      "rate": 98.76
      },
      "vis": {
-      "num": 43897.09261644311,
-      "den": 44873,
-      "rate": 97.83
+      "num": 46629.32767536567,
+      "den": 47676,
+      "rate": 97.8
      }
     },
     "high_speed": {
@@ -42489,24 +42489,24 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 40,
-     "den": 40,
+     "num": 43,
+     "den": 43,
      "rate": 100.0
     },
     "speed": {
-     "num": 51,
-     "den": 10297,
-     "rate": 0.5
+     "num": 52,
+     "den": 11115,
+     "rate": 0.47
     },
     "redlight": {
-     "num": 330,
-     "den": 1613,
-     "rate": 20.46
+     "num": 354,
+     "den": 1741,
+     "rate": 20.33
     },
     "reverse": {
-     "num": 71607,
-     "den": 1519240,
-     "rate": 4.71
+     "num": 75421,
+     "den": 1630167,
+     "rate": 4.63
     },
     "clothing": {
      "cloth": {
