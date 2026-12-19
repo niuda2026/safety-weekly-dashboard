@@ -9207,3 +9207,9 @@ Everything up-to-date
 [2026-12-20 02:54:15] push 失败（重试3次）：fatal: unable to access 'https://github.com/niuda2026/safety-weekly-dashboard.git/': Failed to connect to github.com:443 after 21068 ms: Could not connect to server
 [2026-12-20 02:57:21] 重算 _public 完成 0.2s rc=0 === 完成，耗时 0.2s。下一步：workbuddy_sites_deploy(directory=_public) ===
 [2026-12-20 02:57:21] 镜像到站点根 完成 0.2s rc=0 [2026-12-20 02:57:21] === 结束，耗时 0.1s（未推送） ===
+[2026-12-20 02:58:55] push 失败（重试3次）：error: RPC failed; curl 55 Send failure: Connection was reset
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+[2026-12-20 03:02:21] 重算 _public 完成 0.2s rc=0 === 完成，耗时 0.2s。下一步：workbuddy_sites_deploy(directory=_public) ===
+[2026-12-20 03:02:21] 镜像到站点根 完成 0.2s rc=0 [2026-12-20 03:02:21] === 结束，耗时 0.1s（未推送） ===
