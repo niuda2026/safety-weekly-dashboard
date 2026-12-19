@@ -1114,27 +1114,27 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="/equity-board/data.js?t=1797719242817"></script>
-<script src="/penalty-board/data.js?v=1797719146"></script>
-<script src="/penalty-board/training_projects_config.js?v=1797719146"></script>
-<script src="/penalty-board/chargebp_data.js?v=1797719146"></script>
+<script src="/equity-board/data.js?t=1797719541810"></script>
+<script src="/penalty-board/data.js?v=1797719500"></script>
+<script src="/penalty-board/training_projects_config.js?v=1797719500"></script>
+<script src="/penalty-board/chargebp_data.js?v=1797719500"></script>
 <!-- 血压审核/异常跟进 6 列（2026-10-25）：独立数据文件，重建 充换电血压_data.js 不会覆盖 -->
-<script src="/penalty-board/bp_audit_extra.js?v=1797719146"></script>
-<script src="/penalty-board/knife_rider_data.js?v=1797719146"></script>
-<script src="/penalty-board/box_rider_data.js?v=1797719146"></script>
+<script src="/penalty-board/bp_audit_extra.js?v=1797719500"></script>
+<script src="/penalty-board/knife_rider_data.js?v=1797719500"></script>
+<script src="/penalty-board/box_rider_data.js?v=1797719500"></script>
 <!-- 健康证骑手级源（骑手维度执行 tab 发证/到期/剩余天数） -->
 <script src="D:/兴达数据库/在职骑手详情/health_cert_data.js"></script>
 <script src="D:/兴达数据库/在职骑手详情/hc_profile_data.js"></script>
-<script src="/penalty-board/inspection_data.js?v=1797719146"></script>
+<script src="/penalty-board/inspection_data.js?v=1797719500"></script>
 <!-- 巡检平台 · 日维度实时数据（烽火巡检平台抓取聚合，inspection/build_inspection_v2.py 生成） -->
-<script src="/penalty-board/inspection_daily_data.js?v=1797719146"></script>
+<script src="/penalty-board/inspection_daily_data.js?v=1797719500"></script>
 <!-- 自检提交进度（2026-12-14 新增，inspection/selfcheck_build.py 生成） -->
-<script src="/penalty-board/selfcheck_data.js?v=1797719146"></script>
-<script src="/penalty-board/penalty_weekly.js?v=1797719146"></script>
-<script src="/penalty-board/penalty_monthly.js?v=1797719146"></script>
-<script src="/penalty-board/morning_review_data.js?v=1797719146"></script>
-<script src="/penalty-board/morning_rej_m.js?v=1797719146"></script>
-<script src="/penalty-board/morning_penalty_m.js?v=1797719146"></script>
+<script src="/penalty-board/selfcheck_data.js?v=1797719500"></script>
+<script src="/penalty-board/penalty_weekly.js?v=1797719500"></script>
+<script src="/penalty-board/penalty_monthly.js?v=1797719500"></script>
+<script src="/penalty-board/morning_review_data.js?v=1797719500"></script>
+<script src="/penalty-board/morning_rej_m.js?v=1797719500"></script>
+<script src="/penalty-board/morning_penalty_m.js?v=1797719500"></script>
 <!-- 截图库 -->
 <script src="/_libs/echarts-5.5.0.min.js"></script>
 <script src="/_libs/html2canvas-1.4.1.min.js"></script>
@@ -3288,7 +3288,7 @@ function penaltyDefaultDates(kind) {
   return (kind === 'week') ? {box:'36周31日~6日', eq:'9月W4周', hc:'9月'} : {box:'月度', eq:'月度', hc:'月度'};
 }
 function penaltyGetDates(kind) {
-  var FIXED = {"week": {"box": "46周9日~15日", "eq": "12月W2周", "hc": "11月"}, "month": {"box": "月度", "eq": "月度", "hc": "月度"}};
+  var FIXED = {"week": {"box": "47周16日~22日", "eq": "12月W3周", "hc": "12月"}, "month": {"box": "月度", "eq": "月度", "hc": "月度"}};
   return FIXED[kind] || FIXED.week;
 }
 // 编辑保存时把全量 week/month 日期 POST 到 8421 共享 state（best-effort，失败不影响本地）
