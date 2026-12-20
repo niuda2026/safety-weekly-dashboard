@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 _refresh_public.py —— 公网 _public 静态快照一键刷新（2026-09-28 定稿版）
-先跑本脚本，再 workbuddy_sites_deploy(directory=_public) 即完成"公网==本地"同步。
+先跑本脚本，再 workbuddy_sites_deploy(directory=_public_v2) 即完成"公网==本地"同步。
 
 源对照（教训固化，勿改错源）：
   交通安全实时  D:\兴达数据库\交通安全行为看板\data.js
@@ -46,7 +46,7 @@ def _no_window():
 
 
 PROJECT = os.path.dirname(os.path.abspath(__file__))
-PUB = os.path.join(PROJECT, "_public")
+PUB = os.path.join(PROJECT, "_public_v2")  # 2026-12-20 旧应用删除后重发布，产物目录改为 _public_v2
 D = r"D:\兴达数据库"
 
 TRAFFIC_DATA_JS = os.path.join(D, "交通安全行为看板", "data.js")
@@ -598,7 +598,7 @@ def main():
     step5_libs()
     step6_weekly(with_pdf=with_pdf)
     step7_cleanup()
-    log("=== 完成，耗时 %.1fs。下一步：workbuddy_sites_deploy(directory=_public) ===" % (time.time() - t0))
+    log("=== 完成，耗时 %.1fs。下一步：workbuddy_sites_deploy(directory=_public_v2) ===" % (time.time() - t0))
 
 
 if __name__ == "__main__":

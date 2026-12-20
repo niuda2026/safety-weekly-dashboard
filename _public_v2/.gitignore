@@ -1,0 +1,11 @@
+backup/
+*.bak_*
+index_backup_*
+index_20*
+server.py
+start_server.bat
+sync.bat
+update_data.bat
+gen_dashboard_data.py
+使用说明.txt
+data/gen_report.json

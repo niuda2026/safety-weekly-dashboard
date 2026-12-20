@@ -90,7 +90,7 @@ def main():
     # 同步戳：工作台镜像靠它判断「上游有新发布」，收到变化就立刻后台重拉全部缓存。
     # 只有在确实有文件变化时才写，避免每 5 分钟空推一个时间戳。
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    (ROOT / "_public" / "sync_stamp.txt").write_text(stamp, encoding="utf-8")
+    (ROOT / "_public_v2" / "sync_stamp.txt").write_text(stamp, encoding="utf-8")
     (ROOT / "sync_stamp.txt").write_text(stamp, encoding="utf-8")
     run("git", "add", "-A")
     commit = run("git", "-c", "user.name=niuda2026",

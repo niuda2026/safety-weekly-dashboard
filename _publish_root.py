@@ -27,7 +27,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PUB = ROOT / "_public"
+PUB = ROOT / "_public_v2"  # 2026-12-20 跟随公网发布目录
 LOG = ROOT / "_publish_root.log"
 
 FILES = [
