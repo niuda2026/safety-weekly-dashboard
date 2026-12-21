@@ -351,8 +351,36 @@ def gen_disinfect(dry):
 
 
 # ── 4. 装备抽检（按早会文件名周窗口过滤） ─────────────────────
+def _equip_fine(r):
+    """单行装备罚款，与看板汇总 _build_penalty_m.agg_equip_board 完全同口径：
+    按「合格名称」三列判不合格（头盔200 / 服装100 / 餐箱100），
+    服装、餐箱标签含 盗版/其他平台 再 +50；头盔不看标签。"""
+    fine = 0
+    if str(r.get("安全骑手头盔是否合格名称") or "").strip() == "不合格":
+        fine += EQUIP_FINE["头盔"]
+    for part, qk, tk in (("服装", "安全骑手服装是否合格名称", "安全服装标签名称"),
+                         ("餐箱", "安全骑手餐箱是否合格名称", "安全餐箱标签名称")):
+        if str(r.get(qk) or "").strip() == "不合格":
+            tag = str(r.get(tk) or "")
+            fine += EQUIP_FINE[part] + (
+                EQUIP_OTHER_PLATFORM_EXTRA
+                if ("盗版" in tag or "其他平台" in tag) else 0)
+    return fine
+
+
 def gen_equipment(dry, w0, w1):
-    src = find_newest("_抽检不合格的骑手明细_")
+    """🔴 2026-12-21 修（弹窗与看板对不上：看板 4 人/400 元，弹窗只 1 行且罚款 0）：
+      ① 以前只读 mtime 最新的那一份抽检文件——平台每天导出的是「最近 3 天」增量，
+         最新一份只覆盖 12-18~12-20 的 1 条，周窗口内前几天的违规全丢；
+         改为合并 M 盘全部「*抽检不合格的骑手明细*」文件，按 (天, 骑手) 去重（新文件覆盖旧文件）。
+      ② 以前罚款拿标签列找「不合格」字样（标签值只有 过期服装/正装头盔/未见餐箱…永远不命中）→ 罚款恒 0；
+         改为按「是否合格名称」三列判定，口径与 _build_penalty_m.agg_equip_board 完全一致。"""
+    key = "抽检不合格的骑手明细"
+    files = [c for c in glob.glob(os.path.join(M_DIR, "*" + key + "*.xlsx"))
+             if not os.path.basename(c).startswith("~$")]
+    if not files:
+        raise FileNotFoundError("M盘找不到源文件: _抽检不合格的骑手明细_")
+    files.sort(key=os.path.getmtime)          # 旧→新，同 (天,骑手) 新文件覆盖旧文件
     keys = ["天", "安全大区名称", "虚拟大区名称", "虚拟区域名称", "总加盟商名称",
             "加盟商名称", "配送城市", "配送城市名称", "运力管理线", "运力管理线名称",
             "加盟配送组名称", "配送站点", "配送站点名称", "骑手", "骑手名称",
@@ -360,27 +388,34 @@ def gen_equipment(dry, w0, w1):
             "安全餐箱标签名称", "安全骑手服装是否合格名称", "安全骑手头盔是否合格名称",
             "安全骑手餐箱是否合格名称", "安全服装是否申诉通过名称", "骑手服装标准化率",
             "罚款"]
+    latest = {}          # (day, rid) -> (day, rid, row dict)，后写入的（mtime 更新的文件）覆盖旧的
+    for src in files:
+        for r in read_sheet(src):
+            day = ymd(r.get("天"))
+            if day is None:
+                continue
+            rid = str(r.get("骑手") or "")
+            if rid.endswith(".0"):
+                rid = rid[:-2]
+            rid = rid.strip()
+            latest[(day, rid)] = (day, rid, r)
     out = [list(keys)]
-    kept = dropped = 0
-    for r in read_sheet(src):
-        day = ymd(r.get("天"))
-        if day is None or not (w0 <= day <= w1):
+    kept = dropped = zero_fine = 0
+    for (day, _rid), (_day2, _rid2, r) in sorted(latest.items()):
+        if not (w0 <= day <= w1):
             dropped += 1
             continue
-        fine = 0
-        for tag_key, part in (("安全头盔标签名称", "头盔"),
-                              ("安全服装标签名称", "服装"),
-                              ("安全餐箱标签名称", "餐箱")):
-            tag = str(r.get(tag_key) or "")
-            if "不合格" in tag or tag in ("盗版", "其他平台"):
-                fine += EQUIP_FINE[part]
-                if "盗版" in tag or "其他平台" in tag:
-                    fine += EQUIP_OTHER_PLATFORM_EXTRA
+        fine = _equip_fine(r)
+        if fine <= 0:
+            zero_fine += 1
+            continue
         vals = [r.get(k) for k in keys[:-1]]
         vals = [int(v) if isinstance(v, float) and v.is_integer() else v for v in vals]
         out.append(vals + [fine])
         kept += 1
-    print("[equipment_detail.json] %d 行 (窗口内 %d, 窗口外剔除 %d)" % (len(out) - 1, kept, dropped))
+    print("[equipment_detail.json] %d 行 (合并 %d 份源文件, 周窗口 %s~%s 内 %d 条, 窗口外剔除 %d, 无罚款 %d, 罚款合计 %d)"
+          % (len(out) - 1, len(files), w0, w1, kept, dropped, zero_fine,
+             sum(r[-1] for r in out[1:])))
     if not dry:
         p = os.path.join(DATA_DIR, "equipment_detail.json")
         backup(p)
