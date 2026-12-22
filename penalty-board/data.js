@@ -1,4 +1,4 @@
-var DATA_GEN_TIME = "2026-12-22 15:13:29";
+var DATA_GEN_TIME = "2026-12-23 06:19:43";
 
 var EXEC_DATA = {
   "V兴必达【洛阳】洛拖站": {
@@ -32063,7 +32063,7 @@ var SITE_INFO = {
   }
 };
 
-var LATEST_DATE = "12-22";
+var LATEST_DATE = "12-23";
 
 var REGION_ORDER = ["华北一区", "华北二区", "华北三区", "华东大区", "中南大区"];
 
