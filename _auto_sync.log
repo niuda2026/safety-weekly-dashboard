@@ -11952,3 +11952,6 @@ Everything up-to-date
 [2026-12-23 14:57:32] 已同步公网：11 个文件
 [2026-12-23 15:02:23] 重算 _public 完成 1.8s rc=0 === 完成，耗时 1.3s。下一步：workbuddy_sites_deploy(directory=_public_v2) ===
 [2026-12-23 15:02:25] 镜像到站点根 完成 1.4s rc=0 [2026-12-23 15:02:25] === 结束，耗时 0.9s（未推送） ===
+[2026-12-23 15:04:14] push 失败（重试3次）：fatal: unable to access 'https://github.com/niuda2026/safety-weekly-dashboard.git/': Recv failure: Connection was reset
+[2026-12-23 15:07:29] 重算 _public 完成 6.3s rc=0 === 完成，耗时 5.4s。下一步：workbuddy_sites_deploy(directory=_public_v2) ===
+[2026-12-23 15:07:35] 镜像到站点根 完成 5.9s rc=0 [2026-12-23 15:07:35] === 结束，耗时 3.1s（未推送） ===
