@@ -6,7 +6,7 @@ window.MONTHLY_SUMMARY = {
   "2026-11",
   "2026-12"
  ],
- "updated": "2026-12-24 06:36:59",
+ "updated": "2026-12-24 06:57:06",
  "sites": [
   {
    "level": "total",
@@ -168,9 +168,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 231248,
-     "den": 234075,
-     "rate": 98.79
+     "num": 241721,
+     "den": 244667,
+     "rate": 98.8
     },
     "speed": {
      "num": 981755,
@@ -365,9 +365,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 19846,
-     "den": 20021,
-     "rate": 99.13
+     "num": 20759,
+     "den": 20944,
+     "rate": 99.12
     },
     "speed": {
      "num": 149356,
@@ -562,9 +562,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 19846,
-     "den": 20021,
-     "rate": 99.13
+     "num": 20759,
+     "den": 20944,
+     "rate": 99.12
     },
     "speed": {
      "num": 149356,
@@ -759,9 +759,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1241,
-     "den": 1243,
-     "rate": 99.84
+     "num": 1300,
+     "den": 1302,
+     "rate": 99.85
     },
     "speed": {
      "num": 8245,
@@ -956,9 +956,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 239,
-     "den": 241,
-     "rate": 99.17
+     "num": 248,
+     "den": 250,
+     "rate": 99.2
     },
     "speed": {
      "num": 1495,
@@ -1153,8 +1153,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2964,
-     "den": 2987,
+     "num": 3089,
+     "den": 3113,
      "rate": 99.23
     },
     "speed": {
@@ -1350,9 +1350,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1175,
-     "den": 1184,
-     "rate": 99.24
+     "num": 1231,
+     "den": 1241,
+     "rate": 99.19
     },
     "speed": {
      "num": 10837,
@@ -1547,9 +1547,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1907,
-     "den": 1923,
-     "rate": 99.17
+     "num": 1995,
+     "den": 2012,
+     "rate": 99.16
     },
     "speed": {
      "num": 8718,
@@ -1744,9 +1744,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1391,
-     "den": 1403,
-     "rate": 99.14
+     "num": 1456,
+     "den": 1470,
+     "rate": 99.05
     },
     "speed": {
      "num": 20960,
@@ -1941,9 +1941,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 597,
-     "den": 605,
-     "rate": 98.68
+     "num": 627,
+     "den": 635,
+     "rate": 98.74
     },
     "speed": {
      "num": 4555,
@@ -2138,9 +2138,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1459,
-     "den": 1470,
-     "rate": 99.25
+     "num": 1528,
+     "den": 1539,
+     "rate": 99.29
     },
     "speed": {
      "num": 7004,
@@ -2335,9 +2335,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 584,
-     "den": 593,
-     "rate": 98.48
+     "num": 610,
+     "den": 619,
+     "rate": 98.55
     },
     "speed": {
      "num": 1486,
@@ -2532,9 +2532,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2079,
-     "den": 2095,
-     "rate": 99.24
+     "num": 2175,
+     "den": 2194,
+     "rate": 99.13
     },
     "speed": {
      "num": 14946,
@@ -2729,9 +2729,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1276,
-     "den": 1285,
-     "rate": 99.3
+     "num": 1338,
+     "den": 1347,
+     "rate": 99.33
     },
     "speed": {
      "num": 12955,
@@ -2926,9 +2926,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1910,
-     "den": 1925,
-     "rate": 99.22
+     "num": 1998,
+     "den": 2013,
+     "rate": 99.25
     },
     "speed": {
      "num": 18273,
@@ -3123,8 +3123,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2105,
-     "den": 2130,
+     "num": 2202,
+     "den": 2228,
      "rate": 98.83
     },
     "speed": {
@@ -3320,9 +3320,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 650,
-     "den": 668,
-     "rate": 97.31
+     "num": 681,
+     "den": 700,
+     "rate": 97.29
     },
     "speed": {
      "num": 3480,
@@ -3517,8 +3517,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 22,
-     "den": 22,
+     "num": 23,
+     "den": 23,
      "rate": 100.0
     },
     "speed": {
@@ -3714,8 +3714,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 22,
-     "den": 22,
+     "num": 23,
+     "den": 23,
      "rate": 100.0
     },
     "speed": {
@@ -3911,8 +3911,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 22,
-     "den": 22,
+     "num": 23,
+     "den": 23,
      "rate": 100.0
     },
     "speed": {
@@ -4108,8 +4108,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 22,
-     "den": 22,
+     "num": 23,
+     "den": 23,
      "rate": 100.0
     },
     "speed": {
@@ -4305,8 +4305,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 21,
-     "den": 21,
+     "num": 22,
+     "den": 22,
      "rate": 100.0
     },
     "speed": {
@@ -4502,8 +4502,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 21,
-     "den": 21,
+     "num": 22,
+     "den": 22,
      "rate": 100.0
     },
     "speed": {
@@ -4699,8 +4699,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 22,
-     "den": 22,
+     "num": 23,
+     "den": 23,
      "rate": 100.0
     },
     "speed": {
@@ -4896,8 +4896,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 38,
-     "den": 38,
+     "num": 39,
+     "den": 39,
      "rate": 100.0
     },
     "speed": {
@@ -5093,8 +5093,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 21,
-     "den": 21,
+     "num": 22,
+     "den": 22,
      "rate": 100.0
     },
     "speed": {
@@ -5290,8 +5290,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 7333,
-     "den": 7395,
+     "num": 7676,
+     "den": 7741,
      "rate": 99.16
     },
     "speed": {
@@ -5487,8 +5487,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 7333,
-     "den": 7395,
+     "num": 7676,
+     "den": 7741,
      "rate": 99.16
     },
     "speed": {
@@ -5684,9 +5684,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 764,
-     "den": 772,
-     "rate": 98.96
+     "num": 798,
+     "den": 806,
+     "rate": 99.01
     },
     "speed": {
      "num": 1896,
@@ -5881,9 +5881,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1621,
-     "den": 1639,
-     "rate": 98.9
+     "num": 1699,
+     "den": 1717,
+     "rate": 98.95
     },
     "speed": {
      "num": 10557,
@@ -6040,9 +6040,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1631,
-     "den": 1652,
-     "rate": 98.73
+     "num": 1708,
+     "den": 1729,
+     "rate": 98.79
     },
     "speed": {
      "num": 11242,
@@ -6237,9 +6237,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 230,
-     "den": 230,
-     "rate": 100.0
+     "num": 240,
+     "den": 241,
+     "rate": 99.59
     },
     "speed": {
      "num": 392,
@@ -6396,9 +6396,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3066,
-     "den": 3081,
-     "rate": 99.51
+     "num": 3210,
+     "den": 3227,
+     "rate": 99.47
     },
     "speed": {
      "num": 23101,
@@ -6752,9 +6752,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4773,
-     "den": 4843,
-     "rate": 98.55
+     "num": 4981,
+     "den": 5054,
+     "rate": 98.56
     },
     "speed": {
      "num": 12548,
@@ -6949,9 +6949,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4773,
-     "den": 4843,
-     "rate": 98.55
+     "num": 4981,
+     "den": 5054,
+     "rate": 98.56
     },
     "speed": {
      "num": 12548,
@@ -7146,9 +7146,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1189,
-     "den": 1210,
-     "rate": 98.26
+     "num": 1238,
+     "den": 1261,
+     "rate": 98.18
     },
     "speed": {
      "num": 2158,
@@ -7343,9 +7343,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1411,
-     "den": 1431,
-     "rate": 98.6
+     "num": 1470,
+     "den": 1490,
+     "rate": 98.66
     },
     "speed": {
      "num": 6346,
@@ -7540,9 +7540,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1334,
-     "den": 1351,
-     "rate": 98.74
+     "num": 1396,
+     "den": 1414,
+     "rate": 98.73
     },
     "speed": {
      "num": 2196,
@@ -7737,9 +7737,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 839,
-     "den": 851,
-     "rate": 98.59
+     "num": 877,
+     "den": 889,
+     "rate": 98.65
     },
     "speed": {
      "num": 1848,
@@ -7934,9 +7934,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 36723,
-     "den": 37163,
-     "rate": 98.82
+     "num": 38395,
+     "den": 38851,
+     "rate": 98.83
     },
     "speed": {
      "num": 106950,
@@ -8131,9 +8131,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2203,
-     "den": 2217,
-     "rate": 99.37
+     "num": 2302,
+     "den": 2317,
+     "rate": 99.35
     },
     "speed": {
      "num": 3320,
@@ -8328,9 +8328,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2203,
-     "den": 2217,
-     "rate": 99.37
+     "num": 2302,
+     "den": 2317,
+     "rate": 99.35
     },
     "speed": {
      "num": 3320,
@@ -8525,9 +8525,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 33761,
-     "den": 34175,
-     "rate": 98.79
+     "num": 35297,
+     "den": 35726,
+     "rate": 98.8
     },
     "speed": {
      "num": 102317,
@@ -8722,9 +8722,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2856,
-     "den": 2883,
-     "rate": 99.06
+     "num": 2988,
+     "den": 3016,
+     "rate": 99.07
     },
     "speed": {
      "num": 7940,
@@ -8919,9 +8919,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1978,
-     "den": 1998,
-     "rate": 99.0
+     "num": 2066,
+     "den": 2088,
+     "rate": 98.95
     },
     "speed": {
      "num": 5569,
@@ -9116,9 +9116,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1784,
-     "den": 1796,
-     "rate": 99.33
+     "num": 1864,
+     "den": 1877,
+     "rate": 99.31
     },
     "speed": {
      "num": 5851,
@@ -9313,9 +9313,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2797,
-     "den": 2845,
-     "rate": 98.31
+     "num": 2920,
+     "den": 2970,
+     "rate": 98.32
     },
     "speed": {
      "num": 8722,
@@ -9510,9 +9510,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1839,
-     "den": 1880,
-     "rate": 97.82
+     "num": 1919,
+     "den": 1962,
+     "rate": 97.81
     },
     "speed": {
      "num": 7013,
@@ -9707,9 +9707,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4099,
-     "den": 4148,
-     "rate": 98.82
+     "num": 4297,
+     "den": 4346,
+     "rate": 98.87
     },
     "speed": {
      "num": 11683,
@@ -9904,9 +9904,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2451,
-     "den": 2480,
-     "rate": 98.83
+     "num": 2563,
+     "den": 2592,
+     "rate": 98.88
     },
     "speed": {
      "num": 8952,
@@ -10101,9 +10101,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1519,
-     "den": 1547,
-     "rate": 98.19
+     "num": 1590,
+     "den": 1619,
+     "rate": 98.21
     },
     "speed": {
      "num": 5243,
@@ -10298,9 +10298,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1289,
-     "den": 1298,
-     "rate": 99.31
+     "num": 1347,
+     "den": 1356,
+     "rate": 99.34
     },
     "speed": {
      "num": 4561,
@@ -10692,9 +10692,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 227,
-     "den": 229,
-     "rate": 99.13
+     "num": 237,
+     "den": 239,
+     "rate": 99.16
     },
     "speed": {
      "num": 377,
@@ -10889,9 +10889,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3669,
-     "den": 3698,
-     "rate": 99.22
+     "num": 3839,
+     "den": 3868,
+     "rate": 99.25
     },
     "speed": {
      "num": 11380,
@@ -11086,9 +11086,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4013,
-     "den": 4052,
-     "rate": 99.04
+     "num": 4191,
+     "den": 4232,
+     "rate": 99.03
     },
     "speed": {
      "num": 7864,
@@ -11283,9 +11283,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2786,
-     "den": 2813,
-     "rate": 99.04
+     "num": 2913,
+     "den": 2942,
+     "rate": 99.01
     },
     "speed": {
      "num": 8958,
@@ -11480,9 +11480,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2260,
-     "den": 2308,
-     "rate": 97.92
+     "num": 2361,
+     "den": 2411,
+     "rate": 97.93
     },
     "speed": {
      "num": 7650,
@@ -11677,9 +11677,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 194,
-     "den": 199,
-     "rate": 97.49
+     "num": 202,
+     "den": 207,
+     "rate": 97.58
     },
     "speed": {
      "num": 510,
@@ -11874,9 +11874,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 759,
-     "den": 771,
-     "rate": 98.44
+     "num": 796,
+     "den": 808,
+     "rate": 98.51
     },
     "speed": {
      "num": 1313,
@@ -12071,9 +12071,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 759,
-     "den": 771,
-     "rate": 98.44
+     "num": 796,
+     "den": 808,
+     "rate": 98.51
     },
     "speed": {
      "num": 1313,
@@ -12268,9 +12268,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 32047,
-     "den": 32532,
-     "rate": 98.51
+     "num": 33488,
+     "den": 33987,
+     "rate": 98.53
     },
     "speed": {
      "num": 123918,
@@ -12465,9 +12465,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 10724,
-     "den": 10899,
-     "rate": 98.39
+     "num": 11199,
+     "den": 11380,
+     "rate": 98.41
     },
     "speed": {
      "num": 50775,
@@ -12662,9 +12662,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1861,
-     "den": 1883,
-     "rate": 98.83
+     "num": 1937,
+     "den": 1959,
+     "rate": 98.88
     },
     "speed": {
      "num": 7946,
@@ -12859,9 +12859,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 894,
-     "den": 911,
-     "rate": 98.13
+     "num": 933,
+     "den": 951,
+     "rate": 98.11
     },
     "speed": {
      "num": 5872,
@@ -13056,9 +13056,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 720,
-     "den": 744,
-     "rate": 96.77
+     "num": 752,
+     "den": 776,
+     "rate": 96.91
     },
     "speed": {
      "num": 2679,
@@ -13253,8 +13253,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 902,
-     "den": 922,
+     "num": 945,
+     "den": 966,
      "rate": 97.83
     },
     "speed": {
@@ -13450,9 +13450,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1214,
-     "den": 1229,
-     "rate": 98.78
+     "num": 1272,
+     "den": 1288,
+     "rate": 98.76
     },
     "speed": {
      "num": 4271,
@@ -13647,9 +13647,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 955,
-     "den": 969,
-     "rate": 98.56
+     "num": 993,
+     "den": 1008,
+     "rate": 98.51
     },
     "speed": {
      "num": 3671,
@@ -13844,9 +13844,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1600,
-     "den": 1620,
-     "rate": 98.77
+     "num": 1674,
+     "den": 1694,
+     "rate": 98.82
     },
     "speed": {
      "num": 6529,
@@ -14041,9 +14041,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 816,
-     "den": 828,
-     "rate": 98.55
+     "num": 851,
+     "den": 863,
+     "rate": 98.61
     },
     "speed": {
      "num": 1959,
@@ -14238,9 +14238,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 734,
-     "den": 749,
-     "rate": 98.0
+     "num": 769,
+     "den": 785,
+     "rate": 97.96
     },
     "speed": {
      "num": 5135,
@@ -14435,9 +14435,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 968,
-     "den": 984,
-     "rate": 98.37
+     "num": 1010,
+     "den": 1027,
+     "rate": 98.34
     },
     "speed": {
      "num": 5299,
@@ -14632,8 +14632,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 60,
-     "den": 60,
+     "num": 63,
+     "den": 63,
      "rate": 100.0
     },
     "speed": {
@@ -14829,9 +14829,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2551,
-     "den": 2595,
-     "rate": 98.3
+     "num": 2668,
+     "den": 2712,
+     "rate": 98.38
     },
     "speed": {
      "num": 13544,
@@ -15026,9 +15026,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2551,
-     "den": 2595,
-     "rate": 98.3
+     "num": 2668,
+     "den": 2712,
+     "rate": 98.38
     },
     "speed": {
      "num": 13544,
@@ -15223,9 +15223,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3501,
-     "den": 3552,
-     "rate": 98.56
+     "num": 3655,
+     "den": 3706,
+     "rate": 98.62
     },
     "speed": {
      "num": 17142,
@@ -15420,9 +15420,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2163,
-     "den": 2193,
-     "rate": 98.63
+     "num": 2258,
+     "den": 2288,
+     "rate": 98.69
     },
     "speed": {
      "num": 10425,
@@ -15617,9 +15617,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 393,
-     "den": 400,
-     "rate": 98.25
+     "num": 410,
+     "den": 417,
+     "rate": 98.32
     },
     "speed": {
      "num": 1745,
@@ -15814,9 +15814,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 945,
-     "den": 959,
-     "rate": 98.54
+     "num": 987,
+     "den": 1001,
+     "rate": 98.6
     },
     "speed": {
      "num": 4972,
@@ -16011,9 +16011,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2947,
-     "den": 2996,
-     "rate": 98.36
+     "num": 3078,
+     "den": 3131,
+     "rate": 98.31
     },
     "speed": {
      "num": 7779,
@@ -16208,9 +16208,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1666,
-     "den": 1689,
-     "rate": 98.64
+     "num": 1739,
+     "den": 1762,
+     "rate": 98.69
     },
     "speed": {
      "num": 4260,
@@ -16405,9 +16405,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1281,
-     "den": 1307,
-     "rate": 98.01
+     "num": 1339,
+     "den": 1369,
+     "rate": 97.81
     },
     "speed": {
      "num": 3519,
@@ -16602,9 +16602,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 6906,
-     "den": 6971,
-     "rate": 99.07
+     "num": 7221,
+     "den": 7288,
+     "rate": 99.08
     },
     "speed": {
      "num": 22061,
@@ -16799,9 +16799,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1620,
-     "den": 1638,
-     "rate": 98.9
+     "num": 1694,
+     "den": 1712,
+     "rate": 98.95
     },
     "speed": {
      "num": 3999,
@@ -16996,9 +16996,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 426,
-     "den": 432,
-     "rate": 98.61
+     "num": 445,
+     "den": 451,
+     "rate": 98.67
     },
     "speed": {
      "num": 580,
@@ -17193,9 +17193,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2123,
-     "den": 2149,
-     "rate": 98.79
+     "num": 2221,
+     "den": 2247,
+     "rate": 98.84
     },
     "speed": {
      "num": 7926,
@@ -17390,9 +17390,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 568,
-     "den": 569,
-     "rate": 99.82
+     "num": 592,
+     "den": 593,
+     "rate": 99.83
     },
     "speed": {
      "num": 3396,
@@ -17587,9 +17587,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1271,
-     "den": 1276,
-     "rate": 99.61
+     "num": 1330,
+     "den": 1336,
+     "rate": 99.55
     },
     "speed": {
      "num": 2955,
@@ -17784,9 +17784,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 898,
-     "den": 907,
-     "rate": 99.01
+     "num": 939,
+     "den": 949,
+     "rate": 98.95
     },
     "speed": {
      "num": 3205,
@@ -17981,9 +17981,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 3379,
-     "den": 3453,
-     "rate": 97.86
+     "num": 3535,
+     "den": 3611,
+     "rate": 97.9
     },
     "speed": {
      "num": 8382,
@@ -18178,9 +18178,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 785,
-     "den": 797,
-     "rate": 98.49
+     "num": 821,
+     "den": 833,
+     "rate": 98.56
     },
     "speed": {
      "num": 2259,
@@ -18375,9 +18375,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 912,
-     "den": 935,
-     "rate": 97.54
+     "num": 955,
+     "den": 978,
+     "rate": 97.65
     },
     "speed": {
      "num": 2442,
@@ -18572,9 +18572,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 265,
-     "den": 266,
-     "rate": 99.62
+     "num": 276,
+     "den": 277,
+     "rate": 99.64
     },
     "speed": {
      "num": 229,
@@ -18769,9 +18769,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1417,
-     "den": 1455,
-     "rate": 97.39
+     "num": 1483,
+     "den": 1523,
+     "rate": 97.37
     },
     "speed": {
      "num": 3452,
@@ -18966,9 +18966,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2039,
-     "den": 2066,
-     "rate": 98.69
+     "num": 2132,
+     "den": 2159,
+     "rate": 98.75
     },
     "speed": {
      "num": 4235,
@@ -19163,9 +19163,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2039,
-     "den": 2066,
-     "rate": 98.69
+     "num": 2132,
+     "den": 2159,
+     "rate": 98.75
     },
     "speed": {
      "num": 4235,
@@ -19360,9 +19360,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 24953,
-     "den": 25301,
-     "rate": 98.62
+     "num": 26091,
+     "den": 26453,
+     "rate": 98.63
     },
     "speed": {
      "num": 161096,
@@ -19557,9 +19557,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 5799,
-     "den": 5891,
-     "rate": 98.44
+     "num": 6060,
+     "den": 6157,
+     "rate": 98.42
     },
     "speed": {
      "num": 37435,
@@ -19754,9 +19754,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2537,
-     "den": 2569,
-     "rate": 98.75
+     "num": 2654,
+     "den": 2688,
+     "rate": 98.74
     },
     "speed": {
      "num": 16654,
@@ -19951,8 +19951,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2454,
-     "den": 2499,
+     "num": 2560,
+     "den": 2607,
      "rate": 98.2
     },
     "speed": {
@@ -20148,9 +20148,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 808,
-     "den": 823,
-     "rate": 98.18
+     "num": 846,
+     "den": 862,
+     "rate": 98.14
     },
     "speed": {
      "num": 5664,
@@ -20345,9 +20345,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 5666,
-     "den": 5738,
-     "rate": 98.75
+     "num": 5932,
+     "den": 6006,
+     "rate": 98.77
     },
     "speed": {
      "num": 22244,
@@ -20542,9 +20542,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1015,
-     "den": 1027,
-     "rate": 98.83
+     "num": 1064,
+     "den": 1078,
+     "rate": 98.7
     },
     "speed": {
      "num": 3918,
@@ -20739,9 +20739,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 329,
-     "den": 332,
-     "rate": 99.1
+     "num": 343,
+     "den": 346,
+     "rate": 99.13
     },
     "speed": {
      "num": 632,
@@ -20936,9 +20936,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1946,
-     "den": 1964,
-     "rate": 99.08
+     "num": 2035,
+     "den": 2053,
+     "rate": 99.12
     },
     "speed": {
      "num": 7015,
@@ -21133,9 +21133,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2376,
-     "den": 2415,
-     "rate": 98.39
+     "num": 2490,
+     "den": 2529,
+     "rate": 98.46
     },
     "speed": {
      "num": 10679,
@@ -21330,9 +21330,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 13488,
-     "den": 13672,
-     "rate": 98.65
+     "num": 14099,
+     "den": 14290,
+     "rate": 98.66
     },
     "speed": {
      "num": 101417,
@@ -21527,9 +21527,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2396,
-     "den": 2437,
-     "rate": 98.32
+     "num": 2498,
+     "den": 2542,
+     "rate": 98.27
     },
     "speed": {
      "num": 20488,
@@ -21724,9 +21724,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 867,
-     "den": 873,
-     "rate": 99.31
+     "num": 906,
+     "den": 912,
+     "rate": 99.34
     },
     "speed": {
      "num": 6339,
@@ -21921,9 +21921,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1279,
-     "den": 1289,
-     "rate": 99.22
+     "num": 1336,
+     "den": 1347,
+     "rate": 99.18
     },
     "speed": {
      "num": 6971,
@@ -22118,9 +22118,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1251,
-     "den": 1268,
-     "rate": 98.66
+     "num": 1313,
+     "den": 1330,
+     "rate": 98.72
     },
     "speed": {
      "num": 8407,
@@ -22315,9 +22315,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1404,
-     "den": 1412,
-     "rate": 99.43
+     "num": 1467,
+     "den": 1476,
+     "rate": 99.39
     },
     "speed": {
      "num": 8571,
@@ -22512,9 +22512,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 543,
-     "den": 554,
-     "rate": 98.01
+     "num": 567,
+     "den": 578,
+     "rate": 98.1
     },
     "speed": {
      "num": 2579,
@@ -22709,9 +22709,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 733,
-     "den": 742,
-     "rate": 98.79
+     "num": 765,
+     "den": 774,
+     "rate": 98.84
     },
     "speed": {
      "num": 4527,
@@ -22906,9 +22906,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1544,
-     "den": 1569,
-     "rate": 98.41
+     "num": 1616,
+     "den": 1642,
+     "rate": 98.42
     },
     "speed": {
      "num": 10465,
@@ -23103,9 +23103,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1264,
-     "den": 1279,
-     "rate": 98.83
+     "num": 1325,
+     "den": 1341,
+     "rate": 98.81
     },
     "speed": {
      "num": 10280,
@@ -23300,9 +23300,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 730,
-     "den": 740,
-     "rate": 98.65
+     "num": 765,
+     "den": 775,
+     "rate": 98.71
     },
     "speed": {
      "num": 5548,
@@ -23497,9 +23497,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1477,
-     "den": 1509,
-     "rate": 97.88
+     "num": 1541,
+     "den": 1573,
+     "rate": 97.97
     },
     "speed": {
      "num": 17242,
@@ -23694,8 +23694,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 22662,
-     "den": 22934,
+     "num": 23665,
+     "den": 23951,
      "rate": 98.81
     },
     "speed": {
@@ -23891,9 +23891,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4336,
-     "den": 4376,
-     "rate": 99.09
+     "num": 4532,
+     "den": 4573,
+     "rate": 99.1
     },
     "speed": {
      "num": 11412,
@@ -24088,9 +24088,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1101,
-     "den": 1118,
-     "rate": 98.48
+     "num": 1148,
+     "den": 1165,
+     "rate": 98.54
     },
     "speed": {
      "num": 2818,
@@ -24285,9 +24285,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1601,
-     "den": 1610,
-     "rate": 99.44
+     "num": 1675,
+     "den": 1684,
+     "rate": 99.47
     },
     "speed": {
      "num": 6044,
@@ -24406,9 +24406,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1634,
-     "den": 1648,
-     "rate": 99.15
+     "num": 1709,
+     "den": 1724,
+     "rate": 99.13
     },
     "speed": {
      "num": 2550,
@@ -24603,9 +24603,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1457,
-     "den": 1477,
-     "rate": 98.65
+     "num": 1527,
+     "den": 1548,
+     "rate": 98.64
     },
     "speed": {
      "num": 6302,
@@ -24800,9 +24800,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 293,
-     "den": 296,
-     "rate": 98.99
+     "num": 308,
+     "den": 311,
+     "rate": 99.04
     },
     "speed": {
      "num": 1611,
@@ -24997,9 +24997,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 834,
-     "den": 849,
-     "rate": 98.23
+     "num": 874,
+     "den": 890,
+     "rate": 98.2
     },
     "speed": {
      "num": 3903,
@@ -25194,9 +25194,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 330,
-     "den": 332,
-     "rate": 99.4
+     "num": 345,
+     "den": 347,
+     "rate": 99.42
     },
     "speed": {
      "num": 788,
@@ -25391,9 +25391,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 12449,
-     "den": 12624,
-     "rate": 98.61
+     "num": 12991,
+     "den": 13176,
+     "rate": 98.6
     },
     "speed": {
      "num": 47808,
@@ -25588,9 +25588,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1044,
-     "den": 1058,
-     "rate": 98.68
+     "num": 1091,
+     "den": 1105,
+     "rate": 98.73
     },
     "speed": {
      "num": 4078,
@@ -25785,9 +25785,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1524,
-     "den": 1541,
-     "rate": 98.9
+     "num": 1590,
+     "den": 1609,
+     "rate": 98.82
     },
     "speed": {
      "num": 8143,
@@ -25982,9 +25982,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 766,
-     "den": 783,
-     "rate": 97.83
+     "num": 798,
+     "den": 816,
+     "rate": 97.79
     },
     "speed": {
      "num": 4195,
@@ -26179,9 +26179,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1390,
-     "den": 1399,
-     "rate": 99.36
+     "num": 1454,
+     "den": 1463,
+     "rate": 99.38
     },
     "speed": {
      "num": 3692,
@@ -26376,9 +26376,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 331,
-     "den": 332,
-     "rate": 99.7
+     "num": 347,
+     "den": 348,
+     "rate": 99.71
     },
     "speed": {
      "num": 441,
@@ -26573,9 +26573,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1625,
-     "den": 1664,
-     "rate": 97.66
+     "num": 1692,
+     "den": 1731,
+     "rate": 97.75
     },
     "speed": {
      "num": 6898,
@@ -26770,9 +26770,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1771,
-     "den": 1804,
-     "rate": 98.17
+     "num": 1851,
+     "den": 1885,
+     "rate": 98.2
     },
     "speed": {
      "num": 5666,
@@ -26967,9 +26967,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1241,
-     "den": 1254,
-     "rate": 98.96
+     "num": 1293,
+     "den": 1309,
+     "rate": 98.78
     },
     "speed": {
      "num": 5374,
@@ -27164,9 +27164,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1364,
-     "den": 1382,
-     "rate": 98.7
+     "num": 1422,
+     "den": 1442,
+     "rate": 98.61
     },
     "speed": {
      "num": 4321,
@@ -27361,9 +27361,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 396,
-     "den": 398,
-     "rate": 99.5
+     "num": 414,
+     "den": 416,
+     "rate": 99.52
     },
     "speed": {
      "num": 1892,
@@ -27558,9 +27558,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 997,
-     "den": 1009,
-     "rate": 98.81
+     "num": 1039,
+     "den": 1052,
+     "rate": 98.76
     },
     "speed": {
      "num": 3108,
@@ -27755,9 +27755,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4420,
-     "den": 4457,
-     "rate": 99.17
+     "num": 4615,
+     "den": 4654,
+     "rate": 99.16
     },
     "speed": {
      "num": 22066,
@@ -27952,9 +27952,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 142,
-     "den": 145,
-     "rate": 97.93
+     "num": 148,
+     "den": 151,
+     "rate": 98.01
     },
     "speed": {
      "num": 1548,
@@ -28149,8 +28149,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 119,
-     "den": 119,
+     "num": 125,
+     "den": 125,
      "rate": 100.0
     },
     "speed": {
@@ -28346,8 +28346,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 191,
-     "den": 191,
+     "num": 199,
+     "den": 199,
      "rate": 100.0
     },
     "speed": {
@@ -28543,9 +28543,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1487,
-     "den": 1500,
-     "rate": 99.13
+     "num": 1551,
+     "den": 1564,
+     "rate": 99.17
     },
     "speed": {
      "num": 5757,
@@ -28740,9 +28740,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1579,
-     "den": 1595,
-     "rate": 99.0
+     "num": 1650,
+     "den": 1666,
+     "rate": 99.04
     },
     "speed": {
      "num": 5312,
@@ -28937,9 +28937,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 879,
-     "den": 884,
-     "rate": 99.43
+     "num": 918,
+     "den": 925,
+     "rate": 99.24
     },
     "speed": {
      "num": 7555,
@@ -29134,8 +29134,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 23,
-     "den": 23,
+     "num": 24,
+     "den": 24,
      "rate": 100.0
     },
     "speed": {
@@ -29331,9 +29331,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 58870,
-     "den": 59516,
-     "rate": 98.91
+     "num": 61537,
+     "den": 62208,
+     "rate": 98.92
     },
     "speed": {
      "num": 223946,
@@ -29528,9 +29528,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 9425,
-     "den": 9558,
-     "rate": 98.61
+     "num": 9842,
+     "den": 9980,
+     "rate": 98.62
     },
     "speed": {
      "num": 38409,
@@ -29725,8 +29725,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1372,
-     "den": 1397,
+     "num": 1427,
+     "den": 1453,
      "rate": 98.21
     },
     "speed": {
@@ -29922,9 +29922,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2090,
-     "den": 2130,
-     "rate": 98.12
+     "num": 2183,
+     "den": 2227,
+     "rate": 98.02
     },
     "speed": {
      "num": 7505,
@@ -30119,9 +30119,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2596,
-     "den": 2622,
-     "rate": 99.01
+     "num": 2709,
+     "den": 2735,
+     "rate": 99.05
     },
     "speed": {
      "num": 11387,
@@ -30316,9 +30316,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2023,
-     "den": 2060,
-     "rate": 98.2
+     "num": 2118,
+     "den": 2155,
+     "rate": 98.28
     },
     "speed": {
      "num": 10576,
@@ -30513,9 +30513,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 314,
-     "den": 315,
-     "rate": 99.68
+     "num": 327,
+     "den": 328,
+     "rate": 99.7
     },
     "speed": {
      "num": 681,
@@ -30710,9 +30710,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1030,
-     "den": 1034,
-     "rate": 99.61
+     "num": 1078,
+     "den": 1082,
+     "rate": 99.63
     },
     "speed": {
      "num": 3630,
@@ -30907,8 +30907,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 13573,
-     "den": 13667,
+     "num": 14206,
+     "den": 14305,
      "rate": 99.31
     },
     "speed": {
@@ -31104,9 +31104,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1794,
-     "den": 1804,
-     "rate": 99.45
+     "num": 1869,
+     "den": 1879,
+     "rate": 99.47
     },
     "speed": {
      "num": 1161,
@@ -31301,9 +31301,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1522,
-     "den": 1526,
-     "rate": 99.74
+     "num": 1592,
+     "den": 1596,
+     "rate": 99.75
     },
     "speed": {
      "num": 5000,
@@ -31498,9 +31498,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2131,
-     "den": 2144,
-     "rate": 99.39
+     "num": 2232,
+     "den": 2247,
+     "rate": 99.33
     },
     "speed": {
      "num": 10146,
@@ -31695,9 +31695,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1401,
-     "den": 1412,
-     "rate": 99.22
+     "num": 1469,
+     "den": 1480,
+     "rate": 99.26
     },
     "speed": {
      "num": 11280,
@@ -31892,9 +31892,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 794,
-     "den": 808,
-     "rate": 98.27
+     "num": 828,
+     "den": 842,
+     "rate": 98.34
     },
     "speed": {
      "num": 2443,
@@ -32089,9 +32089,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2097,
-     "den": 2111,
-     "rate": 99.34
+     "num": 2197,
+     "den": 2213,
+     "rate": 99.28
     },
     "speed": {
      "num": 19781,
@@ -32286,9 +32286,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2620,
-     "den": 2637,
-     "rate": 99.36
+     "num": 2747,
+     "den": 2765,
+     "rate": 99.35
     },
     "speed": {
      "num": 26420,
@@ -32445,9 +32445,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 360,
-     "den": 364,
-     "rate": 98.9
+     "num": 378,
+     "den": 382,
+     "rate": 98.95
     },
     "speed": {
      "num": 1417,
@@ -32642,9 +32642,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 854,
-     "den": 861,
-     "rate": 99.19
+     "num": 894,
+     "den": 901,
+     "rate": 99.22
     },
     "speed": {
      "num": 1314,
@@ -32839,9 +32839,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 11451,
-     "den": 11624,
-     "rate": 98.51
+     "num": 11967,
+     "den": 12147,
+     "rate": 98.52
     },
     "speed": {
      "num": 27846,
@@ -33036,9 +33036,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1526,
-     "den": 1555,
-     "rate": 98.14
+     "num": 1592,
+     "den": 1624,
+     "rate": 98.03
     },
     "speed": {
      "num": 1672,
@@ -33233,9 +33233,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2085,
-     "den": 2118,
-     "rate": 98.44
+     "num": 2178,
+     "den": 2211,
+     "rate": 98.51
     },
     "speed": {
      "num": 2439,
@@ -33430,9 +33430,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 717,
-     "den": 732,
-     "rate": 97.95
+     "num": 751,
+     "den": 766,
+     "rate": 98.04
     },
     "speed": {
      "num": 1886,
@@ -33627,9 +33627,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1413,
-     "den": 1426,
-     "rate": 99.09
+     "num": 1478,
+     "den": 1491,
+     "rate": 99.13
     },
     "speed": {
      "num": 3884,
@@ -33824,9 +33824,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2539,
-     "den": 2574,
-     "rate": 98.64
+     "num": 2649,
+     "den": 2686,
+     "rate": 98.62
     },
     "speed": {
      "num": 10290,
@@ -34021,9 +34021,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2039,
-     "den": 2061,
-     "rate": 98.93
+     "num": 2133,
+     "den": 2155,
+     "rate": 98.98
     },
     "speed": {
      "num": 4590,
@@ -34218,9 +34218,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1132,
-     "den": 1158,
-     "rate": 97.75
+     "num": 1186,
+     "den": 1214,
+     "rate": 97.69
     },
     "speed": {
      "num": 3085,
@@ -34415,9 +34415,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 24421,
-     "den": 24667,
-     "rate": 99.0
+     "num": 25522,
+     "den": 25776,
+     "rate": 99.01
     },
     "speed": {
      "num": 78729,
@@ -34612,9 +34612,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1878,
-     "den": 1906,
-     "rate": 98.53
+     "num": 1964,
+     "den": 1992,
+     "rate": 98.59
     },
     "speed": {
      "num": 4583,
@@ -34809,9 +34809,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1190,
-     "den": 1199,
-     "rate": 99.25
+     "num": 1247,
+     "den": 1256,
+     "rate": 99.28
     },
     "speed": {
      "num": 2437,
@@ -35006,9 +35006,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1409,
-     "den": 1414,
-     "rate": 99.65
+     "num": 1471,
+     "den": 1476,
+     "rate": 99.66
     },
     "speed": {
      "num": 4306,
@@ -35203,9 +35203,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1712,
-     "den": 1730,
-     "rate": 98.96
+     "num": 1785,
+     "den": 1805,
+     "rate": 98.89
     },
     "speed": {
      "num": 4988,
@@ -35400,9 +35400,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1015,
-     "den": 1018,
-     "rate": 99.71
+     "num": 1059,
+     "den": 1063,
+     "rate": 99.62
     },
     "speed": {
      "num": 2494,
@@ -35597,9 +35597,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1230,
-     "den": 1237,
-     "rate": 99.43
+     "num": 1285,
+     "den": 1293,
+     "rate": 99.38
     },
     "speed": {
      "num": 3455,
@@ -35794,9 +35794,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1813,
-     "den": 1838,
-     "rate": 98.64
+     "num": 1896,
+     "den": 1922,
+     "rate": 98.65
     },
     "speed": {
      "num": 6124,
@@ -35991,9 +35991,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1694,
-     "den": 1719,
-     "rate": 98.55
+     "num": 1769,
+     "den": 1794,
+     "rate": 98.61
     },
     "speed": {
      "num": 7029,
@@ -36188,9 +36188,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1760,
-     "den": 1776,
-     "rate": 99.1
+     "num": 1837,
+     "den": 1854,
+     "rate": 99.08
     },
     "speed": {
      "num": 8629,
@@ -36385,9 +36385,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2030,
-     "den": 2047,
-     "rate": 99.17
+     "num": 2122,
+     "den": 2139,
+     "rate": 99.21
     },
     "speed": {
      "num": 10271,
@@ -36582,8 +36582,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2465,
-     "den": 2490,
+     "num": 2578,
+     "den": 2604,
      "rate": 99.0
     },
     "speed": {
@@ -36779,9 +36779,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1704,
-     "den": 1712,
-     "rate": 99.53
+     "num": 1778,
+     "den": 1787,
+     "rate": 99.5
     },
     "speed": {
      "num": 3154,
@@ -36976,9 +36976,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 546,
-     "den": 549,
-     "rate": 99.45
+     "num": 571,
+     "den": 574,
+     "rate": 99.48
     },
     "speed": {
      "num": 873,
@@ -37173,9 +37173,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1549,
-     "den": 1567,
-     "rate": 98.85
+     "num": 1621,
+     "den": 1639,
+     "rate": 98.9
     },
     "speed": {
      "num": 3982,
@@ -37370,9 +37370,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1516,
-     "den": 1544,
-     "rate": 98.19
+     "num": 1586,
+     "den": 1614,
+     "rate": 98.27
     },
     "speed": {
      "num": 3789,
@@ -37567,9 +37567,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 910,
-     "den": 921,
-     "rate": 98.81
+     "num": 953,
+     "den": 964,
+     "rate": 98.86
     },
     "speed": {
      "num": 1884,
@@ -37764,9 +37764,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 18074,
-     "den": 18347,
-     "rate": 98.51
+     "num": 18894,
+     "den": 19182,
+     "rate": 98.5
     },
     "speed": {
      "num": 55698,
@@ -37961,9 +37961,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 13452,
-     "den": 13662,
-     "rate": 98.46
+     "num": 14058,
+     "den": 14280,
+     "rate": 98.45
     },
     "speed": {
      "num": 40457,
@@ -38158,9 +38158,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1583,
-     "den": 1606,
-     "rate": 98.57
+     "num": 1658,
+     "den": 1681,
+     "rate": 98.63
     },
     "speed": {
      "num": 5893,
@@ -38355,9 +38355,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1205,
-     "den": 1217,
-     "rate": 99.01
+     "num": 1258,
+     "den": 1272,
+     "rate": 98.9
     },
     "speed": {
      "num": 3083,
@@ -38552,9 +38552,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1842,
-     "den": 1858,
-     "rate": 99.14
+     "num": 1924,
+     "den": 1942,
+     "rate": 99.07
     },
     "speed": {
      "num": 4586,
@@ -38749,9 +38749,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2149,
-     "den": 2185,
-     "rate": 98.35
+     "num": 2247,
+     "den": 2284,
+     "rate": 98.38
     },
     "speed": {
      "num": 6684,
@@ -38946,9 +38946,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1326,
-     "den": 1357,
-     "rate": 97.72
+     "num": 1388,
+     "den": 1420,
+     "rate": 97.75
     },
     "speed": {
      "num": 4428,
@@ -39143,9 +39143,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2200,
-     "den": 2238,
-     "rate": 98.3
+     "num": 2296,
+     "den": 2337,
+     "rate": 98.25
     },
     "speed": {
      "num": 6882,
@@ -39340,9 +39340,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1238,
-     "den": 1257,
-     "rate": 98.49
+     "num": 1296,
+     "den": 1315,
+     "rate": 98.56
     },
     "speed": {
      "num": 4618,
@@ -39537,9 +39537,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1909,
-     "den": 1944,
-     "rate": 98.2
+     "num": 1991,
+     "den": 2029,
+     "rate": 98.13
     },
     "speed": {
      "num": 4283,
@@ -39734,9 +39734,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 4622,
-     "den": 4685,
-     "rate": 98.66
+     "num": 4836,
+     "den": 4902,
+     "rate": 98.65
     },
     "speed": {
      "num": 15241,
@@ -39931,9 +39931,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1636,
-     "den": 1655,
-     "rate": 98.85
+     "num": 1709,
+     "den": 1729,
+     "rate": 98.84
     },
     "speed": {
      "num": 2418,
@@ -40128,8 +40128,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 2339,
-     "den": 2379,
+     "num": 2453,
+     "den": 2495,
      "rate": 98.32
     },
     "speed": {
@@ -40325,9 +40325,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 567,
-     "den": 571,
-     "rate": 99.3
+     "num": 591,
+     "den": 595,
+     "rate": 99.33
     },
     "speed": {
      "num": 1518,
@@ -40522,8 +40522,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 80,
-     "den": 80,
+     "num": 83,
+     "den": 83,
      "rate": 100.0
     },
     "speed": {
@@ -40719,9 +40719,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 5967,
-     "den": 6023,
-     "rate": 99.07
+     "num": 6235,
+     "den": 6296,
+     "rate": 99.03
     },
     "speed": {
      "num": 13463,
@@ -40916,9 +40916,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 806,
-     "den": 816,
-     "rate": 98.77
+     "num": 845,
+     "den": 855,
+     "rate": 98.83
     },
     "speed": {
      "num": 4305,
@@ -41113,9 +41113,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 806,
-     "den": 816,
-     "rate": 98.77
+     "num": 845,
+     "den": 855,
+     "rate": 98.83
     },
     "speed": {
      "num": 4305,
@@ -41310,9 +41310,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 5161,
-     "den": 5207,
-     "rate": 99.12
+     "num": 5390,
+     "den": 5441,
+     "rate": 99.06
     },
     "speed": {
      "num": 9158,
@@ -41507,9 +41507,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1209,
-     "den": 1224,
-     "rate": 98.77
+     "num": 1264,
+     "den": 1280,
+     "rate": 98.75
     },
     "speed": {
      "num": 3145,
@@ -41704,9 +41704,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 935,
-     "den": 939,
-     "rate": 99.57
+     "num": 979,
+     "den": 984,
+     "rate": 99.49
     },
     "speed": {
      "num": 2713,
@@ -41901,9 +41901,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 985,
-     "den": 995,
-     "rate": 98.99
+     "num": 1026,
+     "den": 1037,
+     "rate": 98.94
     },
     "speed": {
      "num": 1137,
@@ -42098,9 +42098,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 667,
-     "den": 681,
-     "rate": 97.94
+     "num": 698,
+     "den": 713,
+     "rate": 97.9
     },
     "speed": {
      "num": 1104,
@@ -42295,9 +42295,9 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 1365,
-     "den": 1368,
-     "rate": 99.78
+     "num": 1423,
+     "den": 1427,
+     "rate": 99.72
     },
     "speed": {
      "num": 1059,
@@ -42489,8 +42489,8 @@ window.MONTHLY_SUMMARY = {
    },
    "2026-12": {
     "helmet": {
-     "num": 58,
-     "den": 58,
+     "num": 61,
+     "den": 61,
      "rate": 100.0
     },
     "speed": {
