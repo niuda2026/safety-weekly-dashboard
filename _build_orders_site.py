@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 r"""
-安全事故看板「上周完成单量」站维度取数脚本（2026-09-27 固化）
-源：M:\下载\_数据明细_<起>-<止>(日期)_*.xlsx（用户每周放一份，文件名带日期区间）
+安全事故看板「当月完成单量」站维度取数脚本
+源：M:\下载\_数据明细_<当月1号>-<当月末>(日期)_*.xlsx（当月累计，用户每天落盘一份）
   - sheet 名任意（当前为 '0'），表头行含：配送站点名称 / 配送完成运单量（/ 加盟商名称 / 配送站点）
   - 配送站点名称 与 安全事故表站点行「区域」名一致（含 集约配送- 前缀变体）
   - 单元格可能出现字符串 'NULL' → 按 0 计
+  - 🔴 2026-12-23 口径改定：只用「当月整月区间」的累计文件（start=当月1号），不再用 3 天滚动周文件；
+    每天一版，取 mtime 最新；忽略 Excel 临时锁文件 `~$*`；源为空/0 单不覆盖旧 json。
 产出：data/orders_site.json
-  { meta: {source_file, date_range, generated_at, station_count, total_orders},
+  { meta: {source_file, date_range, period, month, generated_at, station_count, total_orders},
     sites: { 站点名: 完成单量, ... } }
 用法：
-  python _build_orders_site.py            # 扫 M 盘最新一份
+  python _build_orders_site.py            # 扫 M 盘当月累计最新一份
   python _build_orders_site.py --src <xlsx路径>
 """
 import glob
@@ -17,7 +19,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import openpyxl
 
@@ -50,16 +52,40 @@ def fv(x):
         return 0.0
 
 
+def _month_bounds(now=None):
+    """返回当月起止日 'YYYY-MM-DD'（含月末）"""
+    now = now or datetime.now()
+    first = datetime(now.year, now.month, 1)
+    nxt = datetime(now.year + (1 if now.month == 12 else 0),
+                   1 if now.month == 12 else now.month + 1, 1)
+    last = nxt - timedelta(days=1)
+    return first.strftime("%Y-%m-%d"), last.strftime("%Y-%m-%d")
+
+
 def pick_source():
-    """M 盘扫 _数据明细_*.xlsx，取 mtime 最新；返回 (path, date_range)"""
-    cands = glob.glob(os.path.join(M_DIR, "*数据明细_*.xlsx"))
+    """当月累计口径（2026-12-23 定）：扫 M 盘 *数据明细_*.xlsx，只认 start=当月1号 的文件；
+    整月区间(start=月初,end=月末) 优先，其次同 start 的其他截止日；同类取 mtime 最新。
+    忽略 `~$` Excel 锁文件。返回 (path, date_range)，没有则 (None, None)。"""
+    cands = []
+    for p in glob.glob(os.path.join(M_DIR, "*数据明细_*.xlsx")):
+        bn = os.path.basename(p)
+        if bn.startswith("~$"):
+            continue
+        m = re.search(r"(\d{4}-\d{2}-\d{2})-(\d{4}-\d{2}-\d{2})", bn)
+        if not m:
+            continue
+        cands.append((p, m.group(1), m.group(2), os.path.getmtime(p)))
     if not cands:
         return None, None
-    cands.sort(key=os.path.getmtime, reverse=True)
-    path = cands[0]
-    m = re.search(r"(\d{4}-\d{2}-\d{2})-(\d{4}-\d{2}-\d{2})", os.path.basename(path))
-    rng = (m.group(1) + "~" + m.group(2)) if m else ""
-    return path, rng
+    m_first, m_last = _month_bounds()
+    cur = [c for c in cands if c[1] == m_first]
+    if not cur:
+        return None, None
+    full = [c for c in cur if c[2] == m_last]
+    pool = full or cur
+    pool.sort(key=lambda c: c[3], reverse=True)
+    p, s, e, _ = pool[0]
+    return p, s + "~" + e
 
 
 def build(src):
@@ -94,12 +120,21 @@ def main():
     else:
         src, rng = pick_source()
     if not src or not os.path.isfile(src):
-        raise SystemExit("M 盘未找到 *数据明细_*.xlsx 源文件")
+        if "--src" in sys.argv:
+            raise SystemExit("指定的源文件不存在: %s" % src)
+        mf, ml = _month_bounds()
+        raise SystemExit("M 盘未找到当月累计文件 *_数据明细_%s-%s*.xlsx（保留现有 orders_site.json 不动）" % (mf, ml))
     sites, total, null_rows = build(src)
+    if not sites or int(total) <= 0:
+        raise SystemExit("源文件无有效单量（sites=%d total=%d），保留现有 orders_site.json 不动: %s"
+                         % (len(sites), int(total), os.path.basename(src)))
+    month = (rng[:7] if len(rng) >= 7 else datetime.now().strftime("%Y-%m"))
     data = {
         "meta": {
             "source_file": os.path.basename(src),
             "date_range": rng,
+            "period": "month",
+            "month": month,
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "station_count": len(sites),
             "total_orders": int(total),

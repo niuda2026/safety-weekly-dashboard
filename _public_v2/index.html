@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1797989541';</script>
+<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1797989841';</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="public, max-age=60">
@@ -1162,7 +1162,7 @@ function processAccident(raw) {
             公司承担: r[5], 骑手承担: r[6],
             工单迟报数: r[7], 迟报罚款: r[8],
             保险超时数: r[9], 超时罚款: r[10],
-            上周完成单量: r[11], 百万单事故数: r[12],
+            当月完成单量: r[11], 百万单事故数: r[12],
             小额赔付单均: r[13]
         });
     }
@@ -2723,7 +2723,7 @@ function penaltyLink(val, areaKey, type, level) {
 // ===== 安全事故明细表（组织层级版，2026-09-27）=====
 // 对齐履约达成处罚-周度表样式：4 冻结列（大区/区域/城市/站点名称）+ 级联多选筛选 +
 // 显示层级按钮 + 列筛选三角；KPI 汇总卡逻辑沿用旧 renderAccidentTable（计数/金额求和、百万单事故数取平均）。
-// 上周完成单量：站维度取 data/orders_site.json（M盘 _数据明细_*(日期)*.xlsx 每周更新，_build_orders_site.py 生成）：
+// 当月完成单量：站维度取 data/orders_site.json（M盘 _数据明细_*(日期)*.xlsx 每周更新，_build_orders_site.py 生成）：
 //   站点行=文件值（站点名精确匹配 → 「集约配送-」前缀兜底）；城市/区域/总公司行=表内子行求和；
 //   源里有而表里没有的站（如 天津金光/张家口金悦）按站点名【城市】自动补行到对应城市下。
 // 手填列（上报保险数/小额事故数/公司承担/骑手承担/工单迟报数/保险超时数）：点击单元格编辑，
@@ -2742,15 +2742,15 @@ var ACC_COLS = [
     {key:'迟报罚款', label:'迟报罚款', fmt:'money', computed:true},
     {key:'保险超时数', label:'保险超时数', fmt:'num', edit:true},
     {key:'超时罚款', label:'超时罚款', fmt:'money', computed:true},
-    {key:'上周完成单量', label:'上周完成单量', fmt:'num'},
+    {key:'当月完成单量', label:'当月完成单量', fmt:'num'},
     {key:'百万单事故数', label:'百万单事故数', fmt:'badge', computed:true}
 ];
 // 计算列（用户公式 2026-09-27）：覆盖 Excel 原值，仅站点行按公式算，上层行由聚合得出
 //   迟报罚款 = 工单迟报数 * 1000 元
 //   超时罚款 = 保险超时数 * 1000 元
-//   百万单事故数 = 上报保险数 / 上周完成单量 * 1000000（分母缺失/为0则记空）
+//   百万单事故数 = 上报保险数 / 当月完成单量 * 1000000（分母缺失/为0则记空）
 var ACC_COMPUTED = ['迟报罚款', '超时罚款', '百万单事故数'];
-var ACC_SUM_COLS = ['上报保险数','小额事故数','公司承担','骑手承担','工单迟报数','迟报罚款','保险超时数','超时罚款','上周完成单量'];
+var ACC_SUM_COLS = ['上报保险数','小额事故数','公司承担','骑手承担','工单迟报数','迟报罚款','保险超时数','超时罚款','当月完成单量'];
 var accState = { region: [], subregion: [], city: [], site: [] };
 var ACC_SEARCH = '';      // 面板头部搜索框（与 KPI 卡 + 明细表联动）
 var ACC_HDR_IDS = ['accidentSearch','accidentRegion','accidentZone','accidentCity','accidentStation'];
@@ -2819,25 +2819,28 @@ function accidentPrepare() {
     });
     rows.forEach(function(r) { if (r._parent && r._parent !== r) r._parent._kids.push(r); });
 
-    // 上周完成单量 overlay（站点行）：精确名 → 「集约配送-」前缀兜底
+    // 当月完成单量 overlay（站点行）：精确名 → 「集约配送-」前缀兜底
     var consumed = {};
     if (ORDERS_SITE && ORDERS_SITE.sites) {
         rows.forEach(function(row) {
             if (row.__level !== 'site') return;
             if (ORDERS_SITE.sites[row.区域] !== undefined) {
-                row.base['上周完成单量'] = ORDERS_SITE.sites[row.区域];
+                row.base['当月完成单量'] = ORDERS_SITE.sites[row.区域];
                 consumed[row.区域] = true;
             } else if (ORDERS_SITE.sites['集约配送-' + row.区域] !== undefined) {
-                row.base['上周完成单量'] = ORDERS_SITE.sites['集约配送-' + row.区域];
+                row.base['当月完成单量'] = ORDERS_SITE.sites['集约配送-' + row.区域];
                 consumed['集约配送-' + row.区域] = true;
+            } else {
+                // 当月口径（2026-12-23）：月度源里没有的站点记空，不沿用旧 Excel 周单量残值
+                row.base['当月完成单量'] = null;
             }
         });
         // 源里新增站点自动补行（按站点名【城市】挂到对应城市行下）
         var inserts = [];
         Object.keys(ORDERS_SITE.sites).forEach(function(name) {
             if (consumed[name]) return;
-            var bare = name.replace(/^集约配送-/, '');
-            if (bare !== name && (consumed[bare] || rows.some(function(r) { return r.区域 === bare; }))) { consumed[name] = true; return; }
+            // 2026-12-23：源里同名「集约配送-X」与「X」是两条独立记录（各有单量），
+            // 仅当 X 行已回退取用「集约配送-X」时才算已消费（看 consumed[name]）；否则照常补行，保证合计=源总单量
             var m = name.match(/【(.+?)】/);
             if (!m) return;
             var cityRow = null;
@@ -2862,7 +2865,7 @@ function accidentPrepare() {
                 base: {}, eff: {}, man: {}, _kids: [], _parent: ins.city, _new: true
             };
             ACC_COLS.forEach(function(c) { nr.base[c.key] = null; });
-            nr.base['上周完成单量'] = ins.v;
+            nr.base['当月完成单量'] = ins.v;
             rows.splice(idx + 1, 0, nr);
             ins.city._kids.push(nr);
         });
@@ -2882,7 +2885,7 @@ function accidentPrepare() {
 
     // 计算列（用户公式 2026-09-27）：仅站点行按公式覆盖 Excel 原值；上层行由下方聚合得出
     //   迟报罚款 = 工单迟报数 × 1000 元；超时罚款 = 保险超时数 × 1000 元；
-    //   百万单事故数 = 上报保险数 ÷ 上周完成单量 × 1,000,000（分母缺失/为0记空）
+    //   百万单事故数 = 上报保险数 ÷ 当月完成单量 × 1,000,000（分母缺失/为0记空）
     rows.forEach(function(r) {
         if (r.__level !== 'site') return;
         var lateCnt = accNum(r.base['工单迟报数']);
@@ -2890,7 +2893,7 @@ function accidentPrepare() {
         var timeoutCnt = accNum(r.base['保险超时数']);
         r.base['超时罚款'] = (timeoutCnt != null) ? timeoutCnt * 1000 : null;
         var insCnt = accNum(r.base['上报保险数']);
-        var orders = accNum(r.base['上周完成单量']);
+        var orders = accNum(r.base['当月完成单量']);
         if (insCnt != null && orders != null && orders !== 0) {
             r.base['百万单事故数'] = insCnt / orders * 1000000;
         } else {
@@ -3293,7 +3296,7 @@ function accSaveManual() {
 
 // ---------- 一键清空本周手填事故数/金额（2026-10-05 新增，新周填写前用） ----------
 // 清空 ACC_MANUAL（上报保险数/小额事故数/公司承担/骑手承担/工单迟报数/保险超时数），
-// 计算列（迟报罚款/超时罚款/百万单事故数）随之归零；上周完成单量取 orders_site.json 不受影响。
+// 计算列（迟报罚款/超时罚款/百万单事故数）随之归零；当月完成单量取 orders_site.json 不受影响。
 // 清空前自动把当前数据备份到 data/accident_manual_backup_<YYYY-MM-DD>.json（经 /sync）。
 function accWipeManual() {
     var n = 0;
@@ -4258,7 +4261,7 @@ function downloadAllDataExcel() {
         }
         
         // 安全事故数据 - 定义列头
-        const accidentHeaders = ['大区', '分区', '区域', '保险数', '事故数', '赔付金额', '上周完成单量', '百万单事故数'];
+        const accidentHeaders = ['大区', '分区', '区域', '保险数', '事故数', '赔付金额', '当月完成单量', '百万单事故数'];
         if (store.accident && store.accident.length > 0) {
             const accidentArray = objectToArray(store.accident, accidentHeaders);
             const wsAccident = XLSX.utils.aoa_to_sheet(accidentArray);
