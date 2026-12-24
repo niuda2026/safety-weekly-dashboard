@@ -99,6 +99,7 @@ tr.lv-site:hover td{background:#f0f7ff}
 .st-kn-wait{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#ffebee!important;color:#c62828!important}
 .st-kn-audit{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#fff3e0!important;color:#e65100!important}
 .st-kn-no{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#ffcdd2!important;color:#b71c1c!important}
+.st-kn-overdue{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#ffe0b2!important;color:#bf360c!important}
 .st-kn-appeal-audit{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#f3e5f5!important;color:#7b1fa2!important}
 .st-kn-appeal{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;background:#fce4ec!important;color:#c2185b!important}
 .region-cards-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:12px;}
@@ -1114,27 +1115,27 @@ table.dt td.cb-audit-col{min-width:96px}
   <div class="pagination" id="pagination-rider"></div>
 </div>
 
-<script src="../equity-board/data.js?t=1798099941870"></script>
-<script src="data.js?v=1798098651"></script>
-<script src="training_projects_config.js?v=1798098651"></script>
-<script src="chargebp_data.js?v=1798098651"></script>
+<script src="../equity-board/data.js?t=1798100241917"></script>
+<script src="data.js?v=1798100160"></script>
+<script src="training_projects_config.js?v=1798100160"></script>
+<script src="chargebp_data.js?v=1798100160"></script>
 <!-- 血压审核/异常跟进 6 列（2026-10-25）：独立数据文件，重建 充换电血压_data.js 不会覆盖 -->
-<script src="bp_audit_extra.js?v=1798098651"></script>
-<script src="knife_rider_data.js?v=1798098651"></script>
-<script src="box_rider_data.js?v=1798098651"></script>
+<script src="bp_audit_extra.js?v=1798100160"></script>
+<script src="knife_rider_data.js?v=1798100160"></script>
+<script src="box_rider_data.js?v=1798100160"></script>
 <!-- 健康证骑手级源（骑手维度执行 tab 发证/到期/剩余天数） -->
 <script src="D:/兴达数据库/在职骑手详情/health_cert_data.js"></script>
 <script src="D:/兴达数据库/在职骑手详情/hc_profile_data.js"></script>
-<script src="inspection_data.js?v=1798098651"></script>
+<script src="inspection_data.js?v=1798100160"></script>
 <!-- 巡检平台 · 日维度实时数据（烽火巡检平台抓取聚合，inspection/build_inspection_v2.py 生成） -->
-<script src="inspection_daily_data.js?v=1798098651"></script>
+<script src="inspection_daily_data.js?v=1798100160"></script>
 <!-- 自检提交进度（2026-12-14 新增，inspection/selfcheck_build.py 生成） -->
-<script src="selfcheck_data.js?v=1798098651"></script>
-<script src="penalty_weekly.js?v=1798098651"></script>
-<script src="penalty_monthly.js?v=1798098651"></script>
-<script src="morning_review_data.js?v=1798098651"></script>
-<script src="morning_rej_m.js?v=1798098651"></script>
-<script src="morning_penalty_m.js?v=1798098651"></script>
+<script src="selfcheck_data.js?v=1798100160"></script>
+<script src="penalty_weekly.js?v=1798100160"></script>
+<script src="penalty_monthly.js?v=1798100160"></script>
+<script src="morning_review_data.js?v=1798100160"></script>
+<script src="morning_rej_m.js?v=1798100160"></script>
+<script src="morning_penalty_m.js?v=1798100160"></script>
 <!-- 截图库 -->
 <script src="../_libs/echarts-5.5.0.min.js"></script>
 <script src="../_libs/html2canvas-1.4.1.min.js"></script>
@@ -4857,7 +4858,7 @@ var knLatest = window.KNIFE_LATEST || {};
 var knRiderData = window.KNIFE_RIDER_DATA || []; // 保留兼容，新骑手维度用 knRoster + knLatest
 var knSf = {knregion:[],knsubr:[],kncity:[],knsite:[],knstatus:[]};
 var knPage = 1, knPer = 50, knFiltered = [];
-var KNIFE_STATUSES = ['未巡检','无需整改','整改通过','待整改','整改待审核','整改不通过','申诉待审核','待申诉'];
+var KNIFE_STATUSES = ['未巡检','无需整改','整改通过','待整改','整改待审核','整改不通过','超时未整改','申诉待审核','待申诉'];
 
 function knSwitchSub(t){
   var cur = document.querySelector('#panel-knife .cb-subtab.active');
@@ -4919,12 +4920,13 @@ function knRenderSite() {
     {key:'status_wait', label:'待整改', isPct:false, isSumRatio:false},
     {key:'status_audit', label:'整改待审核', isPct:false, isSumRatio:false},
     {key:'status_fail', label:'整改不通过', isPct:false, isSumRatio:false},
+    {key:'status_overdue', label:'超时未整改', isPct:false, isSumRatio:false},
     {key:'status_appeal', label:'待申诉', isPct:false, isSumRatio:false},
     {key:'week_cover_rate', label:'本月覆盖率', isPct:true, isSumRatio:true, passThreshold:50},
     {key:'compliance_rate', label:'合规率', isPct:true, isSumRatio:true}
   ];
   var headerGroups = [
-    {label:'巡检达成', colspan:9, bgColor:'#FDE68A', textColor:'#92400E'},
+    {label:'巡检达成', colspan:10, bgColor:'#FDE68A', textColor:'#92400E'},
     {label:'本月覆盖率<br>≥50%合格', colspan:1, bgColor:'#BFDBFE', textColor:'#1E3A8A'},
     {label:'合规率', colspan:1, bgColor:'#BBF7D0', textColor:'#166534'}
   ];
@@ -4939,7 +4941,7 @@ function knSiteCards(visibleRows){
   var olds = box.querySelectorAll('.kn-kpi');
   for(var i=0;i<olds.length;i++) olds[i].parentNode.removeChild(olds[i]);
   var num = function(v){ var n = Number(v); return isFinite(n) ? n : 0; };
-  var reg=0, checked=0, no=0, wait=0, audit=0, fail=0, appeal=0, coverNum=0, compNum=0, big=0;
+  var reg=0, checked=0, no=0, wait=0, audit=0, fail=0, overdue=0, appeal=0, coverNum=0, compNum=0, big=0;
   visibleRows.forEach(function(s){
     var d = KNIFE_DATA[s.site] || {};
     reg += num(d.reg_1st);
@@ -4948,6 +4950,7 @@ function knSiteCards(visibleRows){
     wait += num(d.status_wait);
     audit += num(d.status_audit);
     fail += num(d.status_fail);
+    overdue += num(d.status_overdue);
     appeal += num(d.status_appeal);
     coverNum += num(d.week_cover_num);
     compNum += num(d.compliance_num);
@@ -4983,6 +4986,7 @@ function knSiteCards(visibleRows){
     + knCard('无需整改', no.toLocaleString(), '通过项', 'green')
     + knCard('待整改', wait.toLocaleString(), '需站长跟进', wait?'red':'')
     + knCard('整改不通过', fail.toLocaleString(), '需整改', fail?'red':'')
+    + knCard('超时未整改', overdue.toLocaleString(), '已逾期', overdue?'red':'')
     + knCard('整改待审核', audit.toLocaleString(), '审核中', audit?'yellow':'')
     + knCard('待申诉', appeal.toLocaleString(), '申诉中', appeal?'yellow':'');
   var tmp = document.createElement('div');
@@ -5057,13 +5061,14 @@ function knRows(){
 }
 
 function knStatusCls(s){
-  // 带刀巡检 8 种审核状态独立颜色（对应 .st-kn-* 样式）
+  // 带刀巡检 9 种审核状态独立颜色（对应 .st-kn-* 样式）
   if(s === '未巡检') return 'st-kn-none';
   if(s === '无需整改') return 'st-kn-ok';
   if(s === '整改通过') return 'st-kn-pass';
   if(s === '待整改') return 'st-kn-wait';
   if(s === '整改待审核') return 'st-kn-audit';
   if(s === '整改不通过') return 'st-kn-no';
+  if(s === '超时未整改') return 'st-kn-overdue';
   if(s === '申诉待审核') return 'st-kn-appeal-audit';
   if(s === '待申诉') return 'st-kn-appeal';
   return 'st-kn-none';
@@ -5129,6 +5134,7 @@ function knRenderRider(p){
   var waitCnt    = all.filter(function(r){return r[7]==='待整改';}).length;
   var auditCnt   = all.filter(function(r){return r[7]==='整改待审核';}).length;
   var failCnt    = all.filter(function(r){return r[7]==='整改不通过';}).length;
+  var overdueCnt = all.filter(function(r){return r[7]==='超时未整改';}).length;
   var appealCnt  = all.filter(function(r){return r[7]==='待申诉';}).length;
   var cards = document.getElementById('knCardsRider');
   if(cards) cards.innerHTML =
@@ -5139,6 +5145,7 @@ function knRenderRider(p){
   + knCard('待整改', waitCnt.toLocaleString(), '需站长跟进', waitCnt?'red':'')
   + knCard('整改待审核', auditCnt.toLocaleString(), '审核中', '')
   + knCard('整改不通过', failCnt.toLocaleString(), '需整改', failCnt?'red':'')
+  + knCard('超时未整改', overdueCnt.toLocaleString(), '已逾期', overdueCnt?'red':'')
   + knCard('待申诉', appealCnt.toLocaleString(), '申诉中', '');
   var cf = document.getElementById('knCntRiderF'); if(cf) cf.textContent = '筛选后 '+all.length+' 名';
   var cr = document.getElementById('knCntRider'); if(cr) cr.textContent = all.length.toLocaleString();
