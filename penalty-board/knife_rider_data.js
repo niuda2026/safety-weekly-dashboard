@@ -1,11 +1,11 @@
 /* 带刀巡检数据：站点维度 + 骑手维度明细
- * 生成时间：2026-12-27 07:22:17
+ * 生成时间：2026-12-27 07:51:43
  * 数据源：巡检工单列表_1798323679689.xls（巡检类型=加盟骑手，检查方式=车辆检查）
  * 站点分母来源：2026-12-01 排班明细（每月1号在册骑手，含本月暂无巡检记录的补零站点）
  * 骑手明细名册来源：2026-12-27 排班明细（最新在职骑手，匹配实时巡检记录）
  */
 var KNIFE_META = {
-  "generated_at": "2026-12-27 07:22:17",
+  "generated_at": "2026-12-27 07:51:43",
   "source_file": "巡检工单列表_1798323679689.xls",
   "source_file_mtime": "2026-12-27 06:22:10",
   "reg_file_date": "2026-12-01",
@@ -2989,6 +2989,25 @@ var KNIFE_DATA = {
     "compliance_num": 0,
     "compliance_rate": 0
   },
+  "兴必达【上海】新天地站": {
+    "region": "华东大区",
+    "subr": "上海区域",
+    "city": "上海",
+    "reg_1st": 73,
+    "checked_month": 0,
+    "checked_2plus": 0,
+    "checked_dedup2": 0,
+    "status_no": 0,
+    "status_wait": 0,
+    "status_audit": 0,
+    "status_fail": 0,
+    "status_overdue": 0,
+    "status_appeal": 0,
+    "week_cover_num": 0,
+    "week_cover_rate": 0,
+    "compliance_num": 0,
+    "compliance_rate": 0
+  },
   "兴必达【锦州】曼哈顿站": {
     "region": "华北一区",
     "subr": "辽宁区域",
@@ -3008,11 +3027,11 @@ var KNIFE_DATA = {
     "compliance_num": 0,
     "compliance_rate": 0
   },
-  "兴必达【锦州】凌西站": {
-    "region": "华北一区",
-    "subr": "辽宁区域",
-    "city": "锦州",
-    "reg_1st": 93,
+  "兴必达【上海】亭林站": {
+    "region": "华东大区",
+    "subr": "上海区域",
+    "city": "上海",
+    "reg_1st": 12,
     "checked_month": 0,
     "checked_2plus": 0,
     "checked_dedup2": 0,
@@ -3046,44 +3065,6 @@ var KNIFE_DATA = {
     "compliance_num": 0,
     "compliance_rate": 0
   },
-  "兴必达【锦州】玲珑站": {
-    "region": "华北一区",
-    "subr": "辽宁区域",
-    "city": "锦州",
-    "reg_1st": 110,
-    "checked_month": 0,
-    "checked_2plus": 0,
-    "checked_dedup2": 0,
-    "status_no": 0,
-    "status_wait": 0,
-    "status_audit": 0,
-    "status_fail": 0,
-    "status_overdue": 0,
-    "status_appeal": 0,
-    "week_cover_num": 0,
-    "week_cover_rate": 0,
-    "compliance_num": 0,
-    "compliance_rate": 0
-  },
-  "兴必达【上海】新天地站": {
-    "region": "华东大区",
-    "subr": "上海区域",
-    "city": "上海",
-    "reg_1st": 73,
-    "checked_month": 0,
-    "checked_2plus": 0,
-    "checked_dedup2": 0,
-    "status_no": 0,
-    "status_wait": 0,
-    "status_audit": 0,
-    "status_fail": 0,
-    "status_overdue": 0,
-    "status_appeal": 0,
-    "week_cover_num": 0,
-    "week_cover_rate": 0,
-    "compliance_num": 0,
-    "compliance_rate": 0
-  },
   "兴必达【锦州】兴隆和太和站": {
     "region": "华北一区",
     "subr": "辽宁区域",
@@ -3103,11 +3084,30 @@ var KNIFE_DATA = {
     "compliance_num": 0,
     "compliance_rate": 0
   },
-  "兴必达【上海】亭林站": {
-    "region": "华东大区",
-    "subr": "上海区域",
-    "city": "上海",
-    "reg_1st": 12,
+  "兴必达【锦州】玲珑站": {
+    "region": "华北一区",
+    "subr": "辽宁区域",
+    "city": "锦州",
+    "reg_1st": 110,
+    "checked_month": 0,
+    "checked_2plus": 0,
+    "checked_dedup2": 0,
+    "status_no": 0,
+    "status_wait": 0,
+    "status_audit": 0,
+    "status_fail": 0,
+    "status_overdue": 0,
+    "status_appeal": 0,
+    "week_cover_num": 0,
+    "week_cover_rate": 0,
+    "compliance_num": 0,
+    "compliance_rate": 0
+  },
+  "兴必达【锦州】凌西站": {
+    "region": "华北一区",
+    "subr": "辽宁区域",
+    "city": "锦州",
+    "reg_1st": 93,
     "checked_month": 0,
     "checked_2plus": 0,
     "checked_dedup2": 0,
