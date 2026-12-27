@@ -189,7 +189,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .yd-sgeo{font-size:10px;color:#78909c;line-height:1.5}
 .yd-sstat{font-size:10px;color:#546e7a;line-height:1.65;margin-top:2px}
 .yd-sstat b{color:#c62828;font-size:11px}
-.t3-ybadge{display:inline-block;padding:1px 6px;margin:1px 3px 1px 0;border-radius:3px;font-size:10.5px;font-weight:600;background:#FFF3E0;color:#E65100;border:1px solid #FFE0B2}
+.t3-ybadge{display:inline-block;padding:1px 6px;margin:1px 5px 1px 0;border-radius:3px;font-size:10.5px;font-weight:600;background:#FFF3E0;color:#E65100;border:1px solid #FFE0B2}
 .t3-ybadge.red{background:#FFEBEE;color:#b71c1c;border-color:#FFCDD2}
 .yd-ok{color:#2e7d32;font-weight:600}
 .yd-none{color:#90a4ae}
@@ -305,7 +305,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1798331842044"></script>
+<script src="data.js?t=1798332142551"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -4327,6 +4327,7 @@ function t3YdayRows(){
   return (T3_ROWS||[]).filter(function(x){
     if(!(x.yN>0))return false;
     if(!t3MatchBase(x))return false;
+    if(!t3InRange(x.qty,t3NumSel.qty))return false;
     if(t3Sel.items.length){
       var hit=false;t3Sel.items.forEach(function(k){if(x.yItems.indexOf(k)>=0)hit=true;});
       if(!hit)return false;
