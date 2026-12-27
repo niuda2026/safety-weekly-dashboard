@@ -23,17 +23,18 @@ ROOT = Path(__file__).resolve().parent
 LOG = ROOT / "_auto_sync.log"
 
 
-def _clean_env():
-    """剔除宿主注入的代理变量。
+def _clean_env(strip_proxy=False):
+    """按需剔除或保留宿主代理变量。
 
-    WorkBuddy 会话/定时任务会带 http_proxy=http://127.0.0.1:36804，
-    该代理对 github.com 不通（Empty reply from server / 连接超时），
-    直连 GitHub 才是通的。2026-12-06 连续两次 push 失败就是这个原因。
+    网络环境会变：2026-12-06 本机代理对 github 不通、直连才通；
+    2026-12-27 反过来——直连超时/被重置，走宿主代理（127.0.0.1:6324）才能 push。
+    所以 push 时由 main() 交替尝试「带代理 / 不带代理」，不要写死。
     """
     env = dict(os.environ)
-    for k in ("http_proxy", "https_proxy", "all_proxy",
-              "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
-        env.pop(k, None)
+    if strip_proxy:
+        for k in ("http_proxy", "https_proxy", "all_proxy",
+                  "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+            env.pop(k, None)
     env["GIT_TERMINAL_PROMPT"] = "0"
     return env
 
@@ -45,10 +46,10 @@ def _no_window():
     return {}
 
 
-def run(*args, timeout=180):
+def run(*args, timeout=180, strip_proxy=False):
     try:
         return subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", env=_clean_env(),
+                              encoding="utf-8", errors="replace", env=_clean_env(strip_proxy),
                               timeout=timeout, **_no_window())
     except subprocess.TimeoutExpired:
         return subprocess.CompletedProcess(args, -1, "", "timeout")
@@ -99,14 +100,15 @@ def main():
     if commit.returncode:
         log("commit 失败：%s" % (commit.stderr or commit.stdout).strip()[:400])
         return 1
-    # GitHub 偶发 Connection reset（10:32 实测一次），重试 3 次再放弃。
+    # GitHub 偶发 Connection reset；且代理/直连哪个通用随网络环境变化（2026-12-27 实测带代理才通）。
+    # 交替尝试「带宿主代理」与「清空代理直连」，各 2 次。
     push = None
-    for attempt in range(3):
-        push = run("git", "-c", "http.proxy=", "-c", "https.proxy=",
-                   "push", "origin", "main")
+    for attempt in range(4):
+        direct = (attempt % 2 == 1)
+        push = run("git", "push", "origin", "main", timeout=120, strip_proxy=direct)
         if not push.returncode:
             break
-        if attempt < 2:
+        if attempt < 3:
             time.sleep(5)
     if push is None or push.returncode:
         log("push 失败（重试3次）：%s" % ((push.stderr or push.stdout).strip()[:400] if push else ''))
