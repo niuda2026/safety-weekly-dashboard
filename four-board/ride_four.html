@@ -165,6 +165,37 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
 .t3-note .tn-tag{background:#fff;border:1px solid #FFCC80;border-radius:10px;padding:1px 8px;font-size:11px;color:#E65100}
 .t3-rowbad{background:#fff5f5!important}
 .t3-rowbad td.sticky-col{background:#fff5f5!important}
+/* 昨日不达标站点骑手明细（2026-12-27） */
+.t3-yday{margin:10px 16px 0}
+.t3-yday h4 .yd-tools{display:flex;align-items:center;gap:8px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.t3-yday h4 label{font-size:11px;color:#4F6E87;display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}
+.t3-yday h4 label input{vertical-align:-1px}
+#t3-yday-export{padding:3px 9px;font-size:11px;border:1px solid #8FB8DA;background:#fff;color:#0B4F8A;border-radius:4px;cursor:pointer;white-space:nowrap}
+#t3-yday-export:hover{background:#EAF2F9}
+.yd-cards{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;font-size:11.5px;color:#546e7a;line-height:1.6}
+.yd-cards>span{background:#F4F8FC;border:1px solid #d6e4f0;border-radius:4px;padding:1px 8px}
+.yd-cards b{color:#0B4F8A}
+.yd-cards .yd-hot{background:#FFF3E0;border-color:#FFE0B2}
+.yd-cards .yd-hot b{color:#E65100}
+.yd-cards .yd-red{background:#FFEBEE;border-color:#FFCDD2}
+.yd-cards .yd-red b{color:#c62828}
+.yd-wrap{max-height:360px;overflow:auto;border:1px solid #e3edf5;border-radius:6px}
+#t3-yday-table{width:100%;border-collapse:collapse;font-size:11.5px}
+#t3-yday-table th{background:#EAF2F9;color:#0B4F8A;padding:5px 6px;border:1px solid #d6e4f0;font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:2}
+#t3-yday-table td{padding:4px 6px;border:1px solid #eef3f8;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:middle}
+#t3-yday-table td.yd-sitecell{text-align:left;vertical-align:top;background:#fafcff;min-width:190px;white-space:normal}
+#t3-yday-table tr:hover td{background:#f0f7ff}
+.yd-sname{font-weight:700;color:#0B4F8A;line-height:1.45}
+.yd-sgeo{font-size:10px;color:#78909c;line-height:1.5}
+.yd-sstat{font-size:10px;color:#546e7a;line-height:1.65;margin-top:2px}
+.yd-sstat b{color:#c62828;font-size:11px}
+.t3-ybadge{display:inline-block;padding:1px 6px;margin:1px 3px 1px 0;border-radius:3px;font-size:10.5px;font-weight:600;background:#FFF3E0;color:#E65100;border:1px solid #FFE0B2}
+.t3-ybadge.red{background:#FFEBEE;color:#b71c1c;border-color:#FFCDD2}
+.yd-ok{color:#2e7d32;font-weight:600}
+.yd-none{color:#90a4ae}
+.yd-more{color:#78909c;font-size:11px;padding:4px 6px;text-align:left!important;white-space:normal!important}
+.yd-foot{font-size:11px;color:#78909c;margin-top:6px;line-height:1.65}
+.t3-ynum{font-weight:700;color:#c62828}
 /* 近3日筛选行尾统计小字：移出筛选栏，单独占一行、内容分两排显示，保证筛选控件+按钮同一行不换行 */
 .t3-count-line{padding:2px 16px 6px;background:#fff;border-bottom:1px solid #d6e4f0;color:#4F6E87;font-size:12px;line-height:1.5;white-space:normal}
 .t3-count-line .t3c-row{display:block}
@@ -274,7 +305,7 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
      data.js 是单月纯净窗口，换月当天上月日维度会被清掉 → 跨月自然周（如 10-26~11-01）只剩 1 天。
      引入本库后由 fourMergeHistory() 补齐周维度所需的上月日数据，月累计口径不变。 -->
 <script src="daily_history.js?11-02"></script>
-<script src="data.js?t=1798331242178"></script>
+<script src="data.js?t=1798331542112"></script>
 <!-- XD_AREA_GUARD_INJECTED -->
 <script src="/_libs/area_guard.js"></script>
 </head>
@@ -451,6 +482,25 @@ table.dt td.spark-td .spark-img{display:block;margin:0 auto}
         <button class="btn btn-export" onclick="exportT3()">⬇ 导出Excel</button>
         <button class="btn btn-export" onclick="captureScreenshot('day3')">📷 一键截图</button>
       </span>
+    </div>
+    <!-- 昨日不达标站点骑手明细：先列昨日单日不达标，再接近3日全量 -->
+    <div class="tail-block t3-yday" id="t3-yday-block">
+      <h4>昨日不达标站点骑手明细 <small id="t3-yday-sub">昨日单日任一指标越目标线即列 · 按站点分组 · 下方再接他近3日全部数据</small>
+        <span class="yd-tools">
+          <label title="勾选后，下方近3日明细表只保留昨日不达标骑手"><input type="checkbox" id="t3-only-ybad" onchange="onT3OnlyYbad(this.checked)"> 近3日表只看昨日不达标</label>
+          <button id="t3-yday-export" onclick="exportT3Yday()">⬇ 导出昨日明细</button>
+        </span>
+      </h4>
+      <div class="yd-cards" id="t3-yday-cards"></div>
+      <div class="yd-wrap" id="t3-yday-wrap">
+        <table id="t3-yday-table">
+          <thead><tr>
+            <th style="text-align:left;">站点名称</th><th>骑手ID</th><th>骑手名称</th><th>昨日单量</th><th style="text-align:left;">昨日不达标项（实际值 / 目标线）</th><th>越线项数</th><th>近3日命中</th>
+          </tr></thead>
+          <tbody id="t3-yday-tbody"></tbody>
+        </table>
+      </div>
+      <div class="yd-foot" id="t3-yday-note"></div>
     </div>
     <div class="tail-grid">
       <div class="tail-block">
@@ -4027,7 +4077,7 @@ var T3_TH_CFG={
   nr:{label:'红档项',type:'num',key:'nr'}
 };
 function t3SelKeyOf(cfg){return cfg.key==='subr'?'subregion':cfg.key;}
-var t3SearchText='', t3Page=1, t3Sort={key:'n',dir:1}, T3_PAGE_SIZE=100, T3_INITED=false;
+var t3SearchText='', t3Page=1, t3Sort={key:'ybad',dir:1}, T3_PAGE_SIZE=100, T3_INITED=false, T3_ONLY_YBAD=false;
 
 function setTailSub(sub){
   T3_SUB=sub;
@@ -4049,6 +4099,7 @@ function t3Init(){
     var e=D[rid]||{},r=meta[rid];
     if(!r)return;
     var days={},items=[],redItems=[],daysBad={},daysRed={},validDays={},devSum=0,devCnt=0;
+    var yItems=[],yRed=0,yVals={},yValid=0;
     for(var i=0;i<TAIL_KEYS.length;i++){
       var k=TAIL_KEYS[i],m=TAIL_META[k],arr=e[k]||[],vals=[];
       for(var j=0;j<3;j++){var v=arr[T3_DAYS.length-3+j];vals.push((v===undefined||v===null||isNaN(v))?null:v);}
@@ -4064,6 +4115,16 @@ function t3Init(){
         devSum+=m.goodHigh?(m.target-v):(v-m.target);devCnt++;
       });
       daysBad[k]=bad;daysRed[k]=red;validDays[k]=valid;
+      /* 昨日（窗口最后一天）单日不达标判定：只要越目标线即列，不设2天门槛 */
+      var yv=vals[2];
+      yVals[k]=(yv===null||yv===undefined)?null:yv;
+      if(yv!==null&&yv!==undefined){
+        yValid++;
+        if(m.goodHigh?yv<m.target:yv>m.target){
+          yItems.push(k);
+          if(m.goodHigh?yv<m.red:yv>m.red)yRed++;
+        }
+      }
       if(valid<2)continue;          // 至少2天有值才参与判定
       if(bad>=2){                   // ≥2天不达标即命中该项
         items.push(k);
@@ -4073,6 +4134,7 @@ function t3Init(){
     out.push({rid:rid,rider:r.rider,region:r.region,subr:r.subr,city:r.city,site:r.site,
               qty:r.order_qty,days:days,items:items,redItems:redItems,
               daysBad:daysBad,daysRed:daysRed,validDays:validDays,
+              yItems:yItems,yRed:yRed,yVals:yVals,yValid:yValid,yN:yItems.length,
               n:items.length,nr:redItems.length,dev:devCnt?devSum/devCnt:0});
   });
   out.sort(function(a,b){return b.n-a.n||b.nr-a.nr||b.dev-a.dev||(a.rid>b.rid?1:-1);});
@@ -4119,6 +4181,7 @@ function t3InRange(v,rg){
 function t3Filtered(){
   return t3Pool().filter(function(x){
     if(!t3MatchBase(x))return false;
+    if(T3_ONLY_YBAD&&!(x.yN>0))return false;
     if(!t3InRange(x.qty,t3NumSel.qty)||!t3InRange(x.n,t3NumSel.n)||!t3InRange(x.nr,t3NumSel.nr))return false;
     if(t3Sel.items.length){
       var hit=false;
@@ -4133,7 +4196,8 @@ function t3Filtered(){
   });
 }
 function t3BaseRows(){
-  return RIDERS.filter(function(r){return t3MatchBase({city:r.city,site:r.site});});
+  /* 修复：原先只传 {city,site}，带上大区/区域筛选时 region/subr 为 undefined 一律被剔 → 在册=0 */
+  return RIDERS.filter(function(r){return t3MatchBase(r);});
 }
 function t3FillMs(msId,opts,sel,single,cascade){
   var drop=document.getElementById(msId+'-drop');
@@ -4189,7 +4253,8 @@ function t3SortRows(list){
   var key=t3Sort.key,dir=t3Sort.dir,arr=list.slice();
   arr.sort(function(a,b){
     var c;
-    if(key==='n')c=a.n-b.n;
+    if(key==='ybad')c=((a.yN||0)-(b.yN||0))||(a.n-b.n);
+    else if(key==='n')c=a.n-b.n;
     else if(key==='nr')c=a.nr-b.nr;
     else if(key==='dev')c=a.dev-b.dev;
     else if(key==='qty')c=(a.qty||0)-(b.qty||0);
@@ -4240,6 +4305,62 @@ function t3FixTd(i,inner,extra){
   var last=i===T3_FIX_W.length-1;
   return '<td style="position:sticky;left:'+T3_FIX_LEFT[i]+'px;z-index:4;'+(extra||'')+'" class="sticky-col'+(last?' sticky-last':'')+'">'+inner+'</td>';
 }
+/* ── 昨日不达标：骑手徽章 / 名单（不受「命中项数」门槛限制，按大区/区域/城市/站点/搜索/越线项筛选） ── */
+function t3YBadges(x){
+  if(!x.yVals)return '<span class="yd-none">-</span>';
+  if(!x.yItems||!x.yItems.length){
+    if(!x.yValid)return '<span class="yd-none">昨日无数据</span>';
+    return '<span class="yd-ok">达标</span>';
+  }
+  return x.yItems.map(function(k){
+    var m=TAIL_META[k],v=x.yVals[k],red=m.goodHigh?v<m.red:v>m.red;
+    return '<span class="t3-ybadge'+(red?' red':'')+'" title="'+m.name+' 昨日 '+v.toFixed(2)+'%｜目标 '+(m.goodHigh?'≥':'≤')+m.target+'%｜红档 '+(m.goodHigh?'<':'>')+m.red+'%'+(red?'（已越红档）':'')+'">'+
+      m.short+' '+v.toFixed(2)+'%'+(red?' ▲':'')+'</span>';
+  }).join('');
+}
+function t3YHitCell(x){
+  if(!x.n)return '<span class="yd-none">近3日未命中</span>';
+  var sl=x.items.map(function(k){var s=t3StatusLabel(x,k);return '<span class="'+s.cls+'">'+TAIL_META[k].short+' '+s.txt+'</span>';}).join(' ｜ ');
+  return '<span class="badge-multi" style="background:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':'#f9a825')+';margin-right:5px;">'+x.n+' 项</span>'+sl;
+}
+function t3YdayRows(){
+  return (T3_ROWS||[]).filter(function(x){
+    if(!(x.yN>0))return false;
+    if(!t3MatchBase(x))return false;
+    if(t3Sel.items.length){
+      var hit=false;t3Sel.items.forEach(function(k){if(x.yItems.indexOf(k)>=0)hit=true;});
+      if(!hit)return false;
+    }
+    if(t3SearchText){
+      var hay=[x.rid,x.rider,x.site,x.city,x.subr,x.region].join(' ').toLowerCase();
+      if(hay.indexOf(t3SearchText)<0)return false;
+    }
+    return true;
+  });
+}
+function t3YdayGroup(){
+  var rows=t3YdayRows(),g={},order=[];
+  rows.forEach(function(x){
+    var key=x.site||'(未分配)';
+    if(!g[key]){g[key]={site:key,region:x.region,subr:x.subr,city:x.city,rows:[],items:{h:0,s:0,r:0,v:0},red:0};order.push(key);}
+    var o=g[key];o.rows.push(x);if(x.yRed>0)o.red++;
+    x.yItems.forEach(function(k){o.items[k]++;});
+  });
+  order.sort(function(a,b){return g[b].rows.length-g[a].rows.length||String(a).localeCompare(String(b),'zh');});
+  return {rows:rows,groups:g,order:order};
+}
+function t3YdayBaseMap(){
+  var m={};
+  RIDERS.forEach(function(r){
+    if(t3Sel.region.length&&t3Sel.region.indexOf(r.region)<0)return;
+    if(t3Sel.subregion.length&&t3Sel.subregion.indexOf(r.subr)<0)return;
+    if(t3Sel.city.length&&t3Sel.city.indexOf(r.city)<0)return;
+    if(t3Sel.site.length&&t3Sel.site.indexOf(r.site)<0)return;
+    m[r.site]=(m[r.site]||0)+1;
+  });
+  return m;
+}
+function onT3OnlyYbad(on){T3_ONLY_YBAD=!!on;t3Page=1;renderT3();}
 function renderT3(){
   if(!T3_ROWS)t3Init();
   if(!T3_INITED){ t3InitFilters(); T3_INITED=true; }  // 首次先把默认城市写进勾选框，再回读
@@ -4272,6 +4393,61 @@ function renderT3(){
       '<div class="card"><div class="c-label">覆盖站点</div><div class="c-value">'+Object.keys(sites).length+'</div><div class="c-sub">尾部骑手分布站点数</div></div>'+
       '<div class="card"><div class="c-label">统计天数</div><div class="c-value">'+T3_DAYS.length+'</div><div class="c-sub">'+(T3_DAYS[0]||'-')+' ~ '+(T3_DAYS[2]||'-')+'</div></div>';
   }
+  /* ── 昨日不达标站点骑手明细（先列昨日单日，下方再接近3日数据） ── */
+  var yg=t3YdayGroup(),yrows=yg.rows,yb=t3YdayBaseMap();
+  var yday=T3_DAYS.length?T3_DAYS[T3_DAYS.length-1]:'';
+  var ysub=document.getElementById('t3-yday-sub');
+  if(ysub)ysub.textContent='昨日 '+(yday||'-')+' 单日任一指标越目标线即列 · 按站点分组 · 下方再接他近3日全部数据';
+  var ycards=document.getElementById('t3-yday-cards');
+  if(ycards){
+    var yBaseSum=0,yItemsCnt={h:0,s:0,r:0,v:0},yRedN=0;
+    yg.order.forEach(function(site){yBaseSum+=(yb[site]||0);});
+    yrows.forEach(function(x){if(x.yRed>0)yRedN++;x.yItems.forEach(function(k){yItemsCnt[k]++;});});
+    ycards.innerHTML=
+      '<span class="yd-hot">昨日不达标 <b>'+yrows.length+'</b> 人</span>'+
+      '<span>在册 <b>'+yBaseSum.toLocaleString()+'</b> 人'+(yBaseSum?'（占 '+(yrows.length/yBaseSum*100).toFixed(1)+'%）':'')+'</span>'+
+      '<span>涉及站点 <b>'+yg.order.length+'</b> 个（按昨日不达标人数降序）</span>'+
+      '<span class="yd-red">含红档 <b>'+yRedN+'</b> 人</span>'+
+      TAIL_KEYS.map(function(k){var m=TAIL_META[k];return '<span><b style="color:'+m.color+';">'+m.short+'</b> 越线 <b>'+yItemsCnt[k]+'</b> 人</span>';}).join('')+
+      '<span>目标线：戴盔≥'+TAIL_META.h.target+'% · 超速≤'+TAIL_META.s.target+'% · 闯红灯≤'+TAIL_META.r.target+'% · 逆行≤'+TAIL_META.v.target+'%</span>';
+  }
+  var ytb=document.getElementById('t3-yday-tbody');
+  if(ytb){
+    if(!yrows.length){
+      ytb.innerHTML='<tr><td colspan="7" style="color:#90a4ae;padding:14px;">当前筛选下昨日无骑手不达标</td></tr>';
+    }else{
+      var Y_CAP=80,yhtml='';
+      yg.order.forEach(function(key){
+        var o=yg.groups[key],b=yb[key]||0;
+        var rs=o.rows.slice().sort(function(a,c){return c.yN-a.yN||c.yRed-a.yRed||(a.rid>c.rid?1:-1);});
+        var shown=rs.slice(0,Y_CAP);
+        var siteCell='<td class="yd-sitecell" rowspan="'+(shown.length+(rs.length>Y_CAP?1:0))+'">'+
+          '<div class="yd-sname">'+tailEsc(o.site)+'</div>'+
+          '<div class="yd-sgeo">'+(o.region||'-')+' · '+(o.subr||'-')+' · '+(o.city||'-')+'</div>'+
+          '<div class="yd-sstat">昨日不达标 <b>'+o.rows.length+'</b> 人'+(b?' / 在册 '+b+' 人（'+(o.rows.length/b*100).toFixed(1)+'%）':'')+'<br>含红档 '+o.red+' 人<br>'+
+            TAIL_KEYS.map(function(k){return TAIL_META[k].short+' '+o.items[k];}).join(' ｜ ')+'</div></td>';
+        shown.forEach(function(x,i){
+          yhtml+='<tr>'+(i===0?siteCell:'')+
+            '<td style="font-size:11px;">'+(x.rid||'-')+'</td>'+
+            '<td style="text-align:left;font-weight:600;">'+tailEsc(x.rider||'-')+'</td>'+
+            '<td>'+(x.qty===null||x.qty===undefined?'-':Math.round(x.qty).toLocaleString())+'</td>'+
+            '<td style="text-align:left;white-space:normal;min-width:210px;">'+t3YBadges(x)+'</td>'+
+            '<td class="t3-ynum">'+x.yN+'</td>'+
+            '<td>'+t3YHitCell(x)+'</td></tr>';
+        });
+        if(rs.length>Y_CAP){
+          yhtml+='<tr><td colspan="6" class="yd-more">该站昨日不达标共 '+rs.length+' 人，已展开前 '+Y_CAP+' 人（按越线项数降序）；完整名单请点右上「导出昨日明细」。</td></tr>';
+        }
+      });
+      ytb.innerHTML=yhtml;
+    }
+  }
+  var ynote=document.getElementById('t3-yday-note');
+  if(ynote){
+    ynote.innerHTML='口径：昨日 = 近3日窗口最后一天 <b>'+(yday||'-')+'</b>；单日原始率直接对目标线判定（不设样本门槛，缺值不计数），▲ 表示已越红档线。'+
+      '此表先列昨日单日不达标骑手（不受「命中项数」门槛限制，但跟随大区/区域/城市/站点/越线项/搜索筛选）；下方近3日明细表再列每人近3天全部率值与达成情况，勾选右上「近3日表只看昨日不达标」可只看这批人。';
+  }
+
   /* 连续越线项数分布 */
   var dist=[0,0,0,0,0];T3_ROWS.forEach(function(x){dist[Math.min(x.n,4)]++;});
   var distHit=[0,0,0,0,0];pool.forEach(function(x){distHit[Math.min(x.n,4)]++;});
@@ -4304,20 +4480,20 @@ function renderT3(){
   var agg={};
   list.forEach(function(x){
     var key=x.site||'(未分配)';
-    if(!agg[key])agg[key]={n:0,items:{h:0,s:0,r:0,v:0},red:0};
-    agg[key].n++;if(x.nr>0)agg[key].red++;
+    if(!agg[key])agg[key]={n:0,items:{h:0,s:0,r:0,v:0},red:0,y:0};
+    agg[key].n++;if(x.nr>0)agg[key].red++;if(x.yN>0)agg[key].y++;
     x.items.forEach(function(k){agg[key].items[k]++;});
   });
   base.forEach(function(r){
     var key=r.site||'(未分配)';
-    if(!agg[key])agg[key]={n:0,items:{h:0,s:0,r:0,v:0},red:0,base:0};
+    if(!agg[key])agg[key]={n:0,items:{h:0,s:0,r:0,v:0},red:0,y:0,base:0};
     agg[key].base=(agg[key].base||0)+1;
   });
   var dimRows=Object.keys(agg).filter(function(k){return k!=='(未分配)'||agg[k].n>0;}).map(function(k){
-    var a=agg[k];return {name:k,n:a.n,base:a.base||0,red:a.red,items:a.items};
+    var a=agg[k];return {name:k,n:a.n,base:a.base||0,red:a.red,y:a.y||0,items:a.items};
   }).sort(function(a,b){return b.n-a.n||b.red-a.red;}).slice(0,15);
   var dh=document.getElementById('t3-dim-thead');
-  if(dh)dh.innerHTML='<tr><th style="text-align:left;">站点名称</th><th>在册</th><th>尾部</th><th>尾部占比</th>'+
+  if(dh)dh.innerHTML='<tr><th style="text-align:left;">站点名称</th><th>在册</th><th>尾部</th><th>尾部占比</th><th style="background:#c62828;color:#fff;" title="昨日单日任一指标越目标线的骑手数（跟随上方大区/城市/站点/越线项筛选）">昨日不达标</th>'+
     TAIL_KEYS.map(function(k){var m=TAIL_META[k];return '<th style="background:'+m.color+';" title="'+m.name+'｜≥2天不达标即命中">'+m.short+'命中</th>';}).join('')+
     '<th>含红档</th><th>主导问题</th></tr>';
   var db=document.getElementById('t3-dim-tbody');
@@ -4331,9 +4507,9 @@ function renderT3(){
       }).join('');
       var top=TAIL_KEYS.slice().sort(function(a,b){return (d.items[b]||0)-(d.items[a]||0);})[0];
       return '<tr><td class="dm-name">'+d.name+'</td><td>'+d.base+'</td><td style="font-weight:700;">'+d.n+'</td>'+
-        '<td style="color:'+c+';font-weight:700;">'+pct.toFixed(1)+'%</td>'+cnts+
+        '<td style="color:'+c+';font-weight:700;">'+pct.toFixed(1)+'%</td><td style="color:#c62828;font-weight:700;">'+d.y+'</td>'+cnts+
         '<td style="color:#c62828;">'+d.red+'</td><td style="color:#546e7a;">'+(d.items[top]?TAIL_META[top].short:'-')+'</td></tr>';
-    }).join('')||'<tr><td colspan="10" style="color:#90a4ae;padding:14px;">当前筛选无数据</td></tr>';
+    }).join('')||'<tr><td colspan="11" style="color:#90a4ae;padding:14px;">当前筛选无数据</td></tr>';
   }
   /* 明细表：3天原始率值，无均值/无风险分 */
   var thead=document.getElementById('t3-thead');
@@ -4347,6 +4523,7 @@ function renderT3(){
       t3FixTh(5,'骑手ID'+thBtn('rid'),'cursor:default;')+
       t3FixTh(6,'骑手名称'+thBtn('rider'),'cursor:default;')+
       t3FixTh(7,'<span title="昨日配送完成量，仅作活跃度参考">昨日单量</span>'+thBtn('qty'),'cursor:default;')+
+      '<th style="min-width:170px;cursor:default;" title="昨日单日任一指标越目标线即列出；▲ 为越红档；再往右是近3天逐日原始率值">昨日不达标</th>'+
       TAIL_KEYS.map(function(k){
         var m=TAIL_META[k];
         return T3_DAYS.map(function(d){return '<th style="min-width:74px;background:'+m.color+';" title="'+m.name+' '+d+'">'+m.short+'<br>'+d+'</th>';}).join('');
@@ -4375,12 +4552,13 @@ function renderT3(){
         t3FixTd(5,x.rid||'-','font-size:11px;')+
         t3FixTd(6,x.rider||'-','text-align:left;font-weight:600;')+
         t3FixTd(7,((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty).toLocaleString()),'font-weight:600;font-variant-numeric:tabular-nums;')+
+        '<td style="text-align:left;font-size:11px;white-space:normal;min-width:170px;">'+t3YBadges(x)+'</td>'+
         TAIL_KEYS.map(function(k){return x.days[k].map(function(v,j){return t3Cell(k,v,j);}).join('');}).join('')+
         '<td><span class="badge-multi" style="background:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':'#f9a825')+';">'+x.n+' 项</span></td>'+
         '<td class="num" style="color:#c62828;font-weight:700;">'+x.nr+'</td>'+
         '<td style="text-align:left;font-size:11px;white-space:normal;min-width:140px;">'+detail+'</td>'+
         '<td style="text-align:left;font-size:11px;white-space:normal;min-width:320px;">'+t3StatusSummary(x)+'</td></tr>';
-    }).join('')||'<tr><td colspan="24" style="color:#90a4ae;padding:20px;">当前条件下无尾部骑手</td></tr>';
+    }).join('')||'<tr><td colspan="25" style="color:#90a4ae;padding:20px;">当前条件下无尾部骑手</td></tr>';
   }
   var pager=document.getElementById('t3-pager');
   if(pager){
@@ -4404,6 +4582,7 @@ function onT3Search(){
 function clearT3Filter(){
   t3Sel={region:[],subregion:[],city:['秦皇岛'],site:[],items:[],rider:[],rid:[]};
   t3NumSel={qty:null,n:null,nr:null};t3SearchText='';t3Page=1;  // 清除后回到默认单城市，不回到全国混排
+  T3_ONLY_YBAD=false;var ycb=document.getElementById('t3-only-ybad');if(ycb)ycb.checked=false;
   var s=document.getElementById('t3-search');if(s)s.value='';
   var m=document.getElementById('t3-min');if(m)m.value='1';
   t3InitFilters();   // 用新状态重填勾选框（renderT3 会从 DOM 回读）
@@ -4453,7 +4632,7 @@ function xlsSpark(rid,keys){
 function exportT3(){
   var list=t3SortRows(t3Filtered());
   var head='<tr>'+
-    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量'].map(function(t){return '<th style="'+XLS_TH+'">'+t+'</th>';}).join('')+
+    ['排名','大区','区域','城市','站点名称','骑手ID','骑手名称','昨日单量','昨日不达标项','昨日不达标项数'].map(function(t){return '<th style="'+XLS_TH+'">'+t+'</th>';}).join('')+
     TAIL_KEYS.map(function(k){return T3_DAYS.map(function(d){
       return '<th style="'+XLS_TH+'background-color:'+TAIL_META[k].color+';">'+TAIL_META[k].short+'<br>'+d+'</th>';}).join('');}).join('')+
     '<th style="'+XLS_TH+'">命中项数</th><th style="'+XLS_TH+'">红档项</th>'+
@@ -4476,6 +4655,8 @@ function exportT3(){
       '<td style="'+XLS_TD+bg+'font-size:9pt;">'+(x.rid||'-')+'</td>'+
       '<td style="'+XLS_TD+bg+'text-align:left;font-weight:700;">'+(x.rider||'-')+'</td>'+
       '<td style="'+XLS_TD+bg+'text-align:right;font-weight:700;mso-number-format:\'#,##0\';">'+((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty))+'</td>'+
+      '<td style="'+XLS_TD+bg+'text-align:left;font-size:9pt;white-space:normal;">'+(x.yItems.length?x.yItems.map(function(k){return TAIL_META[k].short+' '+x.yVals[k].toFixed(2)+'%';}).join('；'):(x.yValid?'达标':'昨日无数据'))+'</td>'+
+      '<td style="'+XLS_TD+bg+'color:#c62828;font-weight:700;">'+x.yN+'</td>'+
       TAIL_KEYS.map(function(k){return x.days[k].map(function(v){return t3XlsCell(k,v,bg);}).join('');}).join('')+
       '<td style="'+XLS_TD+'background-color:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':'#f9a825')+';color:#fff;font-weight:700;">'+x.n+' 项</td>'+
       '<td style="'+XLS_TD+bg+'color:#c62828;font-weight:700;">'+x.nr+'</td>'+
@@ -4487,6 +4668,46 @@ function exportT3(){
   var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='骑手四项-近3日城市站点尾部_'+(T3_DAYS[0]||'')+'至'+(T3_DAYS[2]||'')+'_'+new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')+'.xls';
+  a.click();
+}
+function exportT3Yday(){
+  var yg=t3YdayGroup(),yday=T3_DAYS.length?T3_DAYS[T3_DAYS.length-1]:'';
+  var head='<tr>'+
+    ['站点名称','大区','区域','城市','骑手ID','骑手名称','昨日单量','昨日不达标项','昨日不达标项数','近3日命中项数'].map(function(t){return '<th style="'+XLS_TH+'">'+t+'</th>';}).join('')+
+    TAIL_KEYS.map(function(k){return T3_DAYS.map(function(d){
+      return '<th style="'+XLS_TH+'background-color:'+TAIL_META[k].color+';">'+TAIL_META[k].short+'<br>'+d+'</th>';}).join('');}).join('')+
+    '<th style="'+XLS_TH+'">四项达成情况</th></tr>';
+  var body='';
+  yg.order.forEach(function(key){
+    var rs=yg.groups[key].rows.slice().sort(function(a,c){return c.yN-a.yN||c.yRed-a.yRed||(a.rid>c.rid?1:-1);});
+    rs.forEach(function(x){
+      var bg=x.yN>=3?'background-color:#fff5f5;':'';
+      var ytxt=x.yItems.length?x.yItems.map(function(k){return TAIL_META[k].short+' '+x.yVals[k].toFixed(2)+'%'+(TAIL_META[k].goodHigh?x.yVals[k]<TAIL_META[k].red:x.yVals[k]>TAIL_META[k].red?' ▲':'');}).join('；'):(x.yValid?'达标':'昨日无数据');
+      var st=TAIL_KEYS.map(function(k){
+        var s=t3StatusLabel(x,k);
+        return '<span style="color:'+XLS_STC[s.cls]+';'+((s.cls==='t3-st-3'||s.cls==='t3-st-2')?'font-weight:700;':'')+'">'+TAIL_META[k].short+' '+s.txt+'</span>';
+      }).join('<span style="color:#cfd8dc;">｜</span>');
+      body+='<tr>'+
+        '<td style="'+XLS_TD+bg+'text-align:left;">'+(x.site||'-')+'</td>'+
+        '<td style="'+XLS_TD+bg+'">'+(x.region||'-')+'</td>'+
+        '<td style="'+XLS_TD+bg+'">'+(x.subr||'-')+'</td>'+
+        '<td style="'+XLS_TD+bg+'">'+(x.city||'-')+'</td>'+
+        '<td style="'+XLS_TD+bg+'font-size:9pt;">'+(x.rid||'-')+'</td>'+
+        '<td style="'+XLS_TD+bg+'text-align:left;font-weight:700;">'+(x.rider||'-')+'</td>'+
+        '<td style="'+XLS_TD+bg+'text-align:right;font-weight:700;mso-number-format:\'#,##0\';">'+((x.qty===null||x.qty===undefined)?'-':Math.round(x.qty))+'</td>'+
+        '<td style="'+XLS_TD+bg+'text-align:left;font-size:9pt;white-space:normal;color:#c62828;">'+ytxt+'</td>'+
+        '<td style="'+XLS_TD+bg+'color:#c62828;font-weight:700;">'+x.yN+'</td>'+
+        '<td style="'+XLS_TD+bg+'background-color:'+(x.n>=3?'#b71c1c':x.n===2?'#e65100':x.n===1?'#f9a825':'#eceff1')+';color:'+(x.n?'#fff':'#546e7a')+';font-weight:700;">'+x.n+' 项</td>'+
+        TAIL_KEYS.map(function(k){return x.days[k].map(function(v){return t3XlsCell(k,v,bg);}).join('');}).join('')+
+        '<td style="'+XLS_TD+bg+'text-align:left;font-size:9pt;white-space:normal;">'+st+'</td></tr>';
+    });
+  });
+  if(!body)body='<tr><td colspan="24" style="'+XLS_TD+'color:#90a4ae;">当前筛选下昨日无骑手不达标</td></tr>';
+  var css='<style>table{border-collapse:collapse;font-family:"Microsoft YaHei",Arial;}</style>';
+  var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8">'+css+'</head><body><table>'+head+body+'</table></body></html>';
+  var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='骑手四项-昨日不达标站点骑手明细_'+(yday||'')+'_'+new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')+'.xls';
   a.click();
 }
 function tailSortBy(key){
