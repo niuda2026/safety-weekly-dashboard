@@ -1,11 +1,11 @@
 /* 带刀巡检数据：站点维度 + 骑手维度明细
- * 生成时间：2026-12-29 06:25:27
+ * 生成时间：2026-12-29 07:02:58
  * 数据源：巡检工单列表_1798496236437.xls（巡检类型=加盟骑手，检查方式=车辆检查）
  * 站点分母来源：2026-12-01 排班明细（每月1号在册骑手，含本月暂无巡检记录的补零站点）
  * 骑手明细名册来源：2026-12-29 排班明细（最新在职骑手，匹配实时巡检记录）
  */
 var KNIFE_META = {
-  "generated_at": "2026-12-29 06:25:27",
+  "generated_at": "2026-12-29 07:02:58",
   "source_file": "巡检工单列表_1798496236437.xls",
   "source_file_mtime": "2026-12-29 06:18:00",
   "reg_file_date": "2026-12-01",
@@ -3065,11 +3065,11 @@ var KNIFE_DATA = {
     "compliance_num": 0,
     "compliance_rate": 0
   },
-  "兴必达【锦州】兴隆和太和站": {
+  "兴必达【锦州】玲珑站": {
     "region": "华北一区",
     "subr": "辽宁区域",
     "city": "锦州",
-    "reg_1st": 78,
+    "reg_1st": 110,
     "checked_month": 0,
     "checked_2plus": 0,
     "checked_dedup2": 0,
@@ -3103,11 +3103,11 @@ var KNIFE_DATA = {
     "compliance_num": 0,
     "compliance_rate": 0
   },
-  "兴必达【锦州】玲珑站": {
+  "兴必达【锦州】兴隆和太和站": {
     "region": "华北一区",
     "subr": "辽宁区域",
     "city": "锦州",
-    "reg_1st": 110,
+    "reg_1st": 78,
     "checked_month": 0,
     "checked_2plus": 0,
     "checked_dedup2": 0,
