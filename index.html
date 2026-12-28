@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1798427242';</script>
+<head><script>window.__PUBLIC_STATIC=true;window.__PUB_VER='1798427541';</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="public, max-age=60">
@@ -3218,7 +3218,7 @@ function accKpiBox(title, agg, highlight) {
     var style = highlight ? ' style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-color:#7dd3fc;margin-top:10px"' : '';
     var inner = '';
     ACC_COLS.forEach(function(c) {
-        var label = c.fmt === 'badge' ? c.label + '<span class="target">≤5</span>' : c.label;
+        var label = c.fmt === 'badge' ? (c.key === '百万单事故数' ? '上周' : '') + c.label + '<span class="target">≤5</span>' : c.label;
         inner += '<div class="total-item"><div class="val">' + accFmt(c.fmt, agg[c.key]) + '</div><div class="lbl">' + label + '</div></div>';
     });
     return '<div class="total-company-box"' + style + '><h4>' + esc(title) + '</h4><div class="total-company-grid">' + inner + '</div></div>';
