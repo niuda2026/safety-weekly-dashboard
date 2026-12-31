@@ -18004,3 +18004,6 @@ fatal: the remote end hung up unexpectedly
 Everything up-to-date
 [2027-01-01 06:52:22] 重算 _public 完成 1.2s rc=0 === 完成，耗时 1.0s。下一步：workbuddy_sites_deploy(directory=_public_v2) ===
 [2027-01-01 06:52:24] 镜像到站点根 完成 1.2s rc=0 [2027-01-01 06:52:24] === 结束，耗时 0.9s（未推送） ===
+[2027-01-01 06:52:50] 已同步公网：13 个文件
+[2027-01-01 06:57:28] 重算 _public 完成 6.4s rc=0 === 完成，耗时 5.3s。下一步：workbuddy_sites_deploy(directory=_public_v2) ===
+[2027-01-01 06:57:32] 镜像到站点根 完成 4.2s rc=0 [2027-01-01 06:57:32] === 结束，耗时 2.8s（未推送） ===
