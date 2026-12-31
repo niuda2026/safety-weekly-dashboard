@@ -1,6 +1,6 @@
 /* 早会处罚统计 · M盘Excel口径（覆盖 data.js 的 MORNING_TAB_DATA）
- * 由 morning_review/_build_meeting_m.py 生成 2026-12-31 06:54:36
- * 源: 报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-24-2026-12-30(早会时间)_1798670949404.xlsx · 驳回数据 2026-12-27 ~ 2026-12-29
+ * 由 morning_review/_build_meeting_m.py 生成 2027-01-01 05:43:37
+ * 源: 报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-25-2026-12-31(早会时间)_1798753374572.xlsx · 驳回数据 2026-12-27 ~ 2026-12-30
  * 口径: 签到100/仪容仪表100/其余小项50/报备未通过500（与 _build_penalty_m.py 一致）;
  *       未召开/虚假 沿用 data.js 原值（Excel 无此类数据）
  */
@@ -2601,15 +2601,15 @@ var MORNING_TAB_DATA = {
     "region": "中南大区",
     "subr": "山东区域",
     "city": "青岛",
-    "total_fine": 0,
+    "total_fine": 100,
     "not_held_count": 0,
     "not_held_fine": 0,
     "fake_count": 0,
     "fake_fine": 0,
     "daily_key_reject": 0,
     "daily_key_fine": 0,
-    "daily_app_reject": 0,
-    "daily_app_fine": 0,
+    "daily_app_reject": 1.0,
+    "daily_app_fine": 100.0,
     "daily_sign_reject": 0,
     "daily_sign_fine": 0,
     "report_reject": 0,
@@ -2727,7 +2727,7 @@ var MORNING_TAB_DATA = {
     "region": "中南大区",
     "subr": "山东区域",
     "city": "青岛",
-    "total_fine": 0,
+    "total_fine": 200,
     "not_held_count": 0,
     "not_held_fine": 0,
     "fake_count": 0,
@@ -2736,8 +2736,8 @@ var MORNING_TAB_DATA = {
     "daily_key_fine": 0,
     "daily_app_reject": 0,
     "daily_app_fine": 0,
-    "daily_sign_reject": 0,
-    "daily_sign_fine": 0,
+    "daily_sign_reject": 2.0,
+    "daily_sign_fine": 200.0,
     "report_reject": 0,
     "report_fine": 0
   },
@@ -3156,4 +3156,4 @@ var MORNING_TAB_DATA = {
     "report_fine": 0
   }
 };
-var MORNING_TAB_M_META = {"source": "报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-24-2026-12-30(早会时间)_1798670949404.xlsx", "from": "2026-12-27", "to": "2026-12-29", "generated_at": "2026-12-31 06:54:36"};
+var MORNING_TAB_M_META = {"source": "报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-25-2026-12-31(早会时间)_1798753374572.xlsx", "from": "2026-12-27", "to": "2026-12-30", "generated_at": "2027-01-01 05:43:37"};
