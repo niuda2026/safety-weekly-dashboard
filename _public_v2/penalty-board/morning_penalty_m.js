@@ -1,6 +1,6 @@
 /* 早会处罚统计 · M盘Excel口径（覆盖 data.js 的 MORNING_TAB_DATA）
- * 由 morning_review/_build_meeting_m.py 生成 2027-01-01 05:43:37
- * 源: 报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-25-2026-12-31(早会时间)_1798753374572.xlsx · 驳回数据 2026-12-27 ~ 2026-12-30
+ * 由 morning_review/_build_meeting_m.py 生成 2027-01-02 05:44:40
+ * 源: 报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-26-2027-01-01(早会时间)_1798839860775.xlsx · 驳回数据 2026-12-27 ~ 2026-12-31
  * 口径: 签到100/仪容仪表100/其余小项50/报备未通过500（与 _build_penalty_m.py 一致）;
  *       未召开/虚假 沿用 data.js 原值（Excel 无此类数据）
  */
@@ -459,7 +459,7 @@ var MORNING_TAB_DATA = {
     "region": "华东大区",
     "subr": "北京区域",
     "city": "北京",
-    "total_fine": 0,
+    "total_fine": 200,
     "not_held_count": 0,
     "not_held_fine": 0,
     "fake_count": 0,
@@ -468,8 +468,8 @@ var MORNING_TAB_DATA = {
     "daily_key_fine": 0,
     "daily_app_reject": 0,
     "daily_app_fine": 0,
-    "daily_sign_reject": 0,
-    "daily_sign_fine": 0,
+    "daily_sign_reject": 2.0,
+    "daily_sign_fine": 200.0,
     "report_reject": 0,
     "report_fine": 0
   },
@@ -1107,13 +1107,13 @@ var MORNING_TAB_DATA = {
     "region": "华北一区",
     "subr": "津冀区域",
     "city": "张家口",
-    "total_fine": 0,
+    "total_fine": 50,
     "not_held_count": 0,
     "not_held_fine": 0,
     "fake_count": 0,
     "fake_fine": 0,
-    "daily_key_reject": 0,
-    "daily_key_fine": 0,
+    "daily_key_reject": 1.0,
+    "daily_key_fine": 50.0,
     "daily_app_reject": 0,
     "daily_app_fine": 0,
     "daily_sign_reject": 0,
@@ -1719,13 +1719,13 @@ var MORNING_TAB_DATA = {
     "region": "华北一区",
     "subr": "津冀区域",
     "city": "秦皇岛",
-    "total_fine": 0,
+    "total_fine": 50,
     "not_held_count": 0,
     "not_held_fine": 0,
     "fake_count": 0,
     "fake_fine": 0,
-    "daily_key_reject": 0,
-    "daily_key_fine": 0,
+    "daily_key_reject": 1.0,
+    "daily_key_fine": 50.0,
     "daily_app_reject": 0,
     "daily_app_fine": 0,
     "daily_sign_reject": 0,
@@ -3156,4 +3156,4 @@ var MORNING_TAB_DATA = {
     "report_fine": 0
   }
 };
-var MORNING_TAB_M_META = {"source": "报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-25-2026-12-31(早会时间)_1798753374572.xlsx", "from": "2026-12-27", "to": "2026-12-30", "generated_at": "2027-01-01 05:43:37"};
+var MORNING_TAB_M_META = {"source": "报备和日常早会驳回清单_报备和日常早会驳回清单_2026-12-26-2027-01-01(早会时间)_1798839860775.xlsx", "from": "2026-12-27", "to": "2026-12-31", "generated_at": "2027-01-02 05:44:40"};
